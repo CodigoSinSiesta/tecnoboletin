@@ -1,0 +1,363 @@
+{
+  "version": 2,
+  "date": "2026-11-29",
+  "boletin_origen": "2026-11-29-trending.md",
+  "resumen_ejecutivo": "- El día va de memoria y de verificación, no de modelos: un motor de contexto que cambia la compactación por un almacén consultable y un comprobador de modelos TLA+ en Rust que ya no necesita Java para funcionar.\n- El ecosistema de plugins de Hermes Agent aparece por primera vez en Trendshift con cuatro extensiones a la vez; tres de ellas comparten el mismo enlace de demostración, así que detrás hay un solo equipo y no una comunidad dispersa.\n- En GitHub Trending no hay caras nuevas: 84 repositorios únicos entre las seis rebanadas y prácticamente todos repiten de ayer, así que el material fresco viene de Trendshift y del reingreso de `NVIDIA/auto-ontology` con 17.162 estrellas.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript) y GitHub API (13 repos verificados).",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "electricsheephq/lcm-x",
+      "url": "https://github.com/electricsheephq/lcm-x",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "plugin de Hermes Agent que sustituye el compresor integrado por un motor de contexto propio sobre SQLite, con forma de grafo dirigido sin ciclos. Mantiene el prompt activo acotado, guarda los mensajes en bruto y entrega al agente cinco herramientas para recuperar el detalle exacto después de una compactación; se instala con dos comandos (`hermes plugins install hermes-lcm-x --enable` y `hermes config set context.engine lcm-x`) y el modo local no necesita clave de API. Incluye adaptador para Claude Code y un importador del formato de `lossless-claw` de OpenClaw. Se apoya en el artículo LCM de Ehrlich y Blackman (Voltropy, febrero de 2026).",
+        "por_que_importa": "El compresor de serie de Hermes resume la parte antigua y reconstruye el prompt con ese resumen: lo útil se queda en la base de sesiones, pero el modelo ya no lo ve. LCM-X separa contexto acotado de memoria sin límite y da al agente herramientas para recuperar el detalle exacto. Venimos siguiendo la pérdida de estado al compactar desde el 2026-10-03 y la memoria local-first desde el 2026-09-27; esto no es otra capa, cambia quién controla la compactación. La letra pequeña: 625 incidencias abiertas con 486 estrellas, proyecto en plena obra, y es un cambio que se nota en cada sesión.",
+        "madurez_senales": "486 estrellas · 22 forks · Python · creado 2026-08-13 · último push 2026-11-29 · MIT · 625 incidencias abiertas · topics: `ai-agent`, `context-engine`, `hermes-plugin`, `llm-memory`, `lossless-context` · mediciones del propio proyecto en OmniMemEval: BEAM 100K 71,84 (1.º de 12), BEAM 10M 63,32 (1.º de 12), LongMemEval 87,00 (2.º de 13) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — se instala sin clave en un perfil aparte y basta pedirle a la herramienta `lcm_status` para ver la presión de contexto y los conteos del almacén antes de decidir.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:electricsheephq/lcm-x",
+          "rel": "implements",
+          "dst": "concept:compaction-survival",
+          "primera_mencion": "2026-09-21"
+        },
+        {
+          "src": "repo:electricsheephq/lcm-x",
+          "rel": "solves",
+          "dst": "problem:compaction-state-loss",
+          "primera_mencion": "2026-10-03"
+        },
+        {
+          "src": "repo:electricsheephq/lcm-x",
+          "rel": "relevant_to",
+          "dst": "concept:local-first-agent-memory",
+          "primera_mencion": "2026-09-27"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "electricsheephq-lcm-x",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "mattzcarey/everystate",
+      "url": "https://github.com/mattzcarey/everystate",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "comprobador de modelos TLA+ escrito en Rust. Lee especificaciones `.tla` y archivos `.cfg` de TLC tal cual, recorre todos los estados alcanzables y responde en el formato de TLC, incluido el código de salida 12 cuando una invariante falla. Añade simulación aleatoria con semilla, comprobación de que un registro real encaja con la especificación (`everystate conform`), búsqueda en paralelo, un traductor de PlusCal con la misma salida que el original y los módulos estándar incluidos. Se reparte como binario nativo o como WebAssembly para Node, y ofrece salida `-json` pensada para que la lea un agente; el repositorio incluye además una skill de verificación formal para Claude Code.",
+        "por_que_importa": "Comprobar especificaciones TLA+ dejaba de ser práctico por el entorno Java y el arranque de TLC; esto lee los mismos `.tla` y `.cfg`, devuelve el mismo código de salida y se instala con `npm`, `brew` o `cargo`, sin nada más. El 2026-11-06 ya cubrimos el bucle de verificación y el 2026-10-05 el repo de verificación formal para agentes; everystate es la pieza que las hace ejecutables en integración continua. Y con salida `-json` más una skill incluida, el agente puede leer la traza del fallo: la discusión deja de ser sobre confianza y pasa a ser sobre qué invariante escribes.",
+        "madurez_senales": "412 estrellas · 21 forks · Rust · creado 2026-11-12 · último push 2026-11-28 · MIT · 17 incidencias abiertas · topics: sin declarar · se publica en npm, Homebrew y crates.io (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — el ejemplo del contador viene en el repositorio y la salida JSON se lee en un minuto; sirve para juzgar si el formato de TLC basta para el flujo propio.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:mattzcarey/everystate",
+          "rel": "implements",
+          "dst": "concept:verification-loop",
+          "primera_mencion": "2026-11-06"
+        },
+        {
+          "src": "repo:mattzcarey/everystate",
+          "rel": "complements",
+          "dst": "repo:michael-denyer/agent-formal-verify",
+          "primera_mencion": "2026-10-05"
+        },
+        {
+          "src": "repo:mattzcarey/everystate",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skill",
+          "primera_mencion": "2026-09-08"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "mattzcarey-everystate",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "sol1560/Captae",
+      "url": "https://github.com/sol1560/Captae",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "aplicación de escritorio en Rust y Tauri que descarga vídeo y audio de YouTube, Bilibili, X, TikTok, Instagram y direcciones M3U8, y lo ordena en una biblioteca local con búsqueda por título, etiqueta y frases de los subtítulos. Transcribe en la máquina con faster-whisper, trae una extensión de navegador que añade su propio botón a la página y expone un servidor MCP por el que Claude, Cursor o cualquier otro asistente puede descargar, buscar, convertir, cortar y clasificar. Además guarda páginas completas con estilos y fuentes, y “replica” un sitio desde las peticiones grabadas para abrirlo sin conexión. Ocho idiomas de interfaz, español incluido, y no intenta saltarse DRM.",
+        "por_que_importa": "Lo reutilizable no es el descargador, es el modelo de permisos del MCP: el acceso de la IA se apaga entero o por herramienta, el agente no ve las cookies de la sesión y cada llamada queda en un registro visible. Responde a una pregunta que el grafo tiene abierta —dejar que un agente toque archivos locales sin darle la llave de todo— y enlaza con el MCP que ya cubrimos el 2026-09-21 y con los pipelines de vídeo para agentes del 2026-09-09. Tres días de vida y 103 forks dicen bastante. Replicar sitios conviene leerlo con calma: archivar la referencia en local es útil y también se usa mal con facilidad.",
+        "madurez_senales": "880 estrellas · 103 forks · Rust · creado 2026-11-26 · último push 2026-11-28 · AGPL-3.0 · 3 incidencias abiertas · topics: `browser-extension`, `downloader`, `mcp`, `media-library`, `rust`, `tauri`, `yt-dlp` (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — lo que merece copiarse hoy es el documento de permisos y el registro de llamadas del MCP; el binario y la licencia AGPL de un proyecto de tres días piden esperar.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:sol1560/Captae",
+          "rel": "integrates",
+          "dst": "protocol:mcp",
+          "primera_mencion": "2026-09-21"
+        },
+        {
+          "src": "repo:sol1560/Captae",
+          "rel": "relevant_to",
+          "dst": "concept:agent-video-pipeline",
+          "primera_mencion": "2026-09-09"
+        },
+        {
+          "src": "repo:sol1560/Captae",
+          "rel": "competes_with",
+          "dst": "repo:zhouxiaoka/autoclip",
+          "primera_mencion": "2026-09-20"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sol1560-captae",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "opentrap/opentrap",
+      "url": "https://github.com/opentrap/opentrap",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "proxy de intercepción y suite de pruebas de seguridad web, presentada como alternativa libre a Burp Suite y construida sobre el motor de detección de OWASP ZAP. Reúne intercepción, historial HTTP, mapa del sitio y alcance, repetición de peticiones, un intruder, un collaborator fuera de banda y el escáner de ZAP en una sola ventana, con registro de todo lo que se ejecuta. Java 17 o superior, se distribuye como AppImage para Linux y es AGPL-3.0 sin funciones reservadas a una versión de pago.",
+        "por_que_importa": "Un proxy de intercepción era uno de los últimos cotos cómodos del software comercial de seguridad: liberarlo cambia el acceso para docencia y equipos pequeños que hoy no pagan licencia. Enlaza con lo que ya contamos el 2026-11-04 sobre capturar tráfico para probar y el 2026-09-03 sobre agentes de pentest. La lectura crítica está en el propio repo: solo Linux, un mantenedor visible y el motor de detección sigue siendo ZAP, así que la novedad es la experiencia de uso, no el análisis. Eso es lo que se puede contar sin hype.",
+        "madurez_senales": "675 estrellas · 21 forks · Java · creado 2026-10-19 · último push 2026-11-15 · AGPL-3.0 · 1 incidencia abierta · topics: `burp-alternative`, `dast`, `http-proxy`, `owasp-zap`, `penetration-testing`, `web-security` (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — el AppImage arranca sin instalación en una máquina Linux; basta un sitio de pruebas propio para separar la comodidad de la interfaz de lo que aporta el escáner.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:opentrap/opentrap",
+          "rel": "implements",
+          "dst": "concept:traffic-capture-testing",
+          "primera_mencion": "2026-11-04"
+        },
+        {
+          "src": "repo:opentrap/opentrap",
+          "rel": "competes_with",
+          "dst": "tool:burp-suite",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:opentrap/opentrap",
+          "rel": "relevant_to",
+          "dst": "concept:ai-pentest-agent",
+          "primera_mencion": "2026-09-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "opentrap-opentrap",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "100yenadmin/hermes-plan-mode",
+      "url": "https://github.com/100yenadmin/hermes-plan-mode",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(184 estrellas, último push 2026-11-28, Python) — convierte el modo de planificación en un bloqueo real: solo deja pasar herramientas de lectura hasta que se aprueba el plan, enganchado al paso previo a cada llamada de herramienta de Hermes — señales: https://github.com/100yenadmin/hermes-plan-mode",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/100yenadmin/hermes-plan-mode",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "100yenadmin-hermes-plan-mode",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "100yenadmin/hermes-teammates",
+      "url": "https://github.com/100yenadmin/hermes-teammates",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(201 estrellas, último push 2026-11-24, Python) — añade un equipo fijo de compañeros con nombre y rol, seguimientos que conservan contexto y un carril de revisión en el tablero Kanban — señales: https://github.com/100yenadmin/hermes-teammates",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/100yenadmin/hermes-teammates",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "100yenadmin-hermes-teammates",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "fishaudio/fish-audio-hermes",
+      "url": "https://github.com/fishaudio/fish-audio-hermes",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(202 estrellas, último push 2026-11-28, Python) — plugin oficial de Fish Audio para Hermes: voz y dictado en más de ochenta idiomas, con clave de API propia y plan gratuito hasta el 30 de noviembre — señales: https://github.com/fishaudio/fish-audio-hermes",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/fishaudio/fish-audio-hermes",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "fishaudio-fish-audio-hermes",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(27.669 estrellas, último push 2026-11-29, Python) — es lo más visto de Trending hoy con +1.367: un paquete de 85 skills de Claude Code para bug bounty y trabajo de red team externo; no entra como hallazgo porque ya pasó por el boletín y lo nuevo es el pico, no el proyecto — señales: https://github.com/elementalsouls/Claude-BugHunter",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/elementalsouls/Claude-BugHunter",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "elementalsouls-claude-bughunter",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "SonicloudTech/mouse-mcp",
+      "url": "https://github.com/SonicloudTech/mouse-mcp",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.138 estrellas, último push 2026-10-31, TypeScript) — servidor MCP que mueve un ratón físico por USB HID y dicta por voz, para dar al agente control de hardware; exige el ratón uMouse y las bibliotecas nativas van con condiciones aparte de la licencia MIT del código — señales: https://github.com/SonicloudTech/mouse-mcp",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/SonicloudTech/mouse-mcp",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sonicloudtech-mouse-mcp",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "NVIDIA/auto-ontology",
+      "url": "https://github.com/NVIDIA/auto-ontology",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(17.162 estrellas, último push 2026-11-28, Python) — vuelve tras su paso del 5 de noviembre, cuando tenía 5.924 estrellas; la capa de ontología que valida las consultas del modelo contra definiciones certificadas sigue sin versión publicada — señales: https://github.com/NVIDIA/auto-ontology",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/NVIDIA/auto-ontology",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nvidia-auto-ontology",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "gelenmedya/rustyfiles",
+      "url": "https://github.com/gelenmedya/rustyfiles",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.079 estrellas, último push 2026-11-29, Rust) — gestor de archivos para Windows y macOS escrito desde cero con dibujo por GPU, que anuncia abrir una carpeta de 100.000 archivos en 281 ms — señales: https://github.com/gelenmedya/rustyfiles",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/gelenmedya/rustyfiles",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "gelenmedya-rustyfiles",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 11,
+    "items_hallazgo_principal": 4,
+    "items_radar_secundario": 7,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "11/11 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "4/4 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
