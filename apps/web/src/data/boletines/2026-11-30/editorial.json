@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "date": "2026-11-30",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "La inferencia local se decide en el motor, no en el modelo",
+  "posicionamiento": "El hilo está una capa por debajo del modelo: un motor que entrena su propio borrador, otro que cambia CUDA por Vulkan y un explorador que esquiva Electron con GPUI. Lo que se mueve no es el modelo sino la tubería que lo sirve.",
+  "convergencia_stack_css": "splash habla las APIs de OpenAI y Anthropic, así que un agente como Hermes puede apuntarse a un servidor local sin adaptador propio: es la conexión más directa con el stack. La segunda línea es la que abrió stable-diffusion.cpp sin CUDA, ahora con vídeo y audio.",
+  "cruzado_grafo": "Cuatro nodos entran sin mención previa: per-model-inference-engine, vulkan-video-generation, ntfs-mft-indexing y sabr-streaming. Se refuerzan llama.cpp (2026-08-17), GPUI (2026-08-12) y stable-diffusion.cpp (2026-09-25), que pasan de concepto a rival directo.",
+  "tendencias_5_boletines": "Ayer el eje era quién controla el estado y la prueba; el control baja ahora una capa, al motor y al kernel. Con el 28 comparte el gesto de declarar el contrato antes: aquí la pareja modelo-motor fija qué cabe y qué no.",
+  "alertas": [
+    "splash: 221 incidencias abiertas para 3.066 estrellas y una lista corta de familias soportadas",
+    "h3-ncnn-vulkan pide 128 GB de pesos y 206 GB de carpeta: es una prueba de viabilidad, no de uso diario",
+    "tubehaus depende de YouTube y de SABR; el canario avisa del fallo, no garantiza que la vía siga abierta",
+    "Las cifras de Arke (0,2 s frente a 47 s) salen de su propio README, sin medición independiente",
+    "GitHub Trending lleva dos días congelado (82 repos únicos, ninguno nuevo): la señal fresca de hoy es más fina"
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "Levantar splash y apuntar Hermes a su servidor local vía API de OpenAI: comprobar si de verdad hace falta adaptador propio."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 1,
+      "razon": "Seguir qué familias de modelos y requisitos de disco añade; hoy es la prueba de que Vulkan sirve para multimodales grandes."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 3,
+      "razon": "El patrón canario contra una API ajena (comprobación diaria que abre incidencia) es copiable en cualquier integración frágil."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "GPUI fuera de Zed: si aparecen más apps completas, deja de ser rareza de editor y pasa a alternativa a Electron."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

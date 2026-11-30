@@ -1,0 +1,315 @@
+{
+  "version": 2,
+  "date": "2026-11-30",
+  "boletin_origen": "2026-11-30-trending.md",
+  "resumen_ejecutivo": "- La inferencia local deja de ser un solo binario: hoy coinciden un motor para Apple silicon que entrena un borrador por familia de modelos y una implementación de vídeo con audio que corre sobre Vulkan puro, sin CUDA ni PyTorch.\n- El escritorio nativo vuelve por la puerta de los toolkits: un explorador de archivos para Windows construido con GPUI, el marco de Zed, y una app en Go que traduce el Metal de macOS a Vulkan sobre la GPU del PC.\n- GitHub Trending lleva dos días congelado: 82 repositorios únicos entre las seis rebanadas principales y ninguno nuevo; el material fresco viene de Trendshift y de las rebanadas de C++, HTML y Shell.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go, JavaScript, y las rebanadas de C++, Java, C#, Shell y HTML) y GitHub API (9 repos verificados).",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "incoai/splash",
+      "url": "https://github.com/incoai/splash",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "motor de inferencia local para Apple Silicon que combina decodificación especulativa DFlash 2, kernels Metal propios y planificación automática de memoria. Sirve una API compatible con OpenAI (Chat Completions, Responses y Completions) y con Anthropic Messages, con visión, llamadas a herramientas, salida con esquema JSON y una página de chat integrada; se instala con Homebrew y arranca con `splash serve --model ...`. Trae atajos para abrir agentes de código contra el servidor local: `splash opencode`, `splash claude`, `splash codex`, `splash hermes` y `splash pi`. Pide un Mac con M3 o superior y macOS 26.4 o posterior.",
+        "por_que_importa": "El stack local-first se apoyaba en motores genéricos que sirven cualquier modelo; aquí el motor se acopla a familias concretas, con su borrador entrenado y sus kernels, así que la pregunta deja de ser «qué modelo cabe en mi máquina» y pasa a ser «qué pareja modelo-motor tiene kernels y borrador». Ya cubrimos llama.cpp el 2026-08-17 y Hermes el 2026-08-03: la comparación con el primero es directa y la integración con el segundo es explícita, porque habla las APIs de OpenAI y de Anthropic y un agente puede apuntarse al servidor local sin adaptador propio. La letra pequeña: 221 incidencias abiertas para 3.066 estrellas y una lista corta de familias soportadas.",
+        "madurez_senales": "3.066 estrellas · 292 forks · C++ · creado 2026-09-18 · último push 2026-11-28 · Apache-2.0 · 221 incidencias abiertas · topics: `apple-silicon`, `coding-agents`, `llm-inference`, `macos`, `metal`, `speculative-decoding` · mediciones del propio proyecto: 2,5–3,2× frente a llama.cpp en decodificación del 35B-A3B y 4,5–5,3× en el 27B, con 97,8–99,4 % de coincidencia en la siguiente ficha (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — en un Mac con M3 o superior, `brew install incoai/tap/splash` y `splash hermes` bastan para ver si el agente funciona contra el servidor local sin cambiar de proveedor.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:incoai/splash",
+          "rel": "implements",
+          "dst": "concept:per-model-inference-engine",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:incoai/splash",
+          "rel": "competes_with",
+          "dst": "tool:llama.cpp",
+          "primera_mencion": "2026-08-17"
+        },
+        {
+          "src": "repo:incoai/splash",
+          "rel": "integrates",
+          "dst": "repo:NousResearch/hermes-agent",
+          "primera_mencion": "2026-08-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "incoai-splash",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "nihui/h3-ncnn-vulkan",
+      "url": "https://github.com/nihui/h3-ncnn-vulkan",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "implementación sobre ncnn del modelo MiniMax-H3 para generar vídeo con audio estéreo a partir de texto, de primeros y últimos fotogramas o de referencias multimodales. Usa Vulkan para la GPU, se distribuye como ejecutable portable para Linux, macOS y Windows, y no necesita CUDA, PyTorch, Python ni FFmpeg para inferir. Añade streaming de pesos desde disco, decodificación del VAE de vídeo por baldosas, adaptadores LoRA y modos rápidos que recortan pasos para ganar velocidad.",
+        "por_que_importa": "La generación de vídeo con audio vivía dentro de CUDA y PyTorch, lo que dejaba fuera a buena parte de las GPU de consumo de AMD e Intel y a los Mac; que la misma familia de modelos corra sobre Vulkan con un binario portable cambia quién puede experimentar. Ya cubrimos stable-diffusion.cpp el 2026-09-25, y aquí el mismo problema —difusión grande sin CUDA— se ataca con vídeo y audio en vez de imágenes. El ángulo no es la calidad del vídeo sino la prueba de que «motor propio más Vulkan» ya sirve para multimodales grandes; el precio se paga en disco, con unos 128 GB de pesos y 206 GB la carpeta completa.",
+        "madurez_senales": "535 estrellas · 64 forks · C++ · creado 2026-11-19 · último push 2026-11-27 · Apache-2.0 · 8 incidencias abiertas · topics: `ncnn`, `vulkan`, `minimax-h3`, `amd`, `intel`, `nvidia`, `apple` · pesos: unos 128 GB el conjunto de texto a vídeo y audio, unos 206 GB la carpeta completa · comparativa del autor en RX9060XT: 59,98 s por paso frente a 83,81 de stable-diffusion.cpp; en RTX3060: 138,93 frente a 375,59 (verificado vía GitHub API; README en `master`).",
+        "accion_sugerida": "**explorar** — el paquete de Linux trae binario y ejemplos, y la tabla de presupuestos del README permite decidir si la GPU propia aguanta el modo de 640 × 352 antes de descargar los pesos.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:nihui/h3-ncnn-vulkan",
+          "rel": "implements",
+          "dst": "concept:vulkan-video-generation",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:nihui/h3-ncnn-vulkan",
+          "rel": "uses",
+          "dst": "tool:ncnn",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:nihui/h3-ncnn-vulkan",
+          "rel": "competes_with",
+          "dst": "repo:leejet/stable-diffusion.cpp",
+          "primera_mencion": "2026-09-25"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nihui-h3-ncnn-vulkan",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "Koimsurai/Arke",
+      "url": "https://github.com/Koimsurai/Arke",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "explorador de archivos para Windows escrito en Rust y dibujado con GPUI, el marco de interfaz de Zed, distribuido como un ejecutable pequeño. Lista, ordena, genera miniaturas, calcula tamaños de carpeta y busca fuera del hilo de interfaz; indexa nombres leyendo la tabla maestra de NTFS y sigue el diario de cambios para mantener el índice al día. Añade pestañas en barra lateral con espacios de trabajo guardados, paneles divididos que comparan carpetas y una vista rápida propia para Markdown, imágenes, PDF, Office y código. No tiene telemetría.",
+        "por_que_importa": "GPUI nació para un editor y este es uno de los primeros usos serios fuera de él: si el marco aguanta una app de escritorio completa en Windows, deja de ser una rareza de Zed. Ya cubrimos GPUI el 2026-08-12 y el ecosistema Rust+GPUI el 2026-09-24: ahora hay una app completa que se puede medir, con cifras reproducibles como 20.000 archivos a la papelera en 0,2 s frente a 47 s del Explorador de Windows. El rendimiento como argumento de producto es el segundo ángulo, y encaja en la rama de escritorio nativo junto a egui y a los intentos de dejar atrás Electron.",
+        "madurez_senales": "1.956 estrellas · 91 forks · Rust · creado 2026-11-08 · último push 2026-11-29 · AGPL-3.0 · 181 incidencias abiertas · topics: `file-explorer`, `file-manager`, `gpui`, `rust`, `windows`, `windows-11` · cifras del README: 20.000 archivos a la papelera en 0,2 s frente a 47 s del Explorador de Windows (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — lo que merece leerse es cómo reparte el trabajo fuera del hilo de interfaz y cómo lee el MFT, no la lista de funciones; el binario de Releases se prueba en un Windows 10 u 11 sin instalar nada más.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Koimsurai/Arke",
+          "rel": "uses",
+          "dst": "framework:gpui",
+          "primera_mencion": "2026-08-12"
+        },
+        {
+          "src": "repo:Koimsurai/Arke",
+          "rel": "implements",
+          "dst": "concept:ntfs-mft-indexing",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:Koimsurai/Arke",
+          "rel": "extends",
+          "dst": "concept:rust-gpui-framework",
+          "primera_mencion": "2026-09-24"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "koimsurai-arke",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "biolend83/tubehaus",
+      "url": "https://github.com/biolend83/tubehaus",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "cliente privado de YouTube con versión web autoalojada en un `docker compose` y aplicaciones nativas para Android (móvil y televisión), Windows, macOS, Linux e iPad/iPhone. No usa cuenta de Google ni carga anuncios ni rastreadores; suscripciones, historial y listas viven en el dispositivo o en el servidor y se pueden exportar. Desde la versión 1.6 habla con YouTube directamente: pide las listas al cliente web, los flujos al cliente de visionOS y, cuando lo rechazan, cae a SABR, el protocolo con el que emite youtube.com, con su propio token de BotGuard y sin cuenta. Rota las direcciones marcadas, genera subtítulos en vivo con whisper.cpp y ejecuta una comprobación diaria contra YouTube que abre una incidencia cuando una llamada del motor se rompe.",
+        "por_que_importa": "El interés no es otro cliente de YouTube sino la arquitectura de resistencia y su mantenimiento: varias vías de entrada en cascada —cliente web, cliente de visionOS y caída a SABR—, rotación de direcciones y una comprobación diaria contra el servicio real que abre una incidencia cuando una llamada se rompe, es decir, avisa antes de que lo note el usuario. Ese patrón de canario se puede copiar en cualquier integración con una API ajena que no controlas. Además responde en el formato de la API de Invidious, así que otras apps pueden usarlo como sustituto sin cambios. La licencia AGPL-3.0 y el aviso de no afiliación marcan el encuadre legal.",
+        "madurez_senales": "1.183 estrellas · 74 forks · JavaScript · creado 2026-10-18 · último push 2026-11-30 · AGPL-3.0 · 21 incidencias abiertas · topics: `youtube-client`, `self-hosted`, `degoogle`, `invidious`, `innertube`, `compose-multiplatform`, `whisper-cpp` (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**vigilar** — sirve como caso de estudio del juego con el protocolo y de las comprobaciones diarias, no como servicio estable: es de octubre y depende de que YouTube no cierre la siguiente puerta.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:biolend83/tubehaus",
+          "rel": "implements",
+          "dst": "concept:sabr-streaming",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:biolend83/tubehaus",
+          "rel": "competes_with",
+          "dst": "repo:iv-org/invidious",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:biolend83/tubehaus",
+          "rel": "uses",
+          "dst": "tool:whisper.cpp",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "biolend83-tubehaus",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "Nwflower/Reims-Go",
+      "url": "https://github.com/Nwflower/Reims-Go",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(699 estrellas, último push 2026-11-30, Go) — app de escritorio para Windows que envuelve reims-vgpu: lleva el Metal de macOS a Vulkan sobre la GPU dedicada del PC, instala el runtime desde la propia ventana y arranca la instalación de macOS desde el modo de recuperación — señales: https://github.com/Nwflower/Reims-Go",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Nwflower/Reims-Go",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nwflower-reims-go",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "cloudflare/skills",
+      "url": "https://github.com/cloudflare/skills",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(3.530 estrellas, último push 2026-11-25, Shell) — catálogo oficial de skills para que un agente construya sobre Workers y el resto de la plataforma; es la señal de que los proveedores empiezan a publicar skills como producto y no como ejemplo — señales: https://github.com/cloudflare/skills",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/cloudflare/skills",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "cloudflare-skills",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "orwa-mahmoud/nightshift",
+      "url": "https://github.com/orwa-mahmoud/nightshift",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(515 estrellas, último push 2026-11-29, Shell) — convierte un encargo en un turno autónomo con planificación, comparación de enfoques y un recibo por ítem con lo que cambió y qué comprobaciones se ejecutaron; disponible para Claude Code, Codex y Cursor — señales: https://github.com/orwa-mahmoud/nightshift",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/orwa-mahmoud/nightshift",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "orwa-mahmoud-nightshift",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "lewislulu/html-ppt-skill",
+      "url": "https://github.com/lewislulu/html-ppt-skill",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(9.262 estrellas, último push 2026-09-14, HTML) — skill para generar presentaciones HTML estáticas con 36 temas, 15 plantillas completas y un modo presentador con guion y temporizador; lleva dos meses y medio sin commits, así que se lee, no se adopta — señales: https://github.com/lewislulu/html-ppt-skill",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/lewislulu/html-ppt-skill",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "lewislulu-html-ppt-skill",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(69.526 estrellas, último push 2026-11-30, HTML) — mapa comentado de las funciones de Claude Code (subagentes, skills, hooks, MCP, memoria, ajustes) con enlaces a la documentación oficial y a implementaciones de ejemplo; útil como índice, no como fuente doctrinal — señales: https://github.com/shanraisshan/claude-code-best-practice",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/shanraisshan/claude-code-best-practice",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "shanraisshan-claude-code-best-practice",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 9,
+    "items_hallazgo_principal": 4,
+    "items_radar_secundario": 5,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "9/9 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "4/4 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
