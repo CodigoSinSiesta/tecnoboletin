@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "date": "2026-12-01",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "Un driver NVIDIA en Rust abre la última capa cerrada",
+  "posicionamiento": "Tres de los cinco hallazgos reescriben una capa que se daba por fija: driver, base de datos y PaaS. El hilo no es Rust por moda, sino que mantener código grande se ha vuelto barato, y a la vez los agentes dejan de lanzar comandos para ser clientes con MCP.",
+  "convergencia_stack_css": "Postgres reescrito toca de lleno el stack local-first: PGLite y pgvector viven de ese protocolo. OfficeCLI conecta con el flujo del boletín, que acaba en .pptx, y nvdriver con Ollama y llama.cpp sobre GPU doméstica. Bex encaja si algún día autoalojamos despliegues.",
+  "cruzado_grafo": "Cuatro conceptos estrenan nodo sin primera mención: clean-room-gpu-kernel-driver, agent-native-paas, mcp-control-plane y svg-generation-model. Se refuerzan llaves ya vistas: llama.cpp (2026-08-17), nvidia (2026-08-12), rust-postgres-rewrite y self-hosted-paas (2026-08-19 y 2026-10-29), y el bucle de verificación visual (2026-11-25).",
+  "tendencias_5_boletines": "La continuidad venía bajando capas: el 30-11 era la tubería que sirve al modelo y el 29-11 quién controla estado y prueba. Hoy se baja otra planta, al kernel y al motor de base de datos, y la prueba reaparece en el render propio de OfficeCLI.",
+  "alertas": [
+    "nvdriver tiene cuatro días y 23 incidencias abiertas: señal, no recomendación de instalación en producción.",
+    "pgrust está en v0.4-beta y bajo AGPL-3.0, lo que condiciona el uso comercial.",
+    "bex avisa por su cuenta de que no está listo para producción; se lee y se prueba en local.",
+    "Unlimited-SVG suma 411 estrellas y una sola incidencia: sin tracción sostenida, y exige CUDA.",
+    "OfficeCLI arrastra 154 incidencias abiertas; probarlo antes de meterlo en el flujo editorial.",
+    "Trendshift venía contaminado: 16 de 25 fichas eran cuentas con la misma plantilla y se descartaron."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "vigilar",
+      "item_idx": 0,
+      "razon": "La reimplementación abierta del driver tocaría justo la capa que hoy ata la inferencia local a NVIDIA. Con cuatro días de vida, toca seguir el ritmo de incidencias antes de instalarlo."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 2,
+      "razon": "Es el caso más claro de agente como cliente de pleno derecho: mismo núcleo por panel, API, CLI y MCP. Leerlo en local aclara qué significa simetría de interfaces."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 4,
+      "razon": "El bucle render, mirar y corregir aplica directo al boletín y a los ensayos, que acaban en .pptx y .docx. Merece una prueba controlada antes de adoptarlo."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 1,
+      "razon": "Sirve como estudio de caso de qué se reescribe y qué se conserva por compatibilidad. El ángulo operativo, hilos en vez de procesos, es lo reutilizable."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

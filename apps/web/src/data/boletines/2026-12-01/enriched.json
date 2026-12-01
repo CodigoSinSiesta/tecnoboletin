@@ -1,0 +1,430 @@
+{
+  "version": 2,
+  "date": "2026-12-01",
+  "boletin_origen": "2026-12-01-trending.md",
+  "resumen_ejecutivo": "- El día no va de modelos sino de cimientos: un driver de kernel escrito desde cero para GPU NVIDIA, un Postgres reescrito en Rust y una PaaS pensada para que los agentes también puedan desplegar.\n- Segunda pieza del mismo patrón: los agentes dejan de ser consumidores de herramientas y pasan a ser usuarios de primera clase de la infraestructura, con MCP como interfaz y puertas de aprobación humanas en el camino.\n- GitHub Trending lleva tres días enseñando el mismo cartel: 141 repositorios únicos repartidos en diez rebanadas (portada, TypeScript, Python, Rust, Go, C++, Shell, HTML, Java y C#) y ninguno nuevo. El material fresco de hoy viene de Trendshift y de las rebanadas secundarias. Además, Trendshift aparece contaminado: de sus 25 fichas, 16 son cuentas con la misma plantilla «Free Windows…» y se han descartado.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go, C++, Shell, HTML, Java, C#) y GitHub API (17 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "QuixiAI/nvdriver",
+      "url": "https://github.com/QuixiAI/nvdriver",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "módulo de kernel para Linux escrito en Rust `#![no_std]` que se presenta como sustituto del driver propietario de NVIDIA. La idea es que el espacio de usuario que ya existe —CUDA, PyTorch, `nvidia-smi`, llama.cpp, NVENC— siga funcionando sin recompilar nada, mientras el módulo de código abierto quita los límites que NVIDIA impone por producto o por modelo de tarjeta: P2P por PCIe, Resizable BAR activado por defecto, sesiones NVENC sin tope, vGPU sin listas de permitidos y soporte para arquitecturas anteriores a GSP. En tarjetas V100 también sube los relojes de la HBM2. El árbol tiene 7.586 ficheros, de los que 763 son Rust, con `Makefile`, `Kconfig` y una carpeta de licencias por componente.",
+        "por_que_importa": "La inferencia local depende de hardware que ya se tiene, pero la última capa —el driver— era la que no se podía tocar. Que exista una reimplementación abierta que mantiene funcionando CUDA, PyTorch o llama.cpp reordena el debate sobre qué GPU sirve para correr modelos: el vínculo con llama.cpp ya lo cubrimos el 2026-08-17 y el pulso con NVIDIA el 2026-08-12. Con cuatro días de vida y 23 incidencias abiertas, esto no es una recomendación de instalación, sino la señal de que la capa intocable ya tiene alternativa en marcha.",
+        "madurez_senales": "2.391 estrellas · 229 forks · Rust · creado 2026-11-27 · último push 2026-12-01 · MIT · 23 incidencias abiertas · topics: ninguno declarado (verificado vía GitHub API; README en `master`). Cuatro días de vida y el árbol incluye carpetas `reports/checkpoints/` con parches parciales, señal de desarrollo asistido por agentes y de que aún se está construyendo.",
+        "accion_sugerida": "**vigilar** — un módulo de kernel de cuatro días no se instala en una máquina de trabajo; se sigue la lista de incidencias y se espera a que alguien independiente reproduzca las cifras.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:QuixiAI/nvdriver",
+          "rel": "implements",
+          "dst": "concept:clean-room-gpu-kernel-driver",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:QuixiAI/nvdriver",
+          "rel": "relevant_to",
+          "dst": "tool:llama.cpp",
+          "primera_mencion": "2026-08-17"
+        },
+        {
+          "src": "repo:QuixiAI/nvdriver",
+          "rel": "competes_with",
+          "dst": "company:nvidia",
+          "primera_mencion": "2026-08-12"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "quixiai-nvdriver",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "malisper/pgrust",
+      "url": "https://github.com/malisper/pgrust",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "base de datos que se presenta como sustituto directo de Postgres 18: mismo protocolo de red y mismo dialecto SQL, así que conductores, ORM y `psql` siguen funcionando. Debajo cambia la arquitectura: un motor de consultas vectorizado, en modo push y compilado al vuelo, al que llaman Gravity; concurrencia por hilos en lugar de procesos; un planificador que evita que una consulta se lleve por delante la base entera; y un gestor de memoria con un único presupuesto que cubre caché de columnas, buffer y consultas en marcha. Se distribuye como binarios autocontenidos (Linux x86-64 y macOS) y hay una demo compilada a WebAssembly que corre en el navegador.",
+        "por_que_importa": "Reescribir treinta años de C era un proyecto que nadie podía permitirse; aquí se plantea al revés, como consecuencia de que la IA abarata mantener código grande, un ángulo que ya cubrimos el 2026-08-19 al hablar de rewrites en Rust y desarrollo asistido. El interés para el lector es concreto: qué partes de un sistema maduro merece la pena rehacer, qué se conserva por compatibilidad y qué se gana en operación (hilos en vez de procesos, un único presupuesto de memoria). La letra pequeña pesa: v0.4-beta y AGPL-3.0 condicionan su uso comercial.",
+        "madurez_senales": "6.338 estrellas · 261 forks · Rust · creado 2026-04-20 · último push 2026-11-18 · AGPL-3.0 · 77 incidencias abiertas · versión v0.4-beta · +39 hoy en Trending · topics: `postgres`, `postgresql`, `database`, `rust`, `ai-assisted-development` (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el README y la entrada de release de la v0.4-beta explican qué piezas se rehicieron y por qué; eso vale más que la tabla de comparativas.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:malisper/pgrust",
+          "rel": "implements",
+          "dst": "concept:rust-postgres-rewrite",
+          "primera_mencion": "2026-08-19"
+        },
+        {
+          "src": "repo:malisper/pgrust",
+          "rel": "competes_with",
+          "dst": "concept:self-hosted-paas",
+          "primera_mencion": "2026-08-19"
+        },
+        {
+          "src": "repo:malisper/pgrust",
+          "rel": "enables",
+          "dst": "concept:ai-assisted-development",
+          "primera_mencion": "2026-08-19"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "malisper-pgrust",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "bex-co/bex",
+      "url": "https://github.com/bex-co/bex",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "PaaS autoalojable al estilo de Render o Heroku: conectas un repositorio, construye y publica con HTTPS sobre infraestructura propia. Acepta Dockerfile y proyectos nativos de Go, Node.js, Python, Ruby, Rust y Elixir, lee planos `render.yaml` y ofrece CLI y API compatibles con Render. Su arquitectura es un operador de Go sobre Kubernetes que reconcilia servicios web, servicios privados, workers, tareas programadas, sitios estáticos, Postgres y almacén clave-valor. Lo diferencial es el control: panel, REST, GraphQL, CLI y MCP operan el mismo núcleo, sin acciones que solo existan en el panel.",
+        "por_que_importa": "Durante años la promesa de la PaaS fue quitar Kubernetes de en medio; aquí se añade otra: que un agente haga lo mismo que una persona sin un camino privilegiado aparte. Panel, REST, GraphQL, CLI y MCP operan el mismo núcleo, y esa simetría es la diferencia entre «mi agente lanza comandos» y «mi agente es un cliente de pleno derecho». Ya tocamos la PaaS autoalojable el 2026-10-29; esto la extiende al caso agéntico. El propio proyecto avisa de que no está listo para producción: se lee y se prueba en local.",
+        "madurez_senales": "1.549 estrellas · 70 forks · Go · creado 2024-04-30 · último push 2026-12-01 · Apache-2.0 · 10 incidencias abiertas · topics: `paas`, `render-alternative`, `heroku-alternative`, `self-hosted`, `gitops`, `kubernetes`, `mcp`, `hetzner`, `golang` (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — el arranque local levanta un clúster de pruebas con Cluster API y contenedores como máquinas; ahí se ve si el modelo de intención declarativa se sostiene.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:bex-co/bex",
+          "rel": "implements",
+          "dst": "concept:agent-native-paas",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:bex-co/bex",
+          "rel": "extends",
+          "dst": "concept:self-hosted-paas",
+          "primera_mencion": "2026-10-29"
+        },
+        {
+          "src": "repo:bex-co/bex",
+          "rel": "integrates",
+          "dst": "concept:mcp-control-plane",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "bex-co-bex",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "baidu/Unlimited-SVG",
+      "url": "https://github.com/baidu/Unlimited-SVG",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "modelo multimodal de Baidu que redibuja cualquier imagen como SVG estructurado y editable. Se apoya en DeepSeek-OCR: el codificador comprime una imagen de 2048 × 2048 en 1.024 tokens visuales conservando texto pequeño, trazos finos y coordenadas, y el decodificador es una mezcla de expertos que activa alrededor de 0,5B parámetros por token. Con esa combinación sostiene generaciones de más de 10.000 tokens, que es el régimen donde un SVG complejo se vuelve caro. Pesos en Hugging Face y ModelScope, inferencia sobre Linux x86-64 con CUDA.",
+        "por_que_importa": "La salida vectorial cambia el producto: un SVG se abre, se edita, se compara en un diff y se mete en un repositorio, cosas que un PNG no permite. El interés técnico está en el recorte del prefijo visual —1.024 tokens para una imagen de 2048 × 2048 y decodificación que activa unos 0,5B parámetros por token— más que en la calidad del dibujo: es la misma receta que hace viable un multimodal en hardware pequeño. Límite honesto: exige GPU NVIDIA con CUDA y, con 411 estrellas y una sola incidencia abierta, todavía no hay señal de uso sostenido.",
+        "madurez_senales": "411 estrellas · 23 forks · Python · creado 2026-11-25 · último push 2026-12-01 · MIT · 1 incidencia abierta · topics: ninguno declarado (verificado vía GitHub API; README en `main`). Publicado el 1 de diciembre junto al anuncio del modelo en ModelScope.",
+        "accion_sugerida": "**leer** — el README explica la partición codificador/decodificador y los comandos de inferencia; suficiente para decidir si merece una prueba con imágenes propias.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:baidu/Unlimited-SVG",
+          "rel": "implements",
+          "dst": "concept:svg-generation-model",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:baidu/Unlimited-SVG",
+          "rel": "uses",
+          "dst": "repo:deepseek-ai/DeepSeek-OCR",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:baidu/Unlimited-SVG",
+          "rel": "enables",
+          "dst": "concept:design-to-code",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "baidu-unlimited-svg",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "iOfficeAI/OfficeCLI",
+      "url": "https://github.com/iOfficeAI/OfficeCLI",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "suite de Office para agentes en un único binario, sin instalar Microsoft Office ni dependencias: lee, edita y automatiza Word, Excel y PowerPoint desde la línea de comandos o desde código. Su pieza menos obvia es un motor de render propio que convierte `.docx`, `.xlsx` y `.pptx` a HTML o PNG, de modo que el agente puede mirar el resultado y corregirlo en el siguiente paso. Se instala con Homebrew, npm o Scoop y trae guías para integrarlo como skill de Claude Code o Codex.",
+        "por_que_importa": "El bucle «render → mirar → corregir» separa generar un fichero de entregar un documento aceptable, y hasta ahora exigía tener Office o LibreOffice en la máquina. Ya cubrimos la suite de Office para agentes el 2026-08-07 y el registro de skills el 2026-08-16; lo nuevo es que su motor de render propio cierra el bucle de verificación visual que tratamos el 2026-11-25. Para Código Sin Siesta es aplicable de inmediato: el boletín y los ensayos acaban en .pptx o .docx. Con 154 incidencias abiertas, conviene probarlo antes de meterlo en el flujo.",
+        "madurez_senales": "33.703 estrellas · 2.311 forks · C# · creado 2026-03-15 · último push 2026-12-01 · Apache-2.0 · 154 incidencias abiertas · +35 hoy en Trending · topics: `office`, `docx`, `xlsx`, `pptx`, `cli`, `agent`, `skills`, `claude-code`, `codex` (verificado vía GitHub API; README en `main`; LICENSE leída: Apache-2.0).",
+        "accion_sugerida": "**probar** — `brew install officecli` o `npm install -g @officecli/officecli` y convertir un `.pptx` a HTML es la prueba mínima para ver si el render sirve como verificación.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:iOfficeAI/OfficeCLI",
+          "rel": "implements",
+          "dst": "concept:office-suite-for-agents",
+          "primera_mencion": "2026-08-07"
+        },
+        {
+          "src": "repo:iOfficeAI/OfficeCLI",
+          "rel": "integrates",
+          "dst": "concept:agent-skill-registry",
+          "primera_mencion": "2026-08-16"
+        },
+        {
+          "src": "repo:iOfficeAI/OfficeCLI",
+          "rel": "enables",
+          "dst": "concept:agent-visual-verification-loop",
+          "primera_mencion": "2026-11-25"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "iofficeai-officecli",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "Tencent/LoopForge",
+      "url": "https://github.com/Tencent/LoopForge",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(6.301 estrellas, último push 2026-12-01, Go) — espacio de trabajo autoalojado donde un bot de chat abre entornos Docker, reparte roles entre agentes y abre la pull request, con puertas de aprobación humana; el LICENSE dice MIT con componentes de terceros y la API lo marca como NOASSERTION — señales: https://github.com/Tencent/LoopForge",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Tencent/LoopForge",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "tencent-loopforge",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "gastownhall/beads",
+      "url": "https://github.com/gastownhall/beads",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(29.270 estrellas, último push 2026-12-01, Go) — rastreador de incidencias distribuido sobre Dolt que sustituye los planes en Markdown por un grafo de dependencias para que un agente retome trabajos largos sin perder contexto — señales: https://github.com/gastownhall/beads",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/gastownhall/beads",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "gastownhall-beads",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "colbymchenry/codegraph",
+      "url": "https://github.com/colbymchenry/codegraph",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(79.301 estrellas, último push 2026-12-01, TypeScript) — grafo de código preindexado que se resincroniza con cada cambio y que declara compatibilidad con Hermes Agent, entre otros harnesses; el gancho es menos tokens y menos llamadas de herramienta — señales: https://github.com/colbymchenry/codegraph",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/colbymchenry/codegraph",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "colbymchenry-codegraph",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(336.618 estrellas, último push 2026-11-30, Shell) — +895 hoy en Trending; el catálogo de skills del autor de Total TypeScript, que sigue siendo el mejor termómetro de cuánto pesa la marca personal en la distribución de skills — señales: https://github.com/mattpocock/skills",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/mattpocock/skills",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "mattpocock-skills",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "scottsturrock/open-suite",
+      "url": "https://github.com/scottsturrock/open-suite",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(900 estrellas, último push 2026-12-01, Java) — alternativa libre a Burp Suite montada sobre el motor de OWASP ZAP, con Repeater, Intruder y Collaborator propios, repartida como AppImage para Linux bajo AGPL-3.0 — señales: https://github.com/scottsturrock/open-suite",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/scottsturrock/open-suite",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "scottsturrock-open-suite",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "voyager-so/vork",
+      "url": "https://github.com/voyager-so/vork",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.038 estrellas, último push 2026-11-27, Rust) — motor de 3D, VFX y motion graphics sin interfaz donde el agente escribe la escena entera como código, con una API de unos 2.500 tokens; renderiza sobre Metal y Vulkan — señales: https://github.com/voyager-so/vork",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/voyager-so/vork",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "voyager-so-vork",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "boykopovar/AnyPS5",
+      "url": "https://github.com/boykopovar/AnyPS5",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(63.467 estrellas, último push 2026-12-01, C++) — herramienta que traduce ejecutables de PS5 a Linux y Windows; no es del stack de IA, pero marca el techo de lo que la comunidad de ports está consiguiendo fuera de los emuladores — señales: https://github.com/boykopovar/AnyPS5",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/boykopovar/AnyPS5",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "boykopovar-anyps5",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "bendlang/bend",
+      "url": "https://github.com/bendlang/bend",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(26.085 estrellas, último push 2026-11-24, TypeScript) — lenguaje que combina leyes y pruebas formales para verificar que la IA implementó lo que se le pidió, con un comprobador que dice resolver en menos de un segundo lo que otros asistentes de pruebas tardan minutos — señales: https://github.com/bendlang/bend",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/bendlang/bend",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "bendlang-bend",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 13,
+    "items_hallazgo_principal": 5,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "13/13 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "5/5 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
