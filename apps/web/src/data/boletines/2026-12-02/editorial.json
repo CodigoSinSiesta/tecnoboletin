@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "date": "2026-12-02",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "Laravel reescribe su framework en Rust bajo la organización oficial",
+  "posicionamiento": "Lo de hoy no son modelos sino traducciones: Laravel reescribe en Rust quince años de ergonomía, y el resto del día son herramientas que se cambian sin tocar el código que las usa.",
+  "convergencia_stack_css": "DeepInfer toca de lleno el local-first: es la lista de lo que un servidor de inferencia serio debe resolver, con kernel propio y NPU Ascend. Diagram-design y Kordoc conectan como herramienta: diagramas versionados y papeleo convertido a Markdown con MCP.",
+  "cruzado_grafo": "Nodos nuevos, sin mención previa: laravel/rust y nitro-ui. Se refuerzan los ya vistos: servidor de inferencia y checker en Rust (ambos 2026-10-21), skill de diagramas (2026-08-15) y el MCP como plano de control (2026-12-01).",
+  "tendencias_5_boletines": "Tercer día seguido mirando la capa de abajo: el 30 fue la tubería que sirve el modelo, el 1 las piezas que se daban por fijas, y hoy Laravel y tsrs son reemplazos que se instalan sin tocar el código.",
+  "alertas": [
+    "laravel/rust va por la rama 0.x y no publica comparativas: la promesa es la ergonomía, no el rendimiento.",
+    "tsrs declara el cien por cien de conformidad con TS 7.1 como objetivo, no como hecho; revisa el documento de compatibilidad antes de adoptarlo.",
+    "nitro-ui tiene 935 estrellas y 237 incidencias abiertas: proyecto joven, trátalo como experimento.",
+    "GitHub Trending aporta poco hoy: 86 repos en seis rebanadas y casi todos repetidos de ayer."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 1,
+      "razon": "El README es la lista de problemas que un servidor de inferencia serio debe resolver; sirve de mapa aunque no corras DeepSeek."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 0,
+      "razon": "Si Laravel/rust sale de 0.x con benchmarks, es el caso de estudio de migración del año."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 3,
+      "razon": "Los diagramas como HTML único versionado resuelven el problema recurrente de los ensayos y las presentaciones."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 5,
+      "razon": "El patrón de Kordoc aplica al BOE y a los formularios de la administración: falta parser y contrato de datos, no modelo."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

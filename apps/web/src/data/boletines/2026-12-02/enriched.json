@@ -1,0 +1,425 @@
+{
+  "version": 2,
+  "date": "2026-12-02",
+  "boletin_origen": "2026-12-02-trending.md",
+  "resumen_ejecutivo": "- Laravel, el framework de PHP, publica su versión en Rust bajo la organización oficial del proyecto: mismo discurso de baterías incluidas, otro lenguaje debajo.\n- El resto del día habla de cimientos y de herramientas, no de modelos: el framework de inferencia con el que DeepSeek sirve su modelo en producción, un comprobador de tipos en Rust que se pone en lugar del oficial y un catálogo de diagramas que se instala como skill.\n- GitHub Trending va corto de novedades: 86 repositorios únicos en seis rebanadas (portada, TypeScript, Python, Rust, Go y JavaScript) y casi todos ya vistos ayer. El material fresco de hoy llega por Trendshift y por las rebanadas de Rust y JavaScript.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go, JavaScript) y GitHub API (16 repos verificados, con README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "laravel/rust",
+      "url": "https://github.com/laravel/rust",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "«Laravel for Rust», un framework web de pila completa en Rust publicado bajo la organización oficial de Laravel y con documentación propia en laravel.com/rust/docs. Repite la lista de siempre: enrutado, validación de peticiones, ORM, migraciones independientes de la base de datos, sesiones y caché con varios backends, colas, tareas concurrentes, flujos de trabajo duraderos, difusión de eventos en tiempo real e integración con React o Vue por Inertia. El proyecto se reparte en dos repositorios: el esqueleto de aplicación (`laravel/rust`) y el código del núcleo (`laravel/rust-framework`), ambos en la rama `0.x` y con licencia MIT.",
+        "por_que_importa": "Durante quince años Laravel fue el argumento de que un framework de PHP podía ser agradable; portarlo a Rust pone a prueba si esa comodidad viene del diseño o del lenguaje. Para el lector de Código Sin Siesta el interés no es la velocidad, sino la traducción: qué partes de la ergonomía sobreviven al cambio de tipos, a la ausencia de recolector de basura y a otro ecosistema. Es un caso de estudio de migración con documentación oficial y sin humo de benchmark, aunque conviene recordar que va por la rama 0.x y no hay comparativas publicadas.",
+        "madurez_senales": "1.118 estrellas · 54 forks · Rust · creado 2026-10-05 · último push 2026-12-01 · MIT · 17 incidencias abiertas · rama `0.x` · topics: ninguno declarado (verificado vía GitHub API; README en `0.x`). El núcleo, `laravel/rust-framework`, suma 440 estrellas, 76 forks y 92 incidencias abiertas, con push del mismo día. La documentación responde en laravel.com/rust/docs.",
+        "accion_sugerida": "**leer** — el README y la guía de instalación se leen en diez minutos y dicen si el port conserva la ergonomía que hizo popular al original.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:laravel/rust",
+          "rel": "implements",
+          "dst": "concept:fullstack-framework-in-rust",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:laravel/rust",
+          "rel": "extends",
+          "dst": "concept:laravel-ecosystem",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:laravel/rust",
+          "rel": "competes_with",
+          "dst": "concept:rust-web-framework",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "laravel-rust",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "deepseek-ai/DeepInfer",
+      "url": "https://github.com/deepseek-ai/DeepInfer",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "El framework de inferencia que DeepSeek usa en sus servicios de producción, liberado como código abierto. Sirve DeepSeek-V4.1-Flash con kernels propios (FlashMLA, DeepGEMM, DeepEP, TileKernels), paralelismo de atención y de expertos con reequilibrado en caliente, decodificación especulativa con verificación programada por confianza, inferencia invariante al tamaño del lote y muestreo determinista con salidas estructuradas por expresión regular, esquema JSON o gramática. El propio README dice qué falta para tener un servicio completo: caché de claves y valores, separación de prefill y decode, y balanceo entre réplicas.",
+        "por_que_importa": "Ya cubrimos el servidor de inferencia el 2026-10-21 y el local-first el 2026-09-03; la novedad del 28 de noviembre añade soporte para NPU Ascend 950DT y mejoras de decodificación en GPU SM100. Eso mueve dos piezas: el hardware de inferencia deja de ser monopolio y el rendimiento se juega en el kernel, no en el prompt. Para quien corre modelos propios, el repositorio es además la lista de lo que un servidor serio debe resolver; su propio README admite que aún faltan caché de claves y valores, separación de prefill y decode y balanceo entre réplicas.",
+        "madurez_senales": "27.255 estrellas · 3.351 forks · Python · creado 2026-10-16 · último push 2026-12-02 · Apache-2.0 · 324 incidencias abiertas · rama `main` · topics: ninguno declarado (verificado vía GitHub API; README en `main`). Sin releases publicadas: la novedad está en el apartado de noticias del README, fechada 2026-11-28. Ya apareció en el boletín del 26 de octubre; vuelve con actualización de rendimiento y soporte de hardware nuevo.",
+        "accion_sugerida": "**leer** — el README y el documento de preguntas sobre despliegue explican la arquitectura de servicio mejor que cualquier comparativa de tokens por segundo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:deepseek-ai/DeepInfer",
+          "rel": "implements",
+          "dst": "concept:llm-inference-server",
+          "primera_mencion": "2026-10-21"
+        },
+        {
+          "src": "repo:deepseek-ai/DeepInfer",
+          "rel": "enables",
+          "dst": "concept:local-first-ai",
+          "primera_mencion": "2026-09-03"
+        },
+        {
+          "src": "repo:deepseek-ai/DeepInfer",
+          "rel": "relevant_to",
+          "dst": "concept:model-serving",
+          "primera_mencion": "2026-10-21"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "deepseek-ai-deepinfer",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "oxc-project/tsrs",
+      "url": "https://github.com/oxc-project/tsrs",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Reemplazo directo del compilador y del servidor de lenguaje de TypeScript 7, escrito en Rust y distribuido como paquete de npm. Se invoca igual que el original (`tsrs --noEmit`) y añade un modo `--fast` con recuento adaptativo de comprobadores y cachés adicionales. El objetivo declarado es el cien por cien de conformidad con TypeScript 7.1 con menos memoria y menos tiempo de comprobación; el versionado (`7.1.0-beta.tsrs2`) indica a qué versión del compilador oficial corresponde cada entrega.",
+        "por_que_importa": "Ya hablamos de este comprobador en Rust el 2026-10-21; lo nuevo es que se presenta como reemplazo directo: mismo comando (`tsrs --noEmit`) y una versión que arrastra la del TypeScript oficial. Si el comprobador se cambia sin tocar el código del proyecto, comprobar un monorepo grande deja de ser una factura fija. El modo `--fast` y el banco de pruebas con documento de compatibilidad de lo que aún no cubre son la plantilla de cómo se sustituye una pieza central sin romper a los usuarios.",
+        "madurez_senales": "3.529 estrellas · 87 forks · Rust · creado 2026-10-01 · último push 2026-12-01 · Apache-2.0 · 80 incidencias abiertas · +19 hoy en Trending · rama `main` · topics: ninguno declarado (verificado vía GitHub API; README en `main`). El paquete está en npm y el anuncio enlazado es una entrada del blog de Cloudflare. Ya estuvo en el boletín del 31 de octubre; hoy vuelve publicado como paquete instalable.",
+        "accion_sugerida": "**probar** — sobre un proyecto propio, `tsrs --noEmit` frente a `tsc --noEmit` mide lo único que importa aquí: minutos de espera y memoria.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:oxc-project/tsrs",
+          "rel": "implements",
+          "dst": "concept:typescript-checker-in-rust",
+          "primera_mencion": "2026-10-21"
+        },
+        {
+          "src": "repo:oxc-project/tsrs",
+          "rel": "competes_with",
+          "dst": "tool:typescript",
+          "primera_mencion": "2026-10-21"
+        },
+        {
+          "src": "repo:oxc-project/tsrs",
+          "rel": "complements",
+          "dst": "concept:rust-toolchain-for-frontend",
+          "primera_mencion": "2026-10-21"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "oxc-project-tsrs",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "cathrynlavery/diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Una skill de agente que dibuja diagramas como un único archivo HTML con SVG incrustado, sin dependencias ni fuentes externas: 54 tipos (flujo, arquitectura, secuencia, matrices, líneas de tiempo), un sistema de marca que se extrae del sitio del cliente, comprobación automática de contraste, exportación a PNG y SVG, servidor MCP y un chequeo para integración continua que revisa los diagramas comprometidos. Se instala en Claude Code, Codex, Cursor, Copilot, Factory Droid o Pi.",
+        "por_que_importa": "Ya hablamos de esta skill de diagramas el 2026-08-15; lo que cambia el cálculo es el formato de salida: un único HTML con SVG incrustado, sin dependencias ni fuentes externas. Para Código Sin Siesta es herramienta, no noticia: los ensayos y las presentaciones acaban pidiendo un diagrama y Mermaid se reconoce como plantilla a un kilómetro. Al ser un archivo que entra en el repositorio, se revisa en un diff y se publica sin volver a dibujarlo, y el chequeo en integración continua evita que se degrade con el tiempo.",
+        "madurez_senales": "77.405 estrellas · 5.401 forks · HTML · creado 2026-04-16 · último push 2026-12-01 · MIT · 33 incidencias abiertas · +897 hoy en Trending · rama `main` · topics: `agent-skills`, `claude-code`, `data-visualization`, `diagrams`, `svg` (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — instalar la skill y pedirle un diagrama con la paleta del boletín es la prueba que decide si sustituye a Mermaid en los ensayos.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:cathrynlavery/diagram-design",
+          "rel": "implements",
+          "dst": "concept:agent-skill",
+          "primera_mencion": "2026-08-15"
+        },
+        {
+          "src": "repo:cathrynlavery/diagram-design",
+          "rel": "solves",
+          "dst": "concept:diagram-generation",
+          "primera_mencion": "2026-08-15"
+        },
+        {
+          "src": "repo:cathrynlavery/diagram-design",
+          "rel": "relevant_to",
+          "dst": "concept:codigo-sin-siesta",
+          "primera_mencion": "2026-08-15"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "cathrynlavery-diagram-design",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "margelo/nitro-ui",
+      "url": "https://github.com/margelo/nitro-ui",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Framework para construir aplicaciones móviles nativas con React y TypeScript. En lugar de traducir componentes a través de un puente, dibuja vistas reales de UIKit y de Android en el hilo principal y de forma síncrona, y llama a Swift y Kotlin mediante enlaces tipados que Nitro genera a partir de la especificación en TypeScript. Maqueta con Lynx Starlight o con Yoga, y guarda las carpetas `ios/` y `android/` en el repositorio en lugar de regenerarlas. Lo firma Margelo, el estudio detrás de varias librerías nativas de React Native.",
+        "por_que_importa": "React Native cumplió una década con el mismo compromiso —un puente y un árbol de vistas propio— y aquí se propone quitarlo y hablar directamente con la plataforma: vistas reales de UIKit y Android, síncronas y en el hilo principal. El detalle que decide si un equipo de web puede mantener la aplicación sin abrir Xcode a diario es que las carpetas `ios/` y `android/` vivan en el repositorio en vez de regenerarse. Es la discusión correcta para un artículo: qué se gana al renderizar de verdad y qué se paga en mantenimiento. Con 935 estrellas y 237 incidencias abiertas, conviene tratarlo como proyecto joven.",
+        "madurez_senales": "935 estrellas · 19 forks · TypeScript · creado 2026-09-16 · último push 2026-12-02 · MIT · 237 incidencias abiertas · rama `main` · topics: `android`, `ios`, `mobile`, `native`, `react`, `ui` (verificado vía GitHub API; README en `main`). Documentación y sitio propio en nitro-ui.com.",
+        "accion_sugerida": "**vigilar** — 237 incidencias abiertas en un proyecto de tres meses se leen antes de mover una aplicación encima.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:margelo/nitro-ui",
+          "rel": "competes_with",
+          "dst": "framework:react-native",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:margelo/nitro-ui",
+          "rel": "uses",
+          "dst": "tool:nitro-modules",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:margelo/nitro-ui",
+          "rel": "enables",
+          "dst": "concept:native-ui-from-typescript",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "margelo-nitro-ui",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "chrisryugj/kordoc",
+      "url": "https://github.com/chrisryugj/kordoc",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Biblioteca, línea de comandos, API HTTP y servidor MCP para convertir documentos oficiales coreanos a Markdown y datos estructurados: HWP 3.x y 5.x, HWPX, HWPML, PDF, Excel, Word, PowerPoint y escaneos con OCR automático. Hace también el camino inverso: generar HWPX rellenando formularios y conservando el formato. El autor lo presenta como el trabajo de siete años como funcionario lidiando con ese formato.",
+        "por_que_importa": "Ya tratamos el MCP como plano de control el 2026-12-01; este repositorio responde a la pregunta que quedaba abierta: qué hace falta para que un agente lea papeleo de verdad. El interés no es Corea, es el patrón: un formato nacional cerrado, con tablas combinadas y plantillas obligatorias, exige un trabajo que ningún conversor genérico hace, y quien lo resuelve se queda con todo el público afectado. La misma pregunta vale aquí con los PDF del BOE o los formularios de la administración: la pieza que falta no es el modelo, es el parser y el contrato de datos.",
+        "madurez_senales": "3.205 estrellas · 555 forks · TypeScript · creado 2026-03-28 · último push 2026-12-02 · MIT · 5 incidencias abiertas · +16 hoy en Trending · rama `main` · topics: `hwp`, `pdf-to-markdown`, `mcp-server`, `ocr`, `rag` (verificado vía GitHub API; README en `main`). Según el README, 0,965 de puntuación agregada en el banco público de conversión de PDF y coincidencia de estructura en las 10.344 tablas de 2.424 documentos HWPX de prueba; esas cifras las publica el propio proyecto, no la API.",
+        "accion_sugerida": "**leer** — merece la pena por el diseño del conversor y por cómo expone la misma funcionalidad por biblioteca, CLI, HTTP y MCP a la vez.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:chrisryugj/kordoc",
+          "rel": "implements",
+          "dst": "concept:document-to-markdown",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:chrisryugj/kordoc",
+          "rel": "integrates",
+          "dst": "concept:mcp-control-plane",
+          "primera_mencion": "2026-12-01"
+        },
+        {
+          "src": "repo:chrisryugj/kordoc",
+          "rel": "solves",
+          "dst": "concept:structured-document-parsing",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "chrisryugj-kordoc",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "affaan-m/ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(314.791 estrellas, último push 2026-12-01, JavaScript) — reentrada solo por métricas: fue hallazgo principal el 3 de noviembre y hoy únicamente suma actividad en Trending; su proporción de forks sigue siendo lo que merece seguimiento, no una novedad editorial — señales: https://github.com/affaan-m/ECC",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/affaan-m/ECC",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "affaan-m-ecc",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "dickwu/apple-design-skill",
+      "url": "https://github.com/dickwu/apple-design-skill",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.407 estrellas, último push 2026-11-27, JavaScript) — revisor de interfaz que audita contra 123 páginas de las guías de Apple y traduce su vocabulario a Flutter, React Native, Tauri, Electron, SwiftUI y AppKit — señales: https://github.com/dickwu/apple-design-skill",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/dickwu/apple-design-skill",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "dickwu-apple-design-skill",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "Tracer-Cloud/opensre",
+      "url": "https://github.com/Tracer-Cloud/opensre",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(17.421 estrellas, último push 2026-12-02, Python) — agente para la fiabilidad de la integración continua: lee alertas de Datadog, Grafana o GitLab, busca la causa raíz y propone la corrección, con modelos locales servidos por Ollama entre las opciones — señales: https://github.com/Tracer-Cloud/opensre",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Tracer-Cloud/opensre",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "tracer-cloud-opensre",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "0kzh/glisse",
+      "url": "https://github.com/0kzh/glisse",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.391 estrellas, último push 2026-12-01, TypeScript) — reimplementación del vidrio líquido de iOS 26 como componentes web que llevan sus estilos consigo — señales: https://github.com/0kzh/glisse",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/0kzh/glisse",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "0kzh-glisse",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "HKUDS/CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(69.619 estrellas, último push 2026-11-20, Python) — capa que convierte programas de línea de comandos en herramientas manejables por un agente; doce días sin push invitan a esperar antes de meterlo en un flujo de trabajo — señales: https://github.com/HKUDS/CLI-Anything",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/HKUDS/CLI-Anything",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hkuds-cli-anything",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "rodrigonso/loopui",
+      "url": "https://github.com/rodrigonso/loopui",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(125 estrellas, último push 2026-12-01, C++) — framework de interfaz nativa en C++ con un arnés de línea de comandos para que un agente construya y pruebe la aplicación; avisa de que está antes de la versión 1.0 y de que aún no tiene accesibilidad de lector de pantalla — señales: https://github.com/rodrigonso/loopui",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/rodrigonso/loopui",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "rodrigonso-loopui",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 12,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 6,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "12/12 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
