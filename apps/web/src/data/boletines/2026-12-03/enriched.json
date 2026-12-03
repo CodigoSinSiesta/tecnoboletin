@@ -1,0 +1,315 @@
+{
+  "version": 2,
+  "date": "2026-12-03",
+  "boletin_origen": "2026-12-03-trending.md",
+  "resumen_ejecutivo": "- Microsoft publica FreeHand, un arnés de agentes de código que reduce la instrucción y deja al modelo decidir cómo trabajar; el coste de esa simplicidad es que ejecuta comandos sin aislamiento ni confirmación.\n- La ola de hoy también trae una ruta más acotada: Forma expone modelado 3D como herramientas MCP y CLI, y OrcaRouter Lite conecta agentes a varios proveedores con enrutamiento local y una alternativa alojada.\n- GitHub Trending y Trendshift suman proyectos frescos, pero buena parte son reentradas del boletín de ayer; priorizo los cambios nuevos que aportan una arquitectura o un riesgo concreto.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily y rebanadas de TypeScript, Python, Rust y Go (87 repositorios únicos); GitHub API (10 repos verificados y README consultados desde la rama por defecto). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "microsoft/FreeHand",
+      "url": "https://github.com/microsoft/FreeHand",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "un arnés de agente de programación que presenta al modelo una instrucción breve, una herramienta de terminal y un contexto que el propio modelo puede editar. Incluye interfaz de línea de comandos y web, sesiones interactivas o sin supervisión, conexión con proveedores y un panel de contexto, coste y duración. El README enlaza un artículo técnico y compara resultados en cinco bancos de pruebas con otros arneses.",
+        "por_que_importa": "Ya tocamos el concepto de arnés de agente el 2026-08-25; lo nuevo aquí es la tesis: buena parte de lo que hoy resuelve un marco de trabajo extenso podría decidirlo el modelo con una instrucción breve, una terminal y contexto editable. La comparación útil no es repetir sus cinco bancos de pruebas, sino mirar qué tareas mejoran y qué controles desaparecen al reducir la capa de orquestación. Antes de probarlo, el aviso del README manda: los comandos se ejecutan con los permisos del usuario, sin aislamiento ni aprobación automática.",
+        "madurez_senales": "1.015 estrellas · 81 forks · Python · creado 2026-11-17 · último push 2026-12-03 · MIT · 31 incidencias abiertas · topics: `agent-harness`, `agentopt`, `ai-agents`, `cli`, `coding-agent`, `llm-agents`, `terminal-agent` (verificado vía GitHub API; README en `main`). El README marca el proyecto como alfa; la ausencia de aislamiento está documentada en `docs/security.md`.",
+        "accion_sugerida": "**leer** — comparar su diseño y el modelo de seguridad con los arneses que separan permisos, herramientas y aprobación humana.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:microsoft/FreeHand",
+          "rel": "implements",
+          "dst": "concept:agent-harness",
+          "primera_mencion": "2026-08-25"
+        },
+        {
+          "src": "repo:microsoft/FreeHand",
+          "rel": "competes_with",
+          "dst": "concept:coding-agent-harness",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:microsoft/FreeHand",
+          "rel": "risk",
+          "dst": "concept:unsandboxed-agent-execution",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "microsoft-freehand",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "wrong-nebula/forma",
+      "url": "https://github.com/wrong-nebula/forma",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "motor de modelado de sólidos y mallas, escrito en Rust, que expone operaciones declarativas mediante una línea de comandos, WebAssembly y un servidor MCP. El agente combina primitivas y operaciones geométricas sin tener que manipular índices de vértices; también puede inspeccionar, transformar y exportar modelos. El repositorio ofrece una guía específica para integrarlo con agentes.",
+        "por_que_importa": "Es un caso concreto y comprobable de cómo reducir una aplicación especializada a un puñado de operaciones que un agente puede leer: primitivas y operaciones geométricas por línea de comandos, WebAssembly y MCP, sin que el modelo tenga que manipular índices de vértices. Ya cubrimos el patrón de plano de control MCP el 2026-12-01; aquí se ve aplicado a CAD. Con una cautela: el repositorio se creó ayer, así que las cifras de rendimiento y tamaño que anuncia están sin validar por terceros.",
+        "madurez_senales": "4.268 estrellas · 355 forks · Rust · creado 2026-12-02 · último push 2026-12-03 · GPL-3.0 · 59 incidencias abiertas · topics: `3d`, `3mf`, `ai-agents`, `cad`, `gltf`, `mcp`, `rust`, `step` (verificado vía GitHub API; README en `main`). El repositorio se creó ayer; las cifras de rendimiento y tamaño del binario son afirmaciones del README, no de la API.",
+        "accion_sugerida": "**probar** — generar una pieza sencilla por MCP y revisar si las operaciones declarativas evitan errores típicos de la geometría 3D.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:wrong-nebula/forma",
+          "rel": "implements",
+          "dst": "concept:agent-native-cad",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:wrong-nebula/forma",
+          "rel": "integrates",
+          "dst": "concept:mcp-control-plane",
+          "primera_mencion": "2026-12-01"
+        },
+        {
+          "src": "repo:wrong-nebula/forma",
+          "rel": "enables",
+          "dst": "concept:declarative-agent-tools",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "wrong-nebula-forma",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "Continuum-AI-Corp/OrcaRouter-Lite",
+      "url": "https://github.com/Continuum-AI-Corp/OrcaRouter-Lite",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "puerta de enlace de modelos que se ejecuta en un equipo o servidor propio y ofrece compatibilidad con las API de OpenAI, Anthropic y Gemini. Puede dirigir solicitudes desde varios agentes de programación y permite elegir las credenciales del proveedor; el producto de escritorio configura clientes conocidos, incluido Hermes. El README separa claramente el componente local de su servicio alojado opcional.",
+        "por_que_importa": "La puerta de enlace de modelos ya la tratamos el 2026-09-09 y el enfoque local-first el 2026-09-03; lo que añade valor aquí es la distinción que el propio README hace entre el componente local y un servicio alojado opcional. Que exponga API compatible con OpenAI, Anthropic y Gemini no garantiza que el prompt no salga de tu máquina. Por eso conviene evaluarlo como infraestructura: qué endpoint recibe el prompt, dónde se aplican los reintentos y qué credenciales se guardan.",
+        "madurez_senales": "3.894 estrellas · 515 forks · Python · creado 2026-05-03 · último push 2026-12-03 · MIT · 50 incidencias abiertas · topics: `ai-gateway`, `ai-model-gateway`, `anthropic-api`, `byok`, `gemini-api`, `llm-router`, `openai-compatible` (verificado vía GitHub API; README en `main`). El README documenta expresamente el modo local y el respaldo alojado.",
+        "accion_sugerida": "**probar** — verificar con una petición de prueba qué proveedor recibe el tráfico y qué configuración queda escrita en un cliente.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Continuum-AI-Corp/OrcaRouter-Lite",
+          "rel": "implements",
+          "dst": "concept:llm-gateway",
+          "primera_mencion": "2026-09-09"
+        },
+        {
+          "src": "repo:Continuum-AI-Corp/OrcaRouter-Lite",
+          "rel": "integrates",
+          "dst": "concept:coding-agent-provider-config",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:Continuum-AI-Corp/OrcaRouter-Lite",
+          "rel": "relevant_to",
+          "dst": "concept:local-first-ai",
+          "primera_mencion": "2026-09-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "continuum-ai-corp-orcarouter-lite",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "laravel/go",
+      "url": "https://github.com/laravel/go",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "esqueleto de aplicación de Laravel para Go, con documentación oficial y el núcleo del framework publicado aparte. La documentación enumera enrutado, ORM, validación, sesiones, caché, migraciones, colas, tareas concurrentes, flujos duraderos, eventos e integración de interfaz con Inertia; el repositorio de aplicación es el punto de partida para construir un proyecto.",
+        "por_que_importa": "El 2026-12-02 cubrimos el port de Laravel a Rust; hoy se suma el de Go, así que ya hay dos lenguajes fuera de PHP y la estrategia se puede comparar con algo más que un anuncio aislado. El interés está en qué partes del modelo de framework sobreviven intactas entre lenguajes —enrutado, ORM, validación, colas, migraciones— y cuáles exigen integraciones nuevas, como Inertia en la interfaz. No hay base para dar por hecho que la experiencia sea idéntica a PHP ni que el rendimiento mejore: el repositorio nació el 2026-11-10 y sigue en la rama 0.x.",
+        "madurez_senales": "1.218 estrellas · 42 forks · Go · creado 2026-11-10 · último push 2026-12-03 · MIT · 19 incidencias abiertas · sin topics declarados (verificado vía GitHub API; README en `0.x`). La relación con el hallazgo de ayer es una novedad sustancial: se incorpora un segundo lenguaje y un núcleo de framework propio.",
+        "accion_sugerida": "**leer** — comparar la guía oficial y el núcleo de Go con el port a Rust para distinguir las piezas compartidas de las específicas.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:laravel/go",
+          "rel": "implements",
+          "dst": "concept:fullstack-framework-in-go",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:laravel/go",
+          "rel": "extends",
+          "dst": "concept:laravel-ecosystem",
+          "primera_mencion": "2026-12-02"
+        },
+        {
+          "src": "repo:laravel/go",
+          "rel": "relevant_to",
+          "dst": "concept:cross-language-framework-design",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "laravel-go",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "dmtrKovalenko/fframes",
+      "url": "https://github.com/dmtrKovalenko/fframes",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.713 estrellas, último push 2026-12-03, Rust) — marco para componer y renderizar vídeo desde código, con vista previa en tiempo real y una habilidad para agentes; la afirmación de ser más rápido que Remotion es del README — señales: https://github.com/dmtrKovalenko/fframes",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/dmtrKovalenko/fframes",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "dmtrkovalenko-fframes",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "janestreet/agent_skills",
+      "url": "https://github.com/janestreet/agent_skills",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(15.118 estrellas, último push 2026-11-30, no declarado) — colección de habilidades de Jane Street en formato `SKILL.md`; el propio proyecto dice que procede de su repositorio interno — señales: https://github.com/janestreet/agent_skills",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/janestreet/agent_skills",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "janestreet-agent-skills",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "VoltAgent/awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(132.103 estrellas, último push 2026-12-02, no declarado) — catálogo de archivos de diseño que describen sistemas visuales de marcas para orientar interfaces generadas por agentes — señales: https://github.com/VoltAgent/awesome-design-md",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/VoltAgent/awesome-design-md",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "voltagent-awesome-design-md",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "Edge0-AI/Edge0",
+      "url": "https://github.com/Edge0-AI/Edge0",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(10.344 estrellas, último push 2026-12-01, C++) — marco de inferencia local para modelos MoE grandes, con motor común para varios sistemas; reentrada de hoy sin nueva versión identificada — señales: https://github.com/Edge0-AI/Edge0",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Edge0-AI/Edge0",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "edge0-ai-edge0",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(332.148 estrellas, último push 2026-11-28, Shell) — metodología de desarrollo para agentes basada en habilidades componibles; ya salió ayer y no se identifica un cambio sustancial hoy — señales: https://github.com/obra/superpowers",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/obra/superpowers",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "obra-superpowers",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 9,
+    "items_hallazgo_principal": 4,
+    "items_radar_secundario": 5,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "9/9 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "4/4 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}

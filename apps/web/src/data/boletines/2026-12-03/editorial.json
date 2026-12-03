@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "date": "2026-12-03",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "FreeHand encoge el arnés mientras las herramientas se multiplican",
+  "posicionamiento": "El eje del día es el reparto de responsabilidad entre el modelo y el código que lo envuelve. FreeHand lo desplaza hacia el modelo; Forma y OrcaRouter lo sacan fuera, a herramientas y endpoints auditables. Laravel/go plantea la misma pregunta en otro terreno: qué sobrevive al cambiar de lenguaje.",
+  "convergencia_stack_css": "OrcaRouter Lite es la pieza que toca el stack local-first de forma directa: apunta a Hermes, guarda credenciales propias y distingue local de alojado. FreeHand va en sentido contrario, sin aislamiento. Forma respeta la línea de no fiarse de cifras sin verificar.",
+  "cruzado_grafo": "Cuatro nodos vuelven con fecha: agent-harness (2026-08-25), mcp-control-plane (2026-12-01), llm-gateway (2026-09-09) y local-first-ai (2026-09-03); laravel-ecosystem enlaza con ayer. Estrenan unsandboxed-agent-execution, agent-native-cad y fullstack-framework-in-go.",
+  "tendencias_5_boletines": "La serie se sostiene: ayer Laravel saltó a Rust y hoy a Go, así que la reescritura multi-lenguaje deja de ser anécdota y pasa a ser línea. El plano de control MCP del 2026-12-01 reaparece en Forma; la puerta de enlace del 2026-09-09 vuelve en clave local.",
+  "alertas": [
+    "FreeHand ejecuta comandos con los permisos del usuario, sin aislamiento ni confirmación: probarlo con credenciales reales es mala idea.",
+    "Forma se creó ayer; sus cifras de rendimiento y tamaño no tienen validación de terceros.",
+    "laravel/go está en 0.x desde el 2026-11-10: no hay base para dar por hecha la paridad con PHP ni una mejora de rendimiento.",
+    "Compatibilidad con las API de OpenAI, Anthropic y Gemini no implica que el prompt se quede en tu máquina; OrcaRouter separa local y alojado, no los confundas."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "vigilar",
+      "item_idx": 0,
+      "razon": "Ver si la tesis del arnés mínimo aguanta en tareas reales y qué controles se pierden al quitar la capa de orquestación."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 1,
+      "razon": "Probar el CLI: comprobar si las operaciones declarativas bastan sin que el agente manipule índices de vértices."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 2,
+      "razon": "Leer el README para separar qué endpoint recibe el prompt y dónde quedan las credenciales; encaja con el stack local-first."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 3,
+      "razon": "El segundo port de Laravel fuera de PHP convierte la comparación de ayer en serie, material directo para el hilo de frameworks."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}
