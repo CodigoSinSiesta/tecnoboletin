@@ -1,0 +1,382 @@
+{
+  "version": 2,
+  "date": "2026-12-04",
+  "boletin_origen": "2026-12-04-trending.md",
+  "resumen_ejecutivo": "- MiniMax publica el informe técnico de M4, un modelo de mezcla de expertos de 2,74 billones de parámetros con 66.000 millones activos y ventana de un millón de tokens; los pesos todavía no están disponibles y buena parte de las cifras son afirmaciones del propio informe.\n- En el extremo contrario, Lyra entrena un transformer de 326 millones en una sola tarjeta de 8 GB y documenta los nueve fallos que encontró por el camino: el material útil no es el modelo, es el registro de errores.\n- El debate sobre reescribir en Rust se puede leer hoy con dos ejemplos enfrentados: WordPress reescrito entero como un binario nativo y una herramienta que propone portar solo la función lenta.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 85 repositorios únicos) y GitHub API (13 repos verificados, con README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "MiniMax-AI/MiniMax-M4",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "repositorio del informe técnico de MiniMax-M4, un modelo de mezcla de expertos nativamente multimodal: 2,74 billones de parámetros totales, 66.000 millones activos por token y ventana de contexto de un millón de tokens. El documento describe dos piezas propias para la memoria de inferencia —atención dispersa MSA2 y MFlashKV, que descarga la caché de claves y valores a unidades SSD sin perder latencia— y una estrategia de entrenamiento por refuerzo en dos fases: escalar en varios clústeres con expertos de dominio y luego consolidar esos modelos en uno solo mediante destilación con varios profesores. El README indica que los pesos se publicarán «pronto»; hoy solo hay informe y figuras.",
+        "por_que_importa": "El interés no está en el tamaño sino en dónde el informe sitúa la eficiencia: diseño conjunto de modelo y sistema, descarga de la caché de claves y valores a SSD y entrenamiento repartido entre clústeres. Ese enfoque de caché por niveles ya lo cubrimos el 2026-08-17, y el de inferencia MoE el 2026-10-05; M4 los lleva al extremo, y afecta también a quien sirve modelos pequeños en hardware propio porque marca hacia dónde va el coste por token. Aviso honesto: sin pesos publicados nada es reproducible, así que la comparación con modelos abiertos queda pendiente de verificación independiente.",
+        "madurez_senales": "666 estrellas · 26 forks · lenguaje no declarado · creado 2026-12-03 · último push 2026-12-04 · sin licencia declarada · 2 incidencias abiertas · topics: ninguno declarado · rama `main` (verificado vía GitHub API; README accesible en `main`). El repositorio tiene un día de vida y el propio README reconoce que los pesos no están liberados.",
+        "accion_sugerida": "**leer** — el informe es la única fuente disponible hasta que haya pesos, y sus tres decisiones de sistema se entienden sin ejecutar nada.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:MiniMax-AI/MiniMax-M4",
+          "rel": "implements",
+          "dst": "concept:moe-inference",
+          "primera_mencion": "2026-10-05"
+        },
+        {
+          "src": "repo:MiniMax-AI/MiniMax-M4",
+          "rel": "extends",
+          "dst": "concept:tiered-kv-cache-inference",
+          "primera_mencion": "2026-08-17"
+        },
+        {
+          "src": "repo:MiniMax-AI/MiniMax-M4",
+          "rel": "relevant_to",
+          "dst": "repo:deepseek-ai/DeepInfer",
+          "primera_mencion": "2026-10-21"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "minimax-ai-minimax-m4",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "cullenwebber/wprs",
+      "url": "https://github.com/cullenwebber/wprs",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "sistema de gestión de contenidos nativo escrito en Rust y compilado en un único binario que no necesita PHP ni PHP-FPM. Incluye panel de administración, editor de bloques, biblioteca de medios, multisede, tareas programadas, RSS, mapas de sitio, importación y exportación WXR, 257 rutas de la API REST, 77 métodos XML-RPC y su propia línea de comandos. Guarda en MySQL, MariaDB, PostgreSQL o SQLite embebida, y puede desplegarse en un servidor propio, en Cloudflare Containers o en Vercel. El precio está escrito en el propio README: los complementos y los temas clásicos de PHP no se ejecutan; hay que reescribirlos como cajas de Rust con su SDK, y solo los temas de bloques funcionan tal cual.",
+        "por_que_importa": "Es el caso extremo del port completo y sirve para discutir qué parte de un ecosistema es software y qué parte es la comunidad de extensiones. El README no esconde la factura: sin PHP no hay plugins, y esa honestidad lo hace más útil que cualquier comparativa de velocidad, porque el lector puede decidir si su sitio vive de temas de bloques o de un plugin que nunca se portará. Ya tratamos el coste del runtime PHP el 2026-10-22; esto es ese mismo debate llevado al límite, ahora con la comunidad de extensiones como precio explícito. Las cifras de rendimiento son medidas por el autor, sin verificación independiente.",
+        "madurez_senales": "323 estrellas · 30 forks · Rust · creado 2026-11-15 · último push 2026-12-04 · licencia GPL-2.0-or-later según el README, marcada como NOASSERTION por la API · 0 incidencias abiertas · sin topics declarados · rama `main` (verificado vía GitHub API; README en `main`). El README declara 1.700 páginas dinámicas por segundo y 64,3 MiB de memoria en reposo frente a 686,1 MiB de diez procesos de PHP; son cifras del autor.",
+        "accion_sugerida": "**explorar** — montar el binario con SQLite y cargar un tema de bloques aclara en media hora cuánto del ecosistema sobrevive.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:cullenwebber/wprs",
+          "rel": "implements",
+          "dst": "concept:single-binary-cms",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:cullenwebber/wprs",
+          "rel": "competes_with",
+          "dst": "tool:wordpress",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:cullenwebber/wprs",
+          "rel": "relevant_to",
+          "dst": "concept:php-runtime",
+          "primera_mencion": "2026-10-22"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "cullenwebber-wprs",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "luka0x12/Lyra",
+      "url": "https://github.com/luka0x12/Lyra",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "pipeline completo —datos, preentrenamiento, ajuste supervisado e interfaz de chat en terminal— de un transformer decodificador de 326 millones de parámetros entrenado desde cero sobre 6.400 millones de tokens con una RTX 3060 Ti de 8 GB. El README detalla la mezcla de datos, la pérdida de validación alcanzada, el ajuste con unos 78.000 ejemplos y el coste físico: unas 180 horas de reloj y 57 kWh. Los pesos están en Hugging Face, con licencia no comercial por la mezcla de datos de ajuste. Lo más valioso está aparte: un registro de nueve fallos con nombre y explicación, desde una pérdida que parecía ocho veces mayor por un error de la interfaz hasta una reanudación que cargaba un punto de control de 20.000 pasos antes y tiraba diez horas de cálculo.",
+        "por_que_importa": "Para Código Sin Siesta el género que funciona no es «mira mi modelo» sino «mira los errores que cometí y cómo los detecté». El registro de nueve fallos es material didáctico de primera: cada entrada describe un síntoma visible, una causa que no era la obvia y la corrección concreta. Ya escribimos el 2026-11-03 sobre entrenar con hardware barato, y aquí hay cifras de tiempo, energía y pérdida que cualquiera puede intentar reproducir. Encaja además con la línea de educación en ingeniería de IA que seguimos desde el 2026-11-01.",
+        "madurez_senales": "906 estrellas · 98 forks · Python · creado 2026-12-02 · último push 2026-12-03 · Apache-2.0 en el código, pesos CC-BY-NC-4.0 · 3 incidencias abiertas · sin topics declarados · rama `main` (verificado vía GitHub API; README en `main`). El autor se presenta en el README como un chaval de 14 años de Serbia; esa afirmación no se puede verificar desde la API.",
+        "accion_sugerida": "**leer** — el registro de fallos se lee en veinte minutos y sirve aunque nunca se entrene un modelo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:luka0x12/Lyra",
+          "rel": "implements",
+          "dst": "concept:low-cost-llm-training",
+          "primera_mencion": "2026-11-03"
+        },
+        {
+          "src": "repo:luka0x12/Lyra",
+          "rel": "relevant_to",
+          "dst": "concept:llm-inference-learning",
+          "primera_mencion": "2026-10-30"
+        },
+        {
+          "src": "repo:luka0x12/Lyra",
+          "rel": "enables",
+          "dst": "concept:ai-engineering-education",
+          "primera_mencion": "2026-11-01"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "luka0x12-lyra",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "domcyrus/rustnet",
+      "url": "https://github.com/domcyrus/rustnet",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "monitor de red para terminal que muestra conexiones TCP, UDP y QUIC en vivo con atribución al proceso cuando el sistema lo permite, en Linux, macOS, Windows y FreeBSD. Inspecciona paquetes para identificar protocolos de aplicación —HTTP, TLS con nombre de servidor, DNS, SSH, QUIC—, filtra por proceso, dirección, puerto o protocolo, y en modo sin interfaz emite instantáneas JSON con deltas y hallazgos para poder engancharlo a un script. Añade sockets del equipo, análisis pasivo de DNS, salud del saludo TCP y exportación a PCAP o PCAPNG para abrir en Wireshark; reduce privilegios después de arrancar y usa el aislamiento del sistema cuando está disponible.",
+        "por_que_importa": "La pregunta «¿qué está hablando con qué desde mi máquina?» aparece cada vez más con agentes que ejecutan comandos y abren conexiones por su cuenta, y responderla solía exigir tres herramientas distintas. Que la salida sea JSON versionado cambia el uso: deja de ser una ventana para mirar y pasa a ser una fuente para registrar qué hizo un proceso durante una sesión, justo lo que venimos pidiendo a la observabilidad de agentes desde el 2026-08-29. Lleva más de año y medio publicando versiones y está empaquetado en varias distribuciones, lo que reduce el riesgo de adoptarlo como herramienta de diagnóstico.",
+        "madurez_senales": "5.463 estrellas · 259 forks · Rust · creado 2025-04-27 · último push 2026-12-03 · Apache-2.0 · 22 incidencias abiertas · topics: `cli`, `dpi`, `ebpf`, `geoip`, `landlock`, `netstat-alternative`, `network-monitoring`, `packet-capture` · rama `main` (verificado vía GitHub API; README en `main`). La versión destacada en el README es la 1.8.0.",
+        "accion_sugerida": "**probar** — ejecutarlo mientras un agente trabaja y guardar la salida JSON da un registro que hoy no se obtiene sin montar captura a mano.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:domcyrus/rustnet",
+          "rel": "implements",
+          "dst": "concept:process-level-network-observability",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:domcyrus/rustnet",
+          "rel": "relevant_to",
+          "dst": "concept:agent-observability",
+          "primera_mencion": "2026-08-29"
+        },
+        {
+          "src": "repo:domcyrus/rustnet",
+          "rel": "complements",
+          "dst": "concept:local-first-development",
+          "primera_mencion": "2026-11-14"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "domcyrus-rustnet",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "github/spec-kit",
+      "url": "https://github.com/github/spec-kit",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "conjunto de plantillas, comandos y extensiones para que un agente de código trabaje con un proceso documentado en lugar de improvisar. La versión actual separa tres entradas independientes: desarrollo guiado por especificación, que lleva un documento desde el plan hasta la implementación y la convergencia; reparación de fallos, con causa evaluada, arreglo acotado y verificación registrada; y evaluación de ideas, que termina en seguir, aclarar o parar con evidencia. Las extensiones permiten añadir puertas de calidad, comandos y procesos propios, y las integraciones conectan el kit con distintos agentes.",
+        "por_que_importa": "La conversación sobre metodología suele quedarse en diagramas; aquí hay artefactos concretos —plantillas, comandos y puertas de calidad— que se pueden leer y discutir. Para el flujo de Código Sin Siesta lo interesante es el orden: entender el problema y escribir el contrato antes de elegir herramienta, justo lo contrario de empezar por el modelo o el framework; es la misma tesis del desarrollo guiado por especificación que cubrimos el 2026-10-07. La tercera entrada, evaluar una idea antes de invertir, es la menos común en este tipo de kits y la que más se parece a una decisión editorial.",
+        "madurez_senales": "153.729 estrellas · 13.818 forks · Python · creado 2025-08-21 · último push 2026-12-03 · MIT · 263 incidencias abiertas · +198 hoy en Trending · topics: `ai`, `copilot`, `prd`, `spec`, `spec-driven` · rama `main` (verificado vía GitHub API; README en `main`). La última versión publicada es la 1.4.7, del 2026-12-02. Ya apareció en el boletín del 3 de noviembre; vuelve con la estructura de tres procesos y las extensiones.",
+        "accion_sugerida": "**leer** — comparar sus plantillas con un proceso propio es más útil que instalarlo sin haber decidido antes qué se quiere especificar.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:github/spec-kit",
+          "rel": "implements",
+          "dst": "concept:spec-driven-development",
+          "primera_mencion": "2026-10-07"
+        },
+        {
+          "src": "repo:github/spec-kit",
+          "rel": "integrates",
+          "dst": "concept:coding-agent-harness",
+          "primera_mencion": "2026-11-03"
+        },
+        {
+          "src": "repo:github/spec-kit",
+          "rel": "enables",
+          "dst": "concept:agent-harness",
+          "primera_mencion": "2026-08-25"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "github-spec-kit",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "EL4CTEO/fast-anything",
+      "url": "https://github.com/EL4CTEO/fast-anything",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(6.103 estrellas, último push 2026-12-03, Rust) — perfila la aplicación, encarga al agente portar solo las funciones lentas y verifica el port contra llamadas reales grabadas; ya salió el 23 de noviembre con 2.382 estrellas y hoy vuelve con casi el triple, sin cambio de discurso — señales: https://github.com/EL4CTEO/fast-anything",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/EL4CTEO/fast-anything",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "el4cteo-fast-anything",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "VRonGitHub/RustCord",
+      "url": "https://github.com/VRonGitHub/RustCord",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(247 estrellas, último push 2026-12-04, Rust) — cliente no oficial de Discord nativo, sin Electron, con interfaz egui; su licencia PolyForm Noncommercial impide uso comercial y el propio README avisa de que los clientes alternativos van contra los términos de Discord — señales: https://github.com/VRonGitHub/RustCord",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/VRonGitHub/RustCord",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "vrongithub-rustcord",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "jzbz/patina",
+      "url": "https://github.com/jzbz/patina",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(517 estrellas, último push 2026-12-02, Rust) — reproductor de vídeo con interfaz Slint sobre mpv, con cliente de Jellyfin y de YouTube sin cuenta; el mismo autor publica hoy un gestor OpenPGP y un controlador de reproductores BluOS con el mismo enfoque de escritorio nativo — señales: https://github.com/jzbz/patina",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/jzbz/patina",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jzbz-patina",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "jzbz/rpgp",
+      "url": "https://github.com/jzbz/rpgp",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(285 estrellas, último push 2026-12-02, Rust) — gestor de certificados OpenPGP para escritorio construido sobre Sequoia y Slint; útil como ejemplo de aplicación criptográfica con interfaz nativa y de cómo reparte ese trabajo un solo desarrollador — señales: https://github.com/jzbz/rpgp",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/jzbz/rpgp",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jzbz-rpgp",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "multica-ai/multica",
+      "url": "https://github.com/multica-ai/multica",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(59.110 estrellas, último push 2026-12-04, Go) — tablero de tareas compartido donde personas y agentes de código trabajan como compañeros de equipo, autoalojable; su licencia es Apache-2.0 con condiciones adicionales en la parte I del fichero, así que no es Apache-2.0 a secas — señales: https://github.com/multica-ai/multica",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/multica-ai/multica",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "multica-ai-multica",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "jiwoochris/artex-global",
+      "url": "https://github.com/jiwoochris/artex-global",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(5.890 estrellas, último push 2026-11-19, Go) — marco multiagente de pruebas de penetración autónomas con enfoque defensivo y traducciones; la proporción entre estrellas y forks es anómala y no hay push desde hace dos semanas — señales: https://github.com/jiwoochris/artex-global",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/jiwoochris/artex-global",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jiwoochris-artex-global",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 11,
+    "items_hallazgo_principal": 5,
+    "items_radar_secundario": 6,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "11/11 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "5/5 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}

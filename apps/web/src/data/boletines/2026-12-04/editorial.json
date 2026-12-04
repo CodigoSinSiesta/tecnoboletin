@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "date": "2026-12-04",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "MiniMax M4 y Lyra miden la misma escala desde extremos opuestos",
+  "posicionamiento": "La escala se mueve hoy en dos direcciones: M4 lleva el MoE a 2,74 billones de parámetros y Lyra entrena 326 millones en una tarjeta de 8 GB. Lo que los une no es el tamaño sino el coste por token y el registro de lo que falló.",
+  "convergencia_stack_css": "Lo más cercano al stack local-first es rustnet: su salida JSON versionada convierte el monitor en fuente de registro de lo que abre un proceso, la observabilidad que venimos pidiendo a los agentes locales. Lyra apunta a lo mismo desde el hardware propio.",
+  "cruzado_grafo": "Entran por primera vez el CMS de binario único y la observabilidad de red por proceso, ambos con primera_mencion nula. El resto refuerza nodos ya vistos: inferencia MoE desde 2026-10-05 y caché por niveles desde 2026-08-17.",
+  "tendencias_5_boletines": "Engancha con el 2026-12-02: el debate de reescribir en Rust sigue donde se quedó, ahora con wprs como port completo y la comunidad de plugins como factura. La pregunta del 2026-12-03 sobre quién asume la responsabilidad se traslada al coste por token.",
+  "alertas": [
+    "M4 no tiene pesos publicados: ninguna cifra del informe es reproducible todavía",
+    "Las comparativas de M4 las firma el propio autor del modelo",
+    "wprs mide rendimiento por su autor, sin verificación independiente",
+    "Lyra: pérdida de validación y coste en kWh sin revisión externa"
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 2,
+      "razon": "El registro de nueve fallos con síntoma, causa no obvia y corrección es material didáctico directamente reutilizable en un artículo."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 0,
+      "razon": "Sin pesos no hay nada que probar; merece seguimiento hasta que se publique la comprobación independiente."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 3,
+      "razon": "La salida JSON convierte el monitor en registro de sesión de agente, justo el hueco de observabilidad local que no tenemos cubierto."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 1,
+      "razon": "El coste explícito de perder el ecosistema de plugins es el ángulo honesto del debate Rust que quedó abierto el 2026-12-02."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 4,
+      "razon": "Interesa el orden de las tres entradas; conviene ver si el kit mantiene el contrato antes de la herramienta."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}
