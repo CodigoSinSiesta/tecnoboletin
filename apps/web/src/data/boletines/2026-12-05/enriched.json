@@ -1,0 +1,473 @@
+{
+  "version": 2,
+  "date": "2026-12-05",
+  "boletin_origen": "2026-12-05-trending.md",
+  "resumen_ejecutivo": "- El día lo dominan las reescrituras que prometen paridad medible: Pandoc, WordPress y hasta el navegador headless aparecen reescritos como binarios nativos, con bancos de pruebas que comparan su salida contra la herramienta original.\n- OpenAI publica mcpfs, una demo que monta servidores MCP como sistema de ficheros de solo lectura: la interfaz del agente deja de ser una API de herramientas y pasa a ser rutas, ayuda y comandos.\n- En el extremo del hardware aparecen dos motores de inferencia —uno para vídeo de MiniMax-H3 y otro para modelos grandes en equipos de consumo— y una licencia source-available que hay que leer antes de recomendar nada.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 64 repositorios únicos) y GitHub API (18 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "openai/mcpfs",
+      "url": "https://github.com/openai/mcpfs",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "demo de OpenAI que expone uno o varios servidores MCP como un sistema de ficheros de solo lectura, montado con FUSE en Linux o servido a una máquina virtual por virtio-fs. Cada herramienta aparece como un ejecutable dentro de `tools/`, con su manual accesible con `--help`, y se invoca con opciones con nombre o con JSON; los recursos y las skills quedan como ficheros normales. Admite servidores por HTTP con testigo de portador, servidores locales por entrada y salida estándar, y varios servidores en un mismo montaje, con prefijos para resolver nombres repetidos.",
+        "por_que_importa": "Cambia el contrato entre agente y herramienta: en vez de una sesión de protocolo con llamadas estructuradas, el agente lista un directorio, lee un manual y ejecuta un comando, que es lo que ya sabe hacer un modelo entrenado con terminal. Ya cubrimos el servidor MCP nativo el 2026-09-23 y el servidor MCP de proveedor oficial el 2026-08-28; esto mueve la misma pieza al sistema de ficheros. El propio README pone la objeción: es una demo, no está lista para producción, y montar un servidor procesa su catálogo antes de abrir nada, así que solo vale con servidores de confianza.",
+        "madurez_senales": "472 estrellas · 27 forks · Rust · creado 2026-12-01 · último push 2026-12-01 · Apache-2.0 · 1 incidencia abierta · sin topics declarados · rama `main` (verificado vía GitHub API; README en `main`). El README se describe como «demo para desarrolladores» y recomienda HTTPS siempre que se envíe un testigo.",
+        "accion_sugerida": "**explorar** — montar el ejemplo de un solo servidor con FUSE cuesta minutos y aclara si el modelo maneja rutas y manuales mejor que una API de herramientas.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:openai/mcpfs",
+          "rel": "implements",
+          "dst": "concept:mcp-as-filesystem",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:openai/mcpfs",
+          "rel": "integrates",
+          "dst": "concept:mcp-server-native",
+          "primera_mencion": "2026-09-23"
+        },
+        {
+          "src": "repo:openai/mcpfs",
+          "rel": "relevant_to",
+          "dst": "concept:official-vendor-mcp-server",
+          "primera_mencion": "2026-08-28"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "openai-mcpfs",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "weavon/weavon",
+      "url": "https://github.com/weavon/weavon",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "reescritura de Pandoc en Rust que puede invocarse como `pandoc` en modo de compatibilidad 3.13. Convierte Markdown, HTML, Word, LaTeX y otros formatos; añade filtros Lua 5.4, citas bibliográficas, motor de PDF propio sin TeX, filtros WebAssembly en sandbox, enlaces para Python y Node, servidor MCP y diagnóstico para editores. El instalador tiene una opción que deja un enlace `pandoc` apuntando al binario, de modo que los guiones existentes siguen funcionando sin cambios.",
+        "por_que_importa": "Lo interesante no es que sea más rápido, sino cómo demuestra que es un clon: compara su salida con la de Pandoc unidad a unidad y publica la lista de diferencias conocidas. Ese es el material que casi nunca aparece en una reescritura —no «somos compatibles», sino qué casos siguen fallando— y es transferible a cualquier port. Ya tocamos la conversión de ficheros local-first el 2026-10-10; aquí el añadido es la biblioteca embebible (WebAssembly, Python, Node), que un ejecutable de línea de comandos no puede dar.",
+        "madurez_senales": "389 estrellas · 8 forks · Rust · creado 2026-11-09 · último push 2026-12-05 · Apache-2.0 según la API, con licencia doble MIT o Apache-2.0 en el README · 2 incidencias abiertas · topics: `pandoc`, `drop-in-replacement`, `citeproc`, `docx`, `epub`, `markdown`, `llm` · rama `main` (verificado vía GitHub API; README en `main`). Versión v0.2.0; el README declara un 99,93 % de paridad (65.891 de 65.937 unidades del banco de pruebas) y un binario de 9,26 MB.",
+        "accion_sugerida": "**leer** — la lista de diferencias y el banco de pruebas enseñan más sobre compatibilidad que el escaparate de formatos.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:weavon/weavon",
+          "rel": "competes_with",
+          "dst": "tool:pandoc",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:weavon/weavon",
+          "rel": "implements",
+          "dst": "concept:drop-in-replacement-parity",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:weavon/weavon",
+          "rel": "relevant_to",
+          "dst": "concept:local-first-file-conversion",
+          "primera_mencion": "2026-10-10"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "weavon-weavon",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "hyscaler/HyScribe",
+      "url": "https://github.com/hyscaler/HyScribe",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "reemplazo de WordPress escrito en Rust que se apunta a una base de datos y a una carpeta `wp-content` existentes y sirve el sitio desde un proceso nativo, sin intérprete de PHP y sin migrar el esquema. Los plugins se reescriben contra un SDK y se ejecutan como componentes WebAssembly con permisos declarados y límites de tiempo y memoria; el WordPress de PHP se usa como oráculo de pruebas y sigue pudiendo leer todo lo que HyScribe escribe, así que la vuelta atrás está prevista.",
+        "por_que_importa": "Es la variante conservadora del port de WordPress: conserva datos, direcciones y usuarios y cambia solo el runtime, que es donde el README sitúa el problema (una vulnerabilidad de octubre de 2026 en el propio intérprete de PHP, no en un plugin). Cubrimos WordPress el 2026-12-04 y los plugins en WebAssembly el 2026-08-28; esto junta ambas piezas. El precio está escrito sin adornos: sin plugins, sin auditoría externa y partes del panel y la API que responden «no implementado». Sirve para separar dos apuestas que se confunden: reescribir el gestor y sustituir su runtime.",
+        "madurez_senales": "518 estrellas · 18 forks · Rust · creado 2026-11-25 · último push 2026-12-05 · AGPL-3.0 · 3 incidencias abiertas · topics: `wordpress`, `drop-in-replacement`, `webassembly`, `gutenberg`, `rest-api` · rama `main` (verificado vía GitHub API; README en `main`). Última versión v0.2.2 con SDK 0.7; el README avisa de que no está listo para producción y de que solo soporta una base de datos estándar sin plugins.",
+        "accion_sugerida": "**explorar** — probarlo sobre una copia de un sitio sin plugins dice en una tarde qué se rompe primero y cuánto del panel sobrevive.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:hyscaler/HyScribe",
+          "rel": "competes_with",
+          "dst": "tool:wordpress",
+          "primera_mencion": "2026-12-04"
+        },
+        {
+          "src": "repo:hyscaler/HyScribe",
+          "rel": "implements",
+          "dst": "concept:php-runtime-replacement",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:hyscaler/HyScribe",
+          "rel": "uses",
+          "dst": "concept:wasm-plugin-extension",
+          "primera_mencion": "2026-08-28"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hyscaler-hyscribe",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "sfumato-ai/tela",
+      "url": "https://github.com/sfumato-ai/tela",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "motor de inferencia en C++20 y CUDA, sin Python, para la familia MiniMax-H3: vídeo, audio e imágenes fijas de hasta 16 megapíxeles. Se distribuye como un solo binario con subcomandos para renderizar, servir por HTTP, diagnosticar y cuantizar; incluye servidor persistente con caché de prefijo, pesos ya cuantizados publicados en Hugging Face y una skill para agentes dentro del propio repositorio.",
+        "por_que_importa": "Su tesis es explícita —los agentes no conectan nodos con cables, ejecutan código— y por eso cambia el grafo visual por banderas de línea de comandos y un servidor persistente. Es un caso concreto para discutir la interfaz de los generadores de vídeo cuando quien maneja la herramienta es un agente y no una persona arrastrando cables. La advertencia va antes que la recomendación: el código es visible pero no es software libre, y su licencia propia deja el uso comercial detrás de un umbral económico, así que no vale como dependencia sin leerla. El grafo no registra cobertura previa de esta pieza.",
+        "madurez_senales": "470 estrellas · 39 forks · C++ · creado 2026-11-29 · último push 2026-12-05 · licencia propia «Sfumato Source-Available Community License 1.0», que la API marca como NOASSERTION · 6 incidencias abiertas · sin topics declarados · rama `main` (verificado vía GitHub API; README en `main`). Esa licencia permite uso personal, académico sin ánimo de lucro y empresas por debajo de un millón de dólares de ingresos anuales o de financiación acumulada. El README declara entre 2,4 y 3,2 veces más velocidad que ComfyUI 0.45 en una RTX 4090 y arranque con 6 GB de memoria de vídeo; son cifras del autor.",
+        "accion_sugerida": "**leer** — el README documenta banderas, servidor y límites con suficiente detalle para decidir si merece una prueba en GPU propia, y la licencia aclara antes quién puede usarlo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:sfumato-ai/tela",
+          "rel": "uses",
+          "dst": "repo:minimax-ai/minimax-h3",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:sfumato-ai/tela",
+          "rel": "implements",
+          "dst": "concept:agent-first-video-inference",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:sfumato-ai/tela",
+          "rel": "risk",
+          "dst": "concept:source-available-model-license",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sfumato-ai-tela",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "andrewyng/openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "aplicación de escritorio para trabajo diario con agentes que corre en la máquina del usuario, admite claves de modelos en la nube o un Ollama local y ejecuta comandos dentro de una caja de arena, con permisos por agente y aprobaciones explícitas. Se acompaña de un SDK de arnés —TypeScript en npm y motor en Rust— que aporta el bucle del agente, las llamadas a herramientas, las aprobaciones, el streaming y las sesiones duraderas a aplicaciones propias.",
+        "por_que_importa": "La parte publicable no es el escritorio, es el SDK: convierte el arnés en una pieza que otra aplicación puede incrustar y deja permisos y aprobaciones como producto, no como añadido. Encaja con la línea local-first y de control humano, y contrasta con los arneses atados a un solo proveedor. Ya lo seguimos el 2026-08-20 como runtime local-first y el 2026-08-25 por el arnés; ahora el argumento es el SDK. Aviso del README: beta abierta con actualizaciones automáticas y límites en las compilaciones de Windows.",
+        "madurez_senales": "20.558 estrellas · 2.991 forks · Python · creado 2026-07-20 · último push 2026-12-04 · MIT · 461 incidencias abiertas · sin topics declarados · rama `main` (verificado vía GitHub API; README en `main`). Beta abierta y actualizaciones automáticas; el README avisa de que las compilaciones de Windows todavía no están firmadas. Ya apareció en el boletín del 16 de noviembre.",
+        "accion_sugerida": "**leer** — el README del SDK y la tabla de permisos bastan para decidir si sirve como base de una aplicación propia.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:andrewyng/openworker",
+          "rel": "implements",
+          "dst": "concept:local-first-agent-runtime",
+          "primera_mencion": "2026-08-20"
+        },
+        {
+          "src": "repo:andrewyng/openworker",
+          "rel": "integrates",
+          "dst": "tool:ollama",
+          "primera_mencion": "2026-10-23"
+        },
+        {
+          "src": "repo:andrewyng/openworker",
+          "rel": "relevant_to",
+          "dst": "concept:agent-harness",
+          "primera_mencion": "2026-08-25"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "andrewyng-openworker",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "skill para agentes de código que aporta criterio de diseño: 194 reglas de razonamiento y 80 estilos de interfaz consultables, con un CLI en Python y un paquete de npm para instalarla. Se integra en varios arneses —Claude Code, Codex, Cursor, Copilot, entre otros— y el README está traducido a trece idiomas, con enlaces de apoyo económico y a otros proyectos del mismo autor.",
+        "por_que_importa": "Es la prueba de que la unidad de distribución del ecosistema ya no es el framework sino el paquete de instrucciones: un repositorio de reglas y ficheros de referencia supera en estrellas a la mayoría de bibliotecas que dice usar. La pregunta editorial es qué se mide cuando una skill tiene más tracción que el framework que automatiza; ya cubrimos las skills de agente el 2026-09-08 y los sistemas de diseño nativos de agente el 2026-11-07. Aviso: el tamaño de la audiencia no dice nada sobre la calidad de las reglas, y la única forma de saberlo es leerlas.",
+        "madurez_senales": "158.897 estrellas · 16.739 forks · Python · creado 2025-11-30 · último push 2026-12-05 · MIT · 88 incidencias abiertas · topics: `ai-skills`, `claude-code`, `codex`, `cursor-ai`, `react`, `tailwindcss` · rama `main` · +611 hoy en Trending (verificado vía GitHub API; README en `main`). El repositorio incluye su propio CLI publicado en npm y una web del proyecto.",
+        "accion_sugerida": "**leer** — hojear sus reglas y su CLI ayuda a decidir si una skill de diseño aporta criterio o solo vocabulario.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:nextlevelbuilder/ui-ux-pro-max-skill",
+          "rel": "implements",
+          "dst": "concept:agent-skill",
+          "primera_mencion": "2026-09-08"
+        },
+        {
+          "src": "repo:nextlevelbuilder/ui-ux-pro-max-skill",
+          "rel": "relevant_to",
+          "dst": "concept:agent-native-design-system",
+          "primera_mencion": "2026-11-07"
+        },
+        {
+          "src": "repo:nextlevelbuilder/ui-ux-pro-max-skill",
+          "rel": "article_angle",
+          "dst": "concept:skill-as-distribution-unit",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nextlevelbuilder-ui-ux-pro-max-skill",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "tinybrowser-dev/tinybrowser",
+      "url": "https://github.com/tinybrowser-dev/tinybrowser",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(198 estrellas, último push 2026-12-05, Rust) — navegador headless pequeño que habla el protocolo de herramientas de desarrollo de Chrome y WebDriver, se puede incrustar y compila a WebAssembly, con límites declarados (JavaScript sin compilador inmediato, sin aislamiento de marcos) — señales: https://github.com/tinybrowser-dev/tinybrowser",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/tinybrowser-dev/tinybrowser",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "tinybrowser-dev-tinybrowser",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "Niko1221/Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(51.283 estrellas, último push 2026-12-04, C++) — instalador de un clic para ejecutar modelos grandes en equipos de consumo con cualquier GPU Intel, AMD, Nvidia o Apple; 2.050 incidencias abiertas indican adopción masiva y soporte bajo tensión — señales: https://github.com/Niko1221/Strata",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Niko1221/Strata",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "niko1221-strata",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(17.498 estrellas, último push 2026-12-05, TypeScript) — estándar de interfaz generativa con lenguaje propio que declara hasta un 67 % menos de tokens que JSON y runtimes para React, Vue, Svelte y Angular — señales: https://github.com/thesysdev/openui",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/thesysdev/openui",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "thesysdev-openui",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "MisaZhu/ewokos",
+      "url": "https://github.com/MisaZhu/ewokos",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.179 estrellas, último push 2026-12-05, C) — micronúcleo escrito desde cero para computación en el borde, con inferencia cuantizada en placas como Jetson Orin Nano y soporte de RISC-V y ARM — señales: https://github.com/MisaZhu/ewokos",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/MisaZhu/ewokos",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "misazhu-ewokos",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "keklick1337/silent-hill-pc",
+      "url": "https://github.com/keklick1337/silent-hill-pc",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(490 estrellas, último push 2026-12-04, C++) — motor desde cero que juega a Silent Hill de PlayStation a partir de tu propia imagen de disco, sin incluir ficheros del juego en el repositorio — señales: https://github.com/keklick1337/silent-hill-pc",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/keklick1337/silent-hill-pc",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "keklick1337-silent-hill-pc",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "tarpetos/mimvox",
+      "url": "https://github.com/tarpetos/mimvox",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(425 estrellas, último push 2026-12-05, Rust) — aplicación de escritorio que clona tu voz en local y lee texto en unos sesenta idiomas; su licencia PolyForm Noncommercial impide el uso comercial y la API no la reconoce — señales: https://github.com/tarpetos/mimvox",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/tarpetos/mimvox",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "tarpetos-mimvox",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "Infisical/infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(31.517 estrellas, último push 2026-12-05, TypeScript) — plataforma de secretos, certificados y acceso que ahora se presenta también para agentes de IA, con licencia AGPL y una carpeta empresarial aparte — señales: https://github.com/Infisical/infisical",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Infisical/infisical",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "infisical-infisical",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "Hao0321/Editkin",
+      "url": "https://github.com/Hao0321/Editkin",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(796 estrellas, último push 2026-12-05, TypeScript) — editor de vídeo local-first con línea de tiempo editable y comandos de IA estructurados, construido con Tauri y GPL-3.0 — señales: https://github.com/Hao0321/Editkin",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Hao0321/Editkin",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hao0321-editkin",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 14,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "14/14 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
