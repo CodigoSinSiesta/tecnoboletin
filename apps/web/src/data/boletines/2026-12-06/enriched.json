@@ -1,0 +1,473 @@
+{
+  "version": 2,
+  "date": "2026-12-06",
+  "boletin_origen": "2026-12-06-trending.md",
+  "resumen_ejecutivo": "- El día va de capas de contexto: el repositorio que más sube en Trendshift propone que el agente no adivine el código, sino que lea un mapa del repositorio y las decisiones que el equipo ya tomó.\n- Los buscadores locales se consolidan como servidor MCP: un solo binario en Rust indexa código, documentos y registros, y responde por texto completo, vectores o mezcla de ambos.\n- Google DeepMind publica formalizaciones en Lean 4 generadas por IA y admite por escrito que tendrá errores; lo interesante es cómo aísla lo que todavía no está demostrado.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 65 repositorios únicos) y GitHub API (17 repos verificados, README descargado desde la rama por defecto de cada uno). La portada de GitHub Trending repite casi entero el reparto de ayer, así que la selección de hoy se apoya sobre todo en Trendshift y en las reentradas con historia nueva. Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "trailhq/Trail-Code",
+      "url": "https://github.com/trailhq/Trail-Code",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "capa de contexto para agentes de código. Por un lado indexa el repositorio con tree-sitter y guarda cada función con quién la llama, de modo que el agente vea qué puede romper un cambio y vaya directo a los archivos correctos. Por otro lado, acumula lo que el equipo y sus propios agentes han aprendido y decidido, para que la siguiente sesión empiece donde se quedó la anterior. Se instala como paquete de npm y habla MCP, así que sirve a Claude Code, Cursor y Codex. El proyecto se llamaba antes graft y el mapa de código conserva ese nombre.",
+        "por_que_importa": "Separa dos cosas que se suelen vender juntas: entender la estructura del código y recordar las decisiones humanas. La primera se resuelve con análisis estático; la segunda exige capturar conversaciones. Si el enfoque se sostiene, el agente deja de redescubrir el proyecto en cada sesión, que es el gasto que más se nota en un flujo largo. Es el contrapunto directo de nuestro grafo: leen del código en la máquina, sin servicio externo. Ya tocamos tree-sitter el 2026-08-08 y el grafo de código para agentes el 2026-10-01; esto los une en un paquete npm con MCP.",
+        "madurez_senales": "11.654 estrellas · 1.046 forks · TypeScript · creado 2026-07-03 · último push 2026-12-06 · MIT · 288 incidencias abiertas · topics: `ai-agents`, `code-graph`, `context-engineering`, `mcp-server`, `tree-sitter` · rama `main` · +18 hoy en Trending (verificado vía GitHub API; README en `main`). El README declara 46 % menos llamadas a herramientas y 60 % menos tiempo en 162 ejecuciones; son cifras del autor, no reproducidas. Avisa también de telemetría anónima y desactivable.",
+        "accion_sugerida": "**explorar** — indexar este mismo repositorio y comparar el mapa que produce con el grafo que ya tenemos; el paquete es de npm y no necesita servicio en la nube.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:trailhq/Trail-Code",
+          "rel": "implements",
+          "dst": "concept:shared-team-context-layer",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:trailhq/Trail-Code",
+          "rel": "uses",
+          "dst": "tool:tree-sitter",
+          "primera_mencion": "2026-08-08"
+        },
+        {
+          "src": "repo:trailhq/Trail-Code",
+          "rel": "relevant_to",
+          "dst": "concept:code-graph-for-agents",
+          "primera_mencion": "2026-10-01"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "trailhq-trail-code",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "xerj-org/xerj",
+      "url": "https://github.com/xerj-org/xerj",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "binario único en Rust que indexa código, documentación, registros JSONL o CSV y PDF, y responde por BM25, por vecinos cercanos o mezclando ambos. Expone MCP de forma nativa, ofrece una API compatible con Elasticsearch para no reescribir clientes y añade un comando de memoria de agente con el que guardar y recuperar notas entre sesiones. El autoindexado no pide configuración y el modelo de incrustación por defecto es léxico y funciona sin conexión.",
+        "por_que_importa": "Vuelve al boletín, y el argumento ha cambiado: ya no vende velocidad de búsqueda sino ser el índice que el agente consulta sin salir de la máquina ni pagar un servicio. Eso lo pone en la familia de nuestro grafo y del buscador del arnés, con una diferencia: la compatibilidad con Elasticsearch permite reutilizar sintaxis de consultas ya conocida. El riesgo clásico es que el índice se desincronice del código; el autoindexado es la respuesta del autor. Ya hablamos de búsqueda local-first el 2026-08-23, de memoria de agente el 2026-08-10 y de MCP nativo el 2026-09-23.",
+        "madurez_senales": "24.996 estrellas · 1.395 forks · Rust · creado 2026-06-30 · último push 2026-12-06 · Apache-2.0 · 142 incidencias abiertas · topics: `agent-memory`, `bm25`, `hybrid-search`, `local-first`, `mcp-server`, `rag`, `rust`, `vector-search` · rama `main` (verificado vía GitHub API; README en `main`). Ya apareció el 20 de octubre. El README publica conformidad con el YAML de Elasticsearch: 1.448 de 1.458 pruebas superadas, cifra del autor que se puede repetir con su banco de pruebas.",
+        "accion_sugerida": "**probar** — indexar `~/proyectos` y medir si la búsqueda híbrida bate a `ripgrep` en las preguntas que no son literales.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:xerj-org/xerj",
+          "rel": "implements",
+          "dst": "concept:local-first-search",
+          "primera_mencion": "2026-08-23"
+        },
+        {
+          "src": "repo:xerj-org/xerj",
+          "rel": "enables",
+          "dst": "concept:agent-memory",
+          "primera_mencion": "2026-08-10"
+        },
+        {
+          "src": "repo:xerj-org/xerj",
+          "rel": "integrates",
+          "dst": "concept:mcp-server-native",
+          "primera_mencion": "2026-09-23"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "xerj-org-xerj",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "google-deepmind/formal-papers",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "colección abierta de artículos de matemáticas y ciencias de la computación formalizados en Lean 4, más PaperLib, una biblioteca compartida de definiciones y teoremas reutilizables. Cuando un paper usa un resultado cuya teoría aún no existe, lo declaran como «megateorema»: una declaración etiquetada y respaldada por un axioma privado. Como el axioma es visible para el núcleo de Lean, se puede listar de qué depende cada paper, y cuando alguien demuestra el megateorema el axioma desaparece y los teoremas que colgaban de él pierden la dependencia.",
+        "por_que_importa": "Es el caso más honesto que hemos visto de matemáticas verificables generadas por IA. Lo publicable no es que la IA escriba pruebas, sino el mecanismo para no confundir «comprobado» con «correcto»: el núcleo valida la prueba, no el enunciado, y el README lo dice, advierte de que espera errores y pide revisar las definiciones. Ese matiz —qué garantiza un comprobador formal— da para un artículo. Ya tratamos matemáticas formales con IA y Lean el 2026-10-07; el añadido es el megateorema como deuda declarada.",
+        "madurez_senales": "453 estrellas · 36 forks · Lean · creado 2026-12-04 · último push 2026-12-05 · Apache-2.0 · 4 incidencias abiertas · sin topics declarados · rama `main` (verificado vía GitHub API; README en `main`). Dos días de vida y 453 estrellas; el README declara que las formalizaciones, la documentación y las notas por paper se generaron de forma autónoma por sistemas de IA, y que las notas registran las discrepancias encontradas al traducir el enunciado informal al formal.",
+        "accion_sugerida": "**leer** — el apartado de megateoremas explica mejor que ningún artículo qué se puede y qué no se puede afirmar cuando una IA escribe la formalización.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:google-deepmind/formal-papers",
+          "rel": "implements",
+          "dst": "concept:ai-generated-formal-proofs",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:google-deepmind/formal-papers",
+          "rel": "extends",
+          "dst": "concept:ai-formal-mathematics",
+          "primera_mencion": "2026-10-07"
+        },
+        {
+          "src": "repo:google-deepmind/formal-papers",
+          "rel": "relevant_to",
+          "dst": "tool:lean",
+          "primera_mencion": "2026-10-07"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "google-deepmind-formal-papers",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "superdurable/dex",
+      "url": "https://github.com/superdurable/dex",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "plataforma de ejecución duradera para flujos de trabajo y agentes. El código se escribe como pasos y llamadas normales, y el motor lo mantiene vivo a través de caídas, despliegues y esperas largas. Solo necesita almacenamiento de objetos y, si se quiere, ni eso: un binario pequeño, un modo de un solo nodo con disco local y un modo de clúster. Es un fork de iWF de Indeed mantenido por uno de sus contribuyentes principales, también implicado en Temporal, Cadence y LangGraph.",
+        "por_que_importa": "La promesa concreta es «sin repetición». En un flujo de agente, reanudar suele significar volver a ejecutar lo ya hecho, y eso se paga en tokens y en efectos duplicados. Quitar la repetición del modelo de ejecución es una decisión de diseño con consecuencias visibles en el código del usuario, y el README lo ilustra comparando el mismo flujo en Temporal y en Dex. La advertencia va antes que la recomendación: la licencia Sustainable Use 1.0 no es de código abierto. Ya cubrimos runtime de agentes local-first el 2026-08-20.",
+        "madurez_senales": "1.096 estrellas · 20 forks · Rust · creado 2023-09-07 · último push 2026-12-06 · licencia Sustainable Use 1.0, que la API marca como NOASSERTION · 349 incidencias abiertas · topics: `durable-execution`, `durable-functions`, `durable-timers`, `workflow` · rama `main` (verificado vía GitHub API; README en `main`). La licencia permite uso amplio pero no es SPDX estándar, así que no vale como dependencia sin leerla. Las cifras de rendimiento del README —lecturas y pasos por segundo en 16 vCPU, latencia del percentil 90 y tamaño del binario— son del autor y están acompañadas de su propio banco de pruebas.",
+        "accion_sugerida": "**leer** — el README y la tabla de licencia bastan para decidir si sirve como base de un flujo largo; probarlo sin haber leído la licencia sería el error caro.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:superdurable/dex",
+          "rel": "implements",
+          "dst": "concept:durable-execution-without-replay",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:superdurable/dex",
+          "rel": "relevant_to",
+          "dst": "concept:local-first-agent-runtime",
+          "primera_mencion": "2026-08-20"
+        },
+        {
+          "src": "repo:superdurable/dex",
+          "rel": "risk",
+          "dst": "concept:sustainable-use-license",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "superdurable-dex",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "grafana/agento11y",
+      "url": "https://github.com/grafana/agento11y",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "SDK y plugins que envían telemetría a Grafana Agent Observability. Por el lado del consumo, captura sesiones de los agentes de código que ya usas —Cursor, Claude Code, Codex, Copilot CLI, OpenCode, Pi, Antigravity y otros— con uso, coste, tokens y herramientas en un solo sitio. Por el lado de la construcción, instrumenta generaciones, herramientas, trazas y evaluaciones con OpenTelemetry o con los SDK propios de Grafana en varios lenguajes. Incluye una guía aparte para Hermes mediante un plugin de Python, porque el lanzador común no lo soporta.",
+        "por_que_importa": "Nos toca de cerca: hay una ruta documentada para instrumentar Hermes y el resto de agentes del taller también están cubiertos. La pregunta que abre es la que casi nadie responde con datos: cuánto cuesta de verdad una sesión de agente de código y en qué se va. Marca además una tendencia: la observabilidad deja de medir servicios en producción y pasa a medir el puesto de trabajo del desarrollador. Ya tratamos observabilidad de agentes el 2026-08-29, la de agentes de código el 2026-09-05 y MCP nativo el 2026-09-23; el SDK es abierto, el destino es Grafana Cloud.",
+        "madurez_senales": "259 estrellas · 44 forks · Go · creado 2026-03-31 · último push 2026-12-05 · Apache-2.0 · 97 incidencias abiertas · sin topics declarados · rama `main` · +18 hoy en Trending (verificado vía GitHub API; README en `main`). El SDK es abierto pero el destino es Grafana Cloud; el README no promete un backend propio.",
+        "accion_sugerida": "**probar** — instalar el plugin de Hermes y mirar una sesión real antes de decidir si merece un panel permanente.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:grafana/agento11y",
+          "rel": "implements",
+          "dst": "concept:coding-agent-observability",
+          "primera_mencion": "2026-09-05"
+        },
+        {
+          "src": "repo:grafana/agento11y",
+          "rel": "integrates",
+          "dst": "concept:mcp-server-native",
+          "primera_mencion": "2026-09-23"
+        },
+        {
+          "src": "repo:grafana/agento11y",
+          "rel": "relevant_to",
+          "dst": "concept:agent-observability",
+          "primera_mencion": "2026-08-29"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "grafana-agento11y",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "gamingwithhomie/larp",
+      "url": "https://github.com/gamingwithhomie/larp",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "capa de compatibilidad que traduce las llamadas gráficas de un título de Xbox Series para que corra de forma nativa en Windows usando los archivos que aporta el usuario. El repositorio no contiene material del juego, se declara sin relación con el estudio y conserva tanto el código original como un fork comunitario con mejoras, con canales separados para Nvidia y AMD. Se acompaña de documentación de estructura de carpetas, perfiles de memoria de vídeo, códigos de salida y desplazamientos de fallo.",
+        "por_que_importa": "No emula la consola; traduce la API gráfica. Eso lo sitúa en la familia de las reescrituras por capas que venimos siguiendo —runtime sustituido, formato conservado—, ya cubiertas el 2026-11-24, y explica por qué aparece y desaparece de la portada en horas. El otro dato editorial es la velocidad con la que se llena de incidencias: 571 en un día, con un mantenedor que ya avisa de que la compilación recomendada es el fork, no el original. La ingeniería inversa la tocamos el 2026-10-23 y sus límites legales el 2026-11-02; aquí el producto es la comunidad.",
+        "madurez_senales": "3.226 estrellas · 564 forks · HLSL · creado 2026-12-05 · último push 2026-12-06 · GPL-3.0 · 571 incidencias abiertas · sin topics declarados · rama `main` (verificado vía GitHub API; README en `main`). Un día de vida y 571 incidencias abiertas: adopción masiva con soporte bajo tensión. El README remite a un espejo en Codeberg y a un canal de la comunidad para anuncios y copias de seguridad.",
+        "accion_sugerida": "**vigilar** — el interés técnico está en la traducción de la API, pero el volumen de incidencias y la frontera legal lo hacen mal candidato para una prueba hoy.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:gamingwithhomie/larp",
+          "rel": "implements",
+          "dst": "concept:console-compatibility-layer",
+          "primera_mencion": "2026-11-24"
+        },
+        {
+          "src": "repo:gamingwithhomie/larp",
+          "rel": "relevant_to",
+          "dst": "concept:reverse-engineering",
+          "primera_mencion": "2026-10-23"
+        },
+        {
+          "src": "repo:gamingwithhomie/larp",
+          "rel": "risk",
+          "dst": "problem:reverse-engineering-boundaries",
+          "primera_mencion": "2026-11-02"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "gamingwithhomie-larp",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "donutbrowser/donutbrowser",
+      "url": "https://github.com/donutbrowser/donutbrowser",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.728 estrellas, último push 2026-12-06, Rust) — navegador antidetect de escritorio con perfiles ilimitados, cada uno con su huella, cookies y proxy, y automatización pensada para agentes; AGPL-3.0 — señales: https://github.com/donutbrowser/donutbrowser",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/donutbrowser/donutbrowser",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "donutbrowser-donutbrowser",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "dougallj/applegpu",
+      "url": "https://github.com/dougallj/applegpu",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(891 estrellas, último push 2026-10-06, HTML) — ingeniería inversa de la GPU G13 del M1 con documentación, desensamblador, ensamblador y emulador, y un explorador de compilador para sombras Metal — señales: https://github.com/dougallj/applegpu",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/dougallj/applegpu",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "dougallj-applegpu",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "zheznanohana/nekodrop",
+      "url": "https://github.com/zheznanohana/nekodrop",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.646 estrellas, último push 2026-12-06, C#) — AirDrop nativo en Windows usando la tarjeta wifi del portátil, sin adaptador USB ni máquina virtual, y con puente hacia Quick Share y LocalSend — señales: https://github.com/zheznanohana/nekodrop",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/zheznanohana/nekodrop",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zheznanohana-nekodrop",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "open-embodied/open-embodied",
+      "url": "https://github.com/open-embodied/open-embodied",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.114 estrellas, último push 2026-11-29, Python) — plataforma de robótica abierta con brazo, mano, simulación a mundo real, conjuntos de datos y banco de pruebas, con firmas universitarias detrás — señales: https://github.com/open-embodied/open-embodied",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/open-embodied/open-embodied",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "open-embodied-open-embodied",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "open-embodied/deephand",
+      "url": "https://github.com/open-embodied/deephand",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.080 estrellas, último push 2026-11-25, Python) — mano diestra táctil de bajo coste, réplica del diseño MIDAS de UCLA, con tres ejes de tacto por dedo y pila de software completa; la API no detecta licencia — señales: https://github.com/open-embodied/deephand",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/open-embodied/deephand",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "open-embodied-deephand",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(123.685 estrellas, último push 2026-12-06, Python) — alternativa local a ElevenLabs con clonación de voz, diseño de voz, doblaje de vídeo, transcripción y audiolibros; AGPL-3.0, con web propia y soporte de GPU y de silicio de Apple — señales: https://github.com/debpalash/VoiceStudio",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/debpalash/VoiceStudio",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "debpalash-voicestudio",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "ayghri/i-have-adhd",
+      "url": "https://github.com/ayghri/i-have-adhd",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(64.739 estrellas, último push 2026-12-06, Python) — skill que impone al agente dar primero la respuesta y no enterrarla bajo razonamiento; MIT y formato de plugin — señales: https://github.com/ayghri/i-have-adhd",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/ayghri/i-have-adhd",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ayghri-i-have-adhd",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "GTAI-1/flow-mcp",
+      "url": "https://github.com/GTAI-1/flow-mcp",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.038 estrellas, último push 2026-12-04, TypeScript) — servidor MCP que maneja la interfaz de vídeo de Google desde Claude o Codex gastando los créditos de la suscripción en lugar de la API de pago; la API no detecta licencia y depende de una interfaz privada — señales: https://github.com/GTAI-1/flow-mcp",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/GTAI-1/flow-mcp",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "gtai-1-flow-mcp",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 14,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "14/14 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "date": "2026-12-06",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "Los agentes dejan de adivinar el código y empiezan a consultar su mapa",
+  "posicionamiento": "El día se ordena alrededor de una idea: el agente rinde más cuando consulta un sustrato hecho para él que cuando improvisa sobre el prompt. Trail-Code y xerj lo aplican al código y a los documentos, Dex a la ejecución y DeepMind a las pruebas. En los cuatro casos lo valioso es el registro previo que sostiene la respuesta.",
+  "convergencia_stack_css": "xerj y Trail-Code son el contrapunto directo de nuestro grafo: leen del disco, sin servicio externo, y xerj reutiliza sintaxis de Elasticsearch. agento11y trae ruta documentada para instrumentar Hermes, que es justo el dato de coste por sesión que hoy no medimos.",
+  "cruzado_grafo": "Dos nodos entran por primera vez: shared-team-context-layer y durable-execution-without-replay. El resto refuerza líneas ya abiertas, de tree-sitter (2026-08-08) y code-graph-for-agents (2026-10-01) a Lean (2026-10-07), observabilidad de agentes de código (2026-09-05) y los límites de la ingeniería inversa (2026-11-02).",
+  "tendencias_5_boletines": "Ayer el eje eran las reescrituras que publican sus fallos propios; hoy es la memoria y el índice que el agente consulta. La continuidad está en el criterio, no en el tema: menos promesa, más registro de lo que el sistema ya sabe o ya falló, que es lo que unía a M4 y Lyra el día 4.",
+  "alertas": [
+    "Dex usa licencia Sustainable Use 1.0: no es código abierto pese a presentarse como plataforma self-hosted.",
+    "larp acumula 571 incidencias en un día y el propio mantenedor recomienda su fork en vez del original.",
+    "DeepMind advierte que las formalizaciones tendrán errores: el núcleo valida la prueba, no el enunciado.",
+    "agento11y tiene SDK abierto, pero el destino es Grafana Cloud; la parte local-first se queda a medias."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "vigilar",
+      "item_idx": 1,
+      "razon": "xerj es el candidato más claro a índice único del taller: un binario, MCP nativo y sintaxis Elasticsearch reutilizable. Conviene comprobar si el autoindexado evita de verdad la desincronización."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "Trail-Code separa estructura de código y decisiones de equipo, exactamente la división que hoy hace nuestro grafo. Vale la pena ver si su captura de decisiones aporta algo que Graphify no cubra."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 2,
+      "razon": "El megateorema como deuda declarada da para artículo: qué garantiza un comprobador formal y qué no. Es el matiz que suele faltar cuando se anuncia matemáticas generadas por IA."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 3,
+      "razon": "Quitar la repetición del modelo de ejecución es una decisión de diseño con efectos visibles en el código del usuario. La licencia obliga a mirar antes de adoptar."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 4,
+      "razon": "Hay ruta documentada para instrumentar Hermes, así que el coste real por sesión es medible esta semana. Sin ese dato, cualquier discusión de eficiencia es opinión."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}
