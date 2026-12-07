@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-07",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "La inferencia local se parte por hardware y las skills se vuelven catálogo",
+  "posicionamiento": "El día lo une la especialización: cada motor de hoy renuncia al hardware genérico y cada skill renuncia al prompt suelto. Basalt exige Blackwell, Strata mide packs por VRAM, MFlashKV habla NVMe y Ascend, y del otro lado cursor e ibelick empaquetan criterio en manifiestos.",
+  "convergencia_stack_css": "Strata se vende como backend de arnés y lista Hermes Agent entre sus herramientas; basalt adopta las API de OpenAI y Anthropic, así que ambos entran sin tocar cliente. icm-architect es la crítica más directa a nuestro tablero: carpetas con estado en markdown elevadas a método.",
+  "cruzado_grafo": "Se refuerzan nodos con historia: tiered-kv-cache-inference (2026-08-17), moe-expert-offload (2026-09-10), agent-harness (2026-08-25) y agent-skills-standard (2026-08-13). Aparecen sin mención previa tres conceptos: nvme-block-io-for-accelerators, hardware-specialized-inference-engine y folder-structure-as-agent-architecture.",
+  "tendencias_5_boletines": "El 6 de diciembre el hilo era consultar un sustrato antes de improvisar; el 5, las reescrituras que publican lo que aún falla. Hoy el sustrato se vuelve disco y silicio, y MFlashKV hereda la segunda lección al revés: publica la cañería y deja fuera el motor de atención.",
+  "alertas": [
+    "MFlashKV publica entrada/salida NVMe, no la caché KV que prometía el informe de MiniMax-M4",
+    "icm-architect suma +2.723 estrellas hoy con último push del 24 de octubre: el método es sólido, la tracción no lo respalda",
+    "Strata arrastra 2.452 incidencias abiertas: adopción masiva con soporte bajo tensión",
+    "cursor/plugins no detecta licencia; hay que leer los términos antes de reutilizar su contenido",
+    "basalt pide GPUs Blackwell prestadas: el cuello es acceso a hardware, no el código"
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "Leer el paper de MFlashKV para separar primitiva de I/O de caché KV real. Es la pieza que el informe de M4 daba por hecha."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 5,
+      "razon": "ICM propone auditar una carpeta antes de migrarla, justo lo que nuestro despliegue no hace. Vale probar el modo de reestructuración sobre un proyecto pequeño."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "Strata se ofrece como backend compatible con Hermes Agent; conviene comprobar endpoints antes de cualquier cambio de motor."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 3,
+      "razon": "El catálogo de Cursor fija formato de plugin. Si se consolida, nuestras skills necesitan manifiesto propio."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 4,
+      "razon": "El DESIGN.md que la skill entrega y se puede diffear es la misma regla del taller aplicada al diseño."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

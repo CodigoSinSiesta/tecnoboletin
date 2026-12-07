@@ -1,0 +1,425 @@
+{
+  "version": 2,
+  "date": "2026-12-07",
+  "boletin_origen": "2026-12-07-trending.md",
+  "resumen_ejecutivo": "- El día no lo domina un repositorio sino un patrón: cuatro motores de inferencia local y una biblioteca de caché en disco, todos en la misma jornada, cada uno atado a un hardware concreto. No es un competidor único de Ollama, es una fragmentación por silicio.\n- El informe de MiniMax-M4 ya nombraba MFlashKV como una de sus piezas de memoria; hoy esa pieza existe como repositorio con paper, pero publica solo la cañería de entrada y salida, no el motor de atención. Esa distancia entre lo prometido y lo publicado es la historia.\n- Día flojo en tendencias generales: jailbreaks, agregadores de contenido para adultos y listas de empleo ocupan buena parte de Trendshift. El material técnico se concentra en inferencia local y en skills de agente; además hay un repo con +2.723 estrellas hoy que no recibe un push desde octubre, y conviene decirlo en voz alta.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 64 repositorios únicos) y GitHub API (15 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "MiniMax-AI/MFlashKV",
+      "url": "https://github.com/MiniMax-AI/MFlashKV",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "biblioteca en C++17 que permite a kernels de acelerador leer y escribir bloques de 4 KiB en un SSD NVMe. Un módulo de kernel en el equipo que tiene el disco exporta sus colas, huecos de datos y timbres, y el acelerador remoto lanza la primera tanda al enviar y vacía el lote al terminar. Trae dos iniciadores: CUDA sobre RoCEv2 con DOCA GPUNetIO y Ascend 950 AIV con UDMA. Incluye el paper en PDF dentro del repositorio.",
+        "por_que_importa": "Es la capa de entrada y salida que el informe de MiniMax-M4 (4 de diciembre) describía y que hasta ahora no se podía leer: primitivas para que un kernel mueva la caché de claves y valores al SSD sin pasar por la CPU, no una implementación de esa caché. La memoria de inferencia por niveles ya la cubrimos el 2026-08-17; esto la baja a código. La I/O en bloques NVMe para aceleradores es concepto nuevo, sin mención previa en el boletín. Para quien sirve modelos, el mensaje es claro: la memoria de inferencia deja de ser solo RAM y VRAM.",
+        "madurez_senales": "598 estrellas · 62 forks · C++ · creado 2026-12-05 · último push 2026-12-06 · MIT · 1 incidencia abierta · sin topics declarados · rama `main` (verificado vía GitHub API; README en `main`). Dos días de vida. El README exige CUDA Toolkit, DOCA 3.4 y GPUDirect RDMA para el camino NVIDIA, o CANN con Bisheng para el camino Ascend; ninguna de las dos cosas se prueba en un portátil.",
+        "accion_sugerida": "**leer** — el paper y la tabla de requisitos bastan para entender qué se gana al bajar la caché al SSD y qué hardware hace falta; compilarlo no aporta nada sin ese hardware.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:MiniMax-AI/MFlashKV",
+          "rel": "implements",
+          "dst": "concept:tiered-kv-cache-inference",
+          "primera_mencion": "2026-08-17"
+        },
+        {
+          "src": "repo:MiniMax-AI/MFlashKV",
+          "rel": "relevant_to",
+          "dst": "repo:MiniMax-AI/MiniMax-M4",
+          "primera_mencion": "2026-12-04"
+        },
+        {
+          "src": "repo:MiniMax-AI/MFlashKV",
+          "rel": "uses",
+          "dst": "concept:nvme-block-io-for-accelerators",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "minimax-ai-mflashkv",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "jesdga95/basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "motor de inferencia local para GPUs Blackwell en Linux y Windows x64, y para el DGX Spark con su GB10 de Arm64. Los expertos de un modelo de mezcla de expertos que no caben en la memoria de la tarjeta pasan a la RAM del sistema y, si hace falta, a más GPUs. Habla las API de OpenAI y de Anthropic, trae interfaz web propia y publica una lista de modelos soportados con sus requisitos.",
+        "por_que_importa": "Renuncia al «cualquier hardware» y apuesta por un silicio concreto, lo contrario de los motores generalistas. El desvío de expertos MoE a RAM del sistema lo tratamos el 2026-09-10; aquí aparece como implementación. Al hablar las API de OpenAI y Anthropic, el motor se vuelve sustituible sin tocar el cliente, la misma jugada que integró a los servidores de inferencia de Apple en herramientas que nunca los mencionan. Compite de frente con Strata, a la que seguimos desde el 2026-10-05. Y el README pide GPUs Blackwell prestadas: el cuello real es el acceso a hardware, no el código.",
+        "madurez_senales": "3.637 estrellas · 684 forks · C++ · creado 2026-10-06 · último push 2026-12-07 · MIT · 333 incidencias abiertas · sin topics declarados · rama `main` · +304 hoy en Trending (verificado vía GitHub API; README en `main`). Dos meses de vida y 333 incidencias: mucha gente con Blackwell y ganas de probar. El README lista Qwen4-35B-A3B, DeepSeek-V4.1-Flash, GLM-5.3-Flash o Gemma 4 entre los modelos soportados.",
+        "accion_sugerida": "**vigilar** — sin una GPU Blackwell no se puede ejecutar nada; seguirlo tiene sentido por lo que dice del reparto entre VRAM y RAM, no por probarlo hoy.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:jesdga95/basalt",
+          "rel": "implements",
+          "dst": "concept:hardware-specialized-inference-engine",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:jesdga95/basalt",
+          "rel": "uses",
+          "dst": "technique:moe-expert-offload",
+          "primera_mencion": "2026-09-10"
+        },
+        {
+          "src": "repo:jesdga95/basalt",
+          "rel": "competes_with",
+          "dst": "repo:Niko1221/Strata",
+          "primera_mencion": "2026-10-05"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jesdga95-basalt",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "Niko1221/Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "motor de inferencia con instalador para Windows, Linux y macOS que empaqueta los modelos en packs medidos por memoria gráfica: Compact para 12 GiB, Balanced para 24 GiB y Ultra para 32 GiB, con arranque desde 6 GiB o desde un Mac de 16 GiB. Usa pesos preparados por otros (ISTA-DASLab, Unsloth, Gyro) y expone endpoints compatibles con OpenAI y Anthropic.",
+        "por_que_importa": "Vuelve al boletín tras aparecer en el radar el 5 de diciembre, ahora con +1.170 estrellas y una lista de herramientas compatibles donde figuran Claude Code, Codex CLI, OpenCode y Hermes Agent: se vende como backend de nuestro propio flujo, no como aplicación de chat. Su encaje en el arnés de agentes lo seguimos desde el 2026-08-25 y compite con basalt desde el 2026-10-05. La otra cara: 2.452 incidencias abiertas, adopción masiva con el soporte bajo tensión.",
+        "madurez_senales": "54.979 estrellas · 6.347 forks · C++ · creado 2026-09-24 · último push 2026-12-05 · MIT · 2.452 incidencias abiertas · sin topics declarados · rama `main` · +1.170 hoy en Trending (verificado vía GitHub API; README en `main`). Ya apareció el 5 de diciembre en el radar de este boletín. Los packs se publican en Hugging Face y el README advierte de que cada uno está pensado para una cantidad de memoria concreta.",
+        "accion_sugerida": "**vigilar** — la lista de arneses compatibles lo convierte en candidato serio a backend local, pero 2.452 incidencias abiertas aconsejan esperar a que se estabilice.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Niko1221/Strata",
+          "rel": "relevant_to",
+          "dst": "concept:agent-harness",
+          "primera_mencion": "2026-08-25"
+        },
+        {
+          "src": "repo:Niko1221/Strata",
+          "rel": "implements",
+          "dst": "concept:hardware-specialized-inference-engine",
+          "primera_mencion": "2026-10-05"
+        },
+        {
+          "src": "repo:Niko1221/Strata",
+          "rel": "competes_with",
+          "dst": "repo:jesdga95/basalt",
+          "primera_mencion": "2026-10-05"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "niko1221-strata",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "la especificación de plugins de Cursor y su catálogo oficial. Cada plugin es un directorio con un manifiesto `plugin.json` propio. El catálogo incluye thermos, revisión de ramas con subagentes en paralelo y rúbricas duras de calidad; ralph-loop, bucles iterativos auto-referentes; continual-learning, actualización incremental de la memoria del proyecto en `AGENTS.md`; cli-for-agent, patrones para diseñar herramientas de línea de comandos que un agente pueda ejecutar sin romperse; y create-plugin, para generar y validar plugins nuevos.",
+        "por_que_importa": "Un IDE grande publica manifiesto propio y catálogo curado donde antes había un formato comunitario que cada arnés interpretaba a su manera. Los plugins que elige publicar son casi literalmente nuestros temas: memoria entre sesiones, revisión con subagentes, herramientas que un agente puede ejecutar sin romperse. El estándar de skills y su riesgo de cadena de suministro ya los cubrimos el 2026-08-13; esto los empaqueta como marketplace. Advertencia: la API no detecta licencia, hay que leer los términos antes de reutilizar contenido.",
+        "madurez_senales": "22.187 estrellas · 2.772 forks · TypeScript · creado 2026-01-23 · último push 2026-12-07 · licencia no detectada por la API · 768 incidencias abiertas · sin topics declarados · rama `main` · +238 hoy en Trending (verificado vía GitHub API; README en `main`). Ya apareció el 23 de noviembre; lo nuevo es el volumen del catálogo y que el manifiesto esté documentado como especificación.",
+        "accion_sugerida": "**leer** — el plugin de diseño de herramientas de línea de comandos y el de memoria incremental se pueden trasladar a cualquier arnés, incluido el nuestro.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:cursor/plugins",
+          "rel": "implements",
+          "dst": "concept:agent-plugin-marketplace",
+          "primera_mencion": "2026-08-13"
+        },
+        {
+          "src": "repo:cursor/plugins",
+          "rel": "extends",
+          "dst": "concept:agent-skills-standard",
+          "primera_mencion": "2026-08-13"
+        },
+        {
+          "src": "repo:cursor/plugins",
+          "rel": "risk",
+          "dst": "concept:agent-skill-supply-chain-security",
+          "primera_mencion": "2026-08-13"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "cursor-plugins",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "ibelick/skills",
+      "url": "https://github.com/ibelick/skills",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "colección de skills de interfaz que se instalan con un comando. Convierten una web, una imagen o un vídeo en un lienzo de su gusto —paleta, tipografías, jerarquía— reconstruido en código real; convierten sesiones pasadas de agente en un carrusel de clips; generan películas de producto y fotografías de software en pantallas de dispositivos; documentan los tokens y convenciones de un producto en un archivo `DESIGN.md`; y auditan accesibilidad, metadatos y espaciado con planes de arreglo verificables.",
+        "por_que_importa": "El giro está en el resultado: la skill no entrega código suelto, entrega un archivo de criterio que el agente vuelve a leer en la sesión siguiente, más una lista de problemas comprobados antes de tocar nada. Es el mismo movimiento de las skills de revisión aplicado al diseño. Las skills de diseño para agentes las seguimos desde el 2026-10-02 y su distribución desde el 2026-11-09. Encaja con la regla del taller, primero el concepto y luego la herramienta: aquí el concepto es un `DESIGN.md` que se puede diffear.",
+        "madurez_senales": "2.077 estrellas · 81 forks · Markdown · creado 2026-11-30 · último push 2026-12-04 · MIT · 1 incidencia abierta · topics: `skills` · rama `main` (verificado vía GitHub API; README en `main`). Una semana de vida. Se instala con `npx skills add ibelick/skills` y también se puede copiar la carpeta a mano; el README remite a un catálogo externo de skills de interfaz.",
+        "accion_sugerida": "**probar** — instalar la skill de tokens de diseño en un proyecto propio y ver si el `DESIGN.md` resultante sirve para algo más que para el registro.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:ibelick/skills",
+          "rel": "implements",
+          "dst": "concept:design-skill-for-agents",
+          "primera_mencion": "2026-10-02"
+        },
+        {
+          "src": "repo:ibelick/skills",
+          "rel": "uses",
+          "dst": "concept:agent-skill-distribution",
+          "primera_mencion": "2026-11-09"
+        },
+        {
+          "src": "repo:ibelick/skills",
+          "rel": "relevant_to",
+          "dst": "concept:agent-ui-behaviors",
+          "primera_mencion": "2026-11-13"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ibelick-skills",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "RinDig/icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "skill de agente que convierte un proceso, una idea o un problema en un espacio de trabajo ICM: carpetas numeradas que marcan la secuencia, jerarquía que delimita el contexto disponible y archivos markdown que guardan el estado, en vez de código de orquestación. Tiene dos modos: construir desde una descripción, o reestructurar una carpeta existente clasificando cada archivo en catálogo, contrato, fábrica, producto o muerto. Sigue el formato abierto de skills de agente y remite a un paper.",
+        "por_que_importa": "Es la crítica más directa que hemos visto a nuestro propio despliegue: tablero y skills son, en el fondo, carpetas con estado en markdown que un agente lee, e ICM lo eleva a método con nombre y paper. Añade la parte que casi nadie hace: auditar una carpeta existente y proponer la migración antes de mover nada. Extiende el estándar de skills que cubrimos el 2026-09-13 y toca el arnés de agentes del 2026-08-25. Lo incómodo: +2.723 estrellas hoy con último push del 24 de octubre; el hallazgo es el método, no la tracción.",
+        "madurez_senales": "7.700 estrellas · 695 forks · Python · creado 2026-07-18 · último push 2026-10-24 · MIT · 19 incidencias abiertas · sin topics declarados · rama `main` · +2.723 hoy en Trending (verificado vía GitHub API; README en `main`). Seis semanas sin commits y el pico de estrellas más alto del día: la señal de madurez es floja y la de interés, ruidosa. El README enlaza el paper «Interpretable Context Methodology» en arXiv.",
+        "accion_sugerida": "**leer** — el paper y los dos modos del README se entienden sin ejecutar nada, y el modo de reestructuración sirve como lista de comprobación para cualquier repositorio desordenado.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:RinDig/icm-architect",
+          "rel": "implements",
+          "dst": "concept:folder-structure-as-agent-architecture",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:RinDig/icm-architect",
+          "rel": "extends",
+          "dst": "concept:agent-skills-standard",
+          "primera_mencion": "2026-09-13"
+        },
+        {
+          "src": "repo:RinDig/icm-architect",
+          "rel": "relevant_to",
+          "dst": "concept:agent-harness",
+          "primera_mencion": "2026-08-25"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "rindig-icm-architect",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "jundot/omlx",
+      "url": "https://github.com/jundot/omlx",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(24.853 estrellas, último push 2026-12-07, Python) — servidor de inferencia para silicio de Apple con batching continuo y caché de claves y valores por niveles, gestionado desde la barra de menús del Mac; Apache-2.0 — señales: https://github.com/jundot/omlx",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/jundot/omlx",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jundot-omlx",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(10.863 estrellas, último push 2026-12-07, Rust) — reparte el modelo entre GPU, RAM y SSD para que quepa en portátiles corrientes, con soporte de Apple, Nvidia, AMD, Intel o solo CPU; Apache-2.0 — señales: https://github.com/magnitudedev/magnitude",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/magnitudedev/magnitude",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "magnitudedev-magnitude",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "xikhar/pixelcore",
+      "url": "https://github.com/xikhar/pixelcore",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.126 estrellas, último push 2026-12-05, JavaScript) — skill con motor WebGL2 propio que compone pixel art por planos, materiales y operadores de luz en lugar de dibujar hojas de sprites, y entrega bucles sin costura — señales: https://github.com/xikhar/pixelcore",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/xikhar/pixelcore",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "xikhar-pixelcore",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "HKUDS/Game-Anything",
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.258 estrellas, último push 2026-12-07, JavaScript) — convierte cualquier tema de estudio en un juego interactivo generado por agentes y lo publica en su plataforma, con entornos de aprendizaje por refuerzo; MIT y un día de vida — señales: https://github.com/HKUDS/Game-Anything",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/HKUDS/Game-Anything",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hkuds-game-anything",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "atomsprout/vphone-windows",
+      "url": "https://github.com/atomsprout/vphone-windows",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(696 estrellas, último push 2026-12-07, PowerShell) — iOS 27 completo como ventana nativa en Windows x64, con traducción arm64 a x86-64 por QEMU y la pantalla renderizada por la GPU del equipo a través de Vulkan; versión 0.3.2 y prueba de viabilidad declarada, licencia sin detectar — señales: https://github.com/atomsprout/vphone-windows",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/atomsprout/vphone-windows",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "atomsprout-vphone-windows",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "datawhalechina/how-agentic",
+      "url": "https://github.com/datawhalechina/how-agentic",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(599 estrellas, último push 2026-12-07, Python) — manual en chino sobre cómo diseñar agentes desde cero, con capítulos de aplicaciones reales; sin licencia detectada — señales: https://github.com/datawhalechina/how-agentic",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/datawhalechina/how-agentic",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "datawhalechina-how-agentic",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 12,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 6,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "12/12 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
