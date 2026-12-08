@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-08",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "La capa de salida del agente se estandariza en formatos comprobables",
+  "posicionamiento": "El eje es la entrega: DESIGN.md, OpenUI y Archify compiten por el mismo sitio, cómo el agente formatea lo que produce. Zword aporta la otra mitad, la evidencia de lo que afirma. Ninguno discute el modelo.",
+  "convergencia_stack_css": "Lo más cercano al stack local-first es Archify, que emite HTML abrible sin servidor, y OpenCLI, que reutiliza el Chrome con sesión en vez de un headless aparte. DESIGN.md encaja con tokens y contraste WCAG, no con Ollama ni pgvector.",
+  "cruzado_grafo": "Ningún nodo debuta: todas las relaciones de hoy traen fecha previa. DESIGN.md cierra el arco de deriva diseño-agente (2026-09-15) y tokens (2026-08-23); Zword reengancha ingeniería inversa (2026-10-05), MCP nativo (2026-09-23) y Ghidra (2026-10-11); OpenUI repite 2026-09-16.",
+  "tendencias_5_boletines": "Las dos jornadas previas ponían el valor en el sustrato que el agente consulta: hardware especializado el 2026-12-07 y registro previo el 2026-12-06. Hoy el giro es simétrico, el formato de lo que emite. Con dos días de contexto no hay tendencia de cinco, solo esta línea.",
+  "alertas": [
+    "Archify declara 105.894 estrellas en ocho meses; el ritmo de versiones apunta a uso real, pero la cifra invita a mirar antes de adoptar.",
+    "Zword tiene un día de vida y sus comparativas contra Ghidra salen del README, sin medición independiente.",
+    "El 67 % menos de tokens de OpenUI es cifra de su propio README, sin verificar.",
+    "OpenCLI lo patrocina un vendedor de proxies y acumula 364 incidencias abiertas.",
+    "DESIGN.md nace como especificación de un repo de google-labs-code; su valor depende de que el agente la lea, no solo de que el lint pase."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "Corre lint sobre los tokens de un proyecto CSS propio y compara el resultado entre dos versiones: es la prueba más barata de si el formato aguanta."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 0,
+      "razon": "Tokens, contraste WCAG y deriva diseño-agente dan material directo para un artículo de CSS."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "Un día de vida y métricas propias: espera uso externo antes de invertir tiempo en el servidor MCP."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 3,
+      "razon": "Reutilizar la sesión de Chrome resuelve el muro de login de la automatización; prueba con un adaptador antes de fiarte de los 170."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 4,
+      "razon": "Seis frameworks y cinco canales suenan a capa intermedia real; vigila si algún runtime se queda sin mantenimiento."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

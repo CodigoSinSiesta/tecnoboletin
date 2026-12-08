@@ -1,0 +1,430 @@
+{
+  "version": 2,
+  "date": "2026-12-08",
+  "boletin_origen": "2026-12-08-trending.md",
+  "resumen_ejecutivo": "- El día va de cómo entrega el agente lo que produce, no de qué modelo lo produce: la especificación DESIGN.md de Google, el estándar de interfaz generativa OpenUI y la skill de diagramas Archify suman más de 150.000 estrellas entre los tres y compiten por el mismo sitio, la salida estructurada.\n- La segunda línea es la evidencia: Zword aparece con un día de vida y un descompilador que cita los bytes originales de cada respuesta, con comparativas propias frente a Ghidra.\n- En infraestructura de agente, OpenCLI consolida la idea contraria al navegador headless: usar el Chrome que ya tiene la sesión iniciada. Fuera de eso, día llano: listas curadas, un cliente de correo y un gestor de archivos ocupan buena parte del ranking.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 93 repositorios únicos) y GitHub API (16 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "google-labs-code/design.md",
+      "url": "https://github.com/google-labs-code/design.md",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Una especificación de formato para describir una identidad visual a un agente de código. Un archivo DESIGN.md mezcla tokens en YAML —colores, tipografías, radios, espaciado y componentes— con prosa que explica por qué existen esos valores. Trae dos comandos: `lint` valida el archivo contra la especificación, detecta referencias rotas y calcula ratios de contraste WCAG, devolviendo JSON con severidades; `diff` compara dos versiones y marca regresiones en los tokens y la prosa.",
+        "por_que_importa": "Venimos de la extracción de tokens (2026-08-23), de la deriva entre diseño y agente (2026-09-15) y de la skill de diseño explícita (2026-10-02); esto une las tres piezas en un formato que se puede comprobar. Un DESIGN.md se lintea, se compara entre versiones y puede tumbar el build si alguien cambia el color de marca sin tocar el token. Para quien escribe sobre CSS y sistemas de diseño, convierte el gusto en algo con pruebas.",
+        "madurez_senales": "29.730 estrellas · 2.409 forks · TypeScript · creado 2026-04-10 · último push 2026-12-07 · Apache-2.0 · 51 incidencias abiertas · sin topics declarados · rama `main` · +60 hoy en Trending · la documentación vive en la web de Stitch, no solo en el repositorio (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — escribir el DESIGN.md de un proyecto propio, pasarle el linter y comprobar si detecta la deriva real de tokens antes de meterlo en el flujo de trabajo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:google-labs-code/design.md",
+          "rel": "solves",
+          "dst": "problem:agent-design-system-drift",
+          "primera_mencion": "2026-09-15"
+        },
+        {
+          "src": "repo:google-labs-code/design.md",
+          "rel": "complements",
+          "dst": "concept:design-skill-for-agents",
+          "primera_mencion": "2026-10-02"
+        },
+        {
+          "src": "repo:google-labs-code/design.md",
+          "rel": "extends",
+          "dst": "concept:design-tokens-extraction",
+          "primera_mencion": "2026-08-23"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "google-labs-code-design-md",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "tt-a1i/archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Skill de agente que convierte una idea, un plan o un repositorio entero en un HTML interactivo. Cubre diez tipos de diagrama, un modo de diagnóstico de arquitectura que anota los hallazgos sobre el propio dibujo, recorridos de PR con vídeo y explicaciones de una página en cuatro estilos. Se instala pidiéndole al agente que lea su archivo de instrucciones para modelos y funciona en Claude Code, Codex, Cursor, OpenCode y también GitHub Copilot.",
+        "por_que_importa": "Ya lo cubrimos el 2026-08-08 como implementación de diagramas de agente y de diagramas de PR; ahora cambia el objetivo: dice dónde está el acoplamiento y qué sobra, y añade el recorrido de un PR en vídeo, que es lo que le falta al revisor humano ante un cambio grande de agente. Ojo con las 105.894 estrellas en ocho meses: mucha tracción, aunque el ritmo de versiones y las 200.000 instalaciones declaradas apuntan a uso real.",
+        "madurez_senales": "105.894 estrellas · 7.323 forks · JavaScript · creado 2026-04-15 · último push 2026-12-08 · Apache-2.0 · 373 incidencias abiertas · topics: `agent-skills`, `architecture-diagram`, `diagrams-as-code` · rama `main` · +712 hoy en Trending · 200.000 instalaciones declaradas en el README · en su primera aparición (2026-07-15) figuraba con 10.295 estrellas (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — instalarlo sobre un repositorio propio y comparar el diagnóstico que produce con lo que diría un revisor humano del mismo cambio.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:tt-a1i/archify",
+          "rel": "implements",
+          "dst": "concept:agent-skill-diagram",
+          "primera_mencion": "2026-08-08"
+        },
+        {
+          "src": "repo:tt-a1i/archify",
+          "rel": "implements",
+          "dst": "concept:pr-architecture-diagrams",
+          "primera_mencion": "2026-08-08"
+        },
+        {
+          "src": "repo:tt-a1i/archify",
+          "rel": "competes_with",
+          "dst": "repo:coldteadotai/pr-lens",
+          "primera_mencion": "2026-08-08"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "tt-a1i-archify",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "sai2fast/zword",
+      "url": "https://github.com/sai2fast/zword",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Motor de ingeniería inversa escrito en Rust con dos binarios: `zword` para la terminal y `zword-mcp`, un servidor MCP que varios agentes pueden compartir. Lee ejecutables, bibliotecas, firmware y paquetes de aplicación —incluye imágenes de sistema de Apple, cachés de kernel, APK e IPA—, descompila a C tipado y devuelve la función, sus llamadores y las instrucciones originales que sostienen cada afirmación. Según su README, descompila ocho binarios reales en 61 segundos, frente a los 40 minutos de Ghidra en la misma máquina, y 1.203 de 1.600 funciones recompiladas coinciden con el original, frente a 974 del comparador.",
+        "por_que_importa": "La tesis no es la velocidad sino la trazabilidad: distingue lo leído del archivo de lo inferido por el modelo y marca cada función como completa o parcial. Venimos de exigir ese mismo contrato a los agentes de ingeniería inversa (2026-10-05), del MCP nativo como carril estándar (2026-09-23) y de la comparación contra Ghidra (2026-10-11); aquí converge todo. Aviso: un día de vida y las cifras de rendimiento son del README, no las hemos medido.",
+        "madurez_senales": "647 estrellas · 69 forks · Rust · creado 2026-12-07 · último push 2026-12-07 · Apache-2.0 · 6 incidencias abiertas · sin topics declarados · rama `main` · un día de vida · sin estrellas del día en Trending (posición 12 en Trendshift) · las cifras de rendimiento son del README y no las hemos medido (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el README y los resultados de sus pruebas bastan para decidir si el enfoque de evidencia sirve; probarlo exige un binario objetivo y criterio para juzgar el pseudocódigo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:sai2fast/zword",
+          "rel": "implements",
+          "dst": "concept:reverse-engineering-agent",
+          "primera_mencion": "2026-10-05"
+        },
+        {
+          "src": "repo:sai2fast/zword",
+          "rel": "uses",
+          "dst": "concept:mcp-server-native",
+          "primera_mencion": "2026-09-23"
+        },
+        {
+          "src": "repo:sai2fast/zword",
+          "rel": "competes_with",
+          "dst": "tool:ghidra",
+          "primera_mencion": "2026-10-11"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sai2fast-zword",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "jackwener/OpenCLI",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Herramienta de línea de comandos para automatizar el navegador desde un agente. Se conecta al Chrome que ya usas mediante una extensión y un demonio local, sin exportar cookies ni levantar un navegador headless aparte. Trae más de 170 adaptadores de sitios, expone cada comando en JSON con el contrato estable `{ok, data}` y publica dos skills: una para que el agente maneje cualquier página con primitivas de navegación y otra para escribir adaptadores nuevos.",
+        "por_que_importa": "Ya cubrimos la automatización de navegador vía extensión el 2026-08-28 y el harness de navegador el 2026-08-23; esto ataca por la vía barata el problema que arrastramos: el inicio de sesión. En vez de pelear con muros de acceso, pide prestada la sesión que el humano ya tiene abierta y convierte cada web en un comando determinista que el agente repite. Aviso del propio README: lo patrocina un vendedor de proxies y acumula 364 incidencias abiertas, así que la instalación puede doler.",
+        "madurez_senales": "32.447 estrellas · 3.241 forks · JavaScript · creado 2026-03-14 · último push 2026-12-08 · Apache-2.0 · 364 incidencias abiertas · topics: `ai-agents`, `browser-automation`, `chrome-extension`, `cli` · rama `main` · +124 hoy en Trending · exige Node 20.18 o superior y una extensión de Chrome (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**vigilar** — la idea es la correcta y el contrato JSON es serio, pero conviene esperar a que baje el volumen de incidencias antes de montarlo en un flujo diario.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:jackwener/OpenCLI",
+          "rel": "implements",
+          "dst": "concept:extension-backed-browser-automation",
+          "primera_mencion": "2026-08-28"
+        },
+        {
+          "src": "repo:jackwener/OpenCLI",
+          "rel": "competes_with",
+          "dst": "repo:browser-use/browser-harness",
+          "primera_mencion": "2026-08-23"
+        },
+        {
+          "src": "repo:jackwener/OpenCLI",
+          "rel": "relevant_to",
+          "dst": "concept:agent-browser",
+          "primera_mencion": "2026-08-08"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jackwener-opencli",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Marco de interfaz generativa con lenguaje propio, OpenUI Lang, pensado para emitir en streaming. El núcleo es agnóstico y tiene runtimes para React, Vue, Svelte, Angular, SwiftUI y Jetpack Compose; el paquete de canales compila la misma salida en mensajes nativos e interactivos en Slack, Teams, Discord, Telegram y WhatsApp. El README atribuye al lenguaje hasta un 67 % menos de tokens que al JSON equivalente.",
+        "por_que_importa": "La discusión sobre interfaz generativa llevaba un año atascada en «el modelo escribe componentes»; lo que decide si sirve en producción es dónde se renderiza. Ya lo cubrimos el 2026-09-16 como estándar y framework de interfaz generativa; ahora, con seis frameworks y cinco canales de chat, se coloca como capa intermedia: al modelo le da igual una tarjeta en React que un mensaje de Telegram. El README atribuye al lenguaje hasta un 67 % menos de tokens que el JSON equivalente, cifra suya y sin verificar.",
+        "madurez_senales": "21.005 estrellas · 1.647 forks · TypeScript · creado 2024-12-02 · último push 2026-12-08 · MIT · 230 incidencias abiertas · topics: `ag-ui`, `generative-ui`, `agent`, `react` · rama `main` · +1.306 hoy en Trending · apareció como hallazgo el 2026-09-16 con 9.416 estrellas y como radar el 2026-12-05 con 17.498 (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — montar el andamiaje de su CLI y medir cuántos tokens cuesta un formulario frente al mismo formulario en JSON.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:thesysdev/openui",
+          "rel": "implements",
+          "dst": "concept:generative-ui-standard",
+          "primera_mencion": "2026-09-16"
+        },
+        {
+          "src": "repo:thesysdev/openui",
+          "rel": "extends",
+          "dst": "concept:generative-ui-framework",
+          "primera_mencion": "2026-09-16"
+        },
+        {
+          "src": "repo:thesysdev/openui",
+          "rel": "integrates",
+          "dst": "protocol:a2ui",
+          "primera_mencion": "2026-09-16"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "thesysdev-openui",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(12.208 estrellas, último push 2026-12-08, Rust) — motor de inferencia que reparte el modelo entre GPU, RAM y SSD para portátiles corrientes; ayer estaba en este mismo radar con 10.863 estrellas y hoy suma +1.026 en Trending — señales: https://github.com/magnitudedev/magnitude",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/magnitudedev/magnitude",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "magnitudedev-magnitude",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "ffroliva/gflow-cli",
+      "url": "https://github.com/ffroliva/gflow-cli",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.730 estrellas, último push 2026-12-08, Python) — servidor MCP y CLI para Google Flow: genera vídeo con Veo 3.1 e imágenes con Nano Banana desde Claude Code, Codex o Cursor; MIT y publicado en PyPI — señales: https://github.com/ffroliva/gflow-cli",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/ffroliva/gflow-cli",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ffroliva-gflow-cli",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(19.958 estrellas, último push 2026-12-08, Python) — plataforma de bots de mensajería para Discord, Slack, Telegram, WeChat, Feishu, DingTalk y QQ, con orquestación de agentes y plugins; Apache-2.0 — señales: https://github.com/langbot-app/LangBot",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/langbot-app/LangBot",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "langbot-app-langbot",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(8.785 estrellas, último push 2026-12-07, Python) — agente autónomo de pentest para equipos rojos, construido sobre LangGraph y con 24 incidencias abiertas; Apache-2.0 — señales: https://github.com/BitterSecurity/Decepticon",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/BitterSecurity/Decepticon",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "bittersecurity-decepticon",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "shengshu-ai/Vidu-S3",
+      "url": "https://github.com/shengshu-ai/Vidu-S3",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(483 estrellas, último push 2026-12-07, Python) — repositorio abierto de Vidu S3: inter — señales: https://github.com/shengshu-ai/Vidu-S3",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/shengshu-ai/Vidu-S3",
+        "accion_sugerida": "en tiempo real, edición y juego dirigido por código; licencia no detectada por la API — Acción: **vigilar**",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "shengshu-ai-vidu-s3",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "andrew-babo/muse4ai",
+      "url": "https://github.com/andrew-babo/muse4ai",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.645 estrellas, último push 2026-12-08, TypeScript) — aplicación de escritorio que convierte cuentas de Muse en empleados con identidad, memoria y skills, conectables por MCP; beta pública, solo probado en Windows y con un aviso explícito de que depende de los términos de un servicio ajeno — señales: https://github.com/andrew-babo/muse4ai",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/andrew-babo/muse4ai",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "andrew-babo-muse4ai",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "liebridunin1973/meshmuse",
+      "url": "https://github.com/liebridunin1973/meshmuse",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(597 estrellas, último push 2026-12-07, lenguaje no declarado) — puente MCP para Blender: un modelo local o en la nube construye objetos, materiales y luces dentro de la escena; MIT y con un día de vida — señales: https://github.com/liebridunin1973/meshmuse",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/liebridunin1973/meshmuse",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "liebridunin1973-meshmuse",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "noctalia-dev/luciole",
+      "url": "https://github.com/noctalia-dev/luciole",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.473 estrellas, último push 2026-12-08, C++) — gestor de archivos nativo para Wayland con pestañas, vista dividida y columnas de Miller; fuera del eje del boletín y con 110 incidencias abiertas — señales: https://github.com/noctalia-dev/luciole",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/noctalia-dev/luciole",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "noctalia-dev-luciole",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 13,
+    "items_hallazgo_principal": 5,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "13/13 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "5/5 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
