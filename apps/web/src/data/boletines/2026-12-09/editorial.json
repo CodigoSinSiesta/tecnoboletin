@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-09",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "Anneal convierte el recibo de confianza en producto",
+  "posicionamiento": "La tesis es la procedencia comprobable: Anneal devuelve qué está probado, qué se asume y qué falla, y casi todo lo demás vende esa misma garantía con otro nombre. Las herramientas de build ya no le hablan al humano, le hablan al agente.",
+  "convergencia_stack_css": "Cactus marca el suelo realista del stack local-first: inferencia en dispositivo con modelos de menos de 50 MB, sin servidor. icm-architect va en la misma dirección por el lado del estado, carpetas y markdown en disco en vez de una base de datos. Anneal queda fuera de ese eje: verifica, no ejecuta en local.",
+  "cruzado_grafo": "Dos nodos aparecen sin fecha previa: rust-formal-verification y agent-first-build-system, estrenados hoy. El resto refuerza líneas con historial: kernel-in-wasm vuelve desde el 2026-11-28, folder-structure-as-agent-architecture desde el 2026-12-07 y on-device-agent desde el 2026-08-12.",
+  "tendencias_5_boletines": "La continuidad es limpia: el 2026-12-08 el eje era la entrega y Zword ponía la evidencia; Anneal lleva hoy esa evidencia al extremo formal. La especialización del 2026-12-07 se sostiene en cactus y en el build para agentes, que renuncian al usuario genérico.",
+  "alertas": [
+    "Anneal se declara en alfa: sirve como detector de errores, no como oráculo de corrección.",
+    "wasmdroid pide ~3 GB por pestaña, solo Chrome o Edge con JSPI y solo apps arm64; es demo, no producto.",
+    "Agent-Reach lo patrocinan tres vendedores de proxies residenciales y su cero-cuotas se apoya en scraping que esas plataformas prohíben.",
+    "El reclamo de Nx de corregir PRs fallidos por su cuenta no viene verificado en los datos de hoy.",
+    "icm-architect tiene el último push en octubre: el interés va por delante del mantenimiento."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "Probar cargo anneal verify en un crate propio con bloques unsafe para ver qué recibo devuelve y cuánto margen deja en alfa."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 5,
+      "razon": "Medir el suelo on-device con Needle y Whistle: qué logra un modelo de menos de 50 MB y qué hay que delegar sí o sí."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 1,
+      "razon": "El README de Turborepo dirigiéndose al agente y no al humano es el síntoma más limpio del giro que llevamos semanas cubriendo."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 3,
+      "razon": "Su dependencia de proxies y del muro de acceso de X es el punto de rotura; merece seguimiento, no consumo acrítico."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 4,
+      "razon": "La idea de carpetas numeradas como arquitectura de agente es barata y encaja con el boletín, pero sin push desde octubre."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

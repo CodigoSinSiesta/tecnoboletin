@@ -1,0 +1,425 @@
+{
+  "version": 2,
+  "date": "2026-12-09",
+  "boletin_origen": "2026-12-09-trending.md",
+  "resumen_ejecutivo": "- El día va de recibos: Google publica Anneal, un verificador formal para Rust en Lean 4 que devuelve qué está probado, qué se asume y qué está mal; casi todo lo demás que destaca hoy vende lo mismo con otro nombre, procedencia comprobable de lo que produce el agente.\n- El segundo eje es el reposicionamiento: Turborepo se define ya como «el sistema de compilación para agentes de código» y Nx dice que corrige PRs fallidos por su cuenta. Las herramientas de build llevan meses vendiéndose a los agentes, no a las personas.\n- En lo técnico, la pieza más llamativa es wasmdroid: Android 17 completo dentro de una pestaña, sobre el kernel de Linux real compilado a WebAssembly.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 80 repositorios únicos) y GitHub API (12 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "google/anneal",
+      "url": "https://github.com/google/anneal",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "un verificador formal de programas Rust escrito en Lean 4. Pide tres piezas —el programa, una especificación de lo que debe cumplir y una prueba de que la cumple— y las contrasta entre sí. La salida es un recibo legible que separa lo demostrado, lo que se da por supuesto y lo que no se cumple. Se invoca como `cargo anneal verify`, en paralelo a `cargo check`.",
+        "por_que_importa": "extiende la promesa de Rust más allá del compilador: el sistema de tipos garantiza memoria segura en código seguro, pero no dice nada de los bloques `unsafe` ni de propiedades como «este contador nunca se desborda». Anneal convierte esos contratos en algo que se comprueba a máquina y publica el recibo de confianza: qué parte de la demostración depende de código no verificado, la misma disciplina de límites de evidencia que ya tratamos el 2026-09-15 y que enlaza con la matemática formal asistida del 2026-10-07. Ojo: el README se declara alfa; aún no sirve como oráculo de corrección, solo de errores.",
+        "madurez_senales": "1.418 estrellas · 41 forks · Lean · creado 2026-11-24 · último push 2026-12-09 · Apache-2.0 · 540 incidencias abiertas · topics: `formal-verification`, `lean4`, `rust`, `verification` · rama `main` · el README se declara alfa y avisa de que todavía no sirve como oráculo de corrección, solo de errores · apareció en la posición 2 de Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el README sobre el modelo de amenaza y el registro de confianza es lo valioso aquí; probarlo exige un crate con código `unsafe` y ganas de escribir especificaciones en Lean.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:google/anneal",
+          "rel": "implements",
+          "dst": "concept:rust-formal-verification",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:google/anneal",
+          "rel": "extends",
+          "dst": "concept:ai-formal-mathematics",
+          "primera_mencion": "2026-10-07"
+        },
+        {
+          "src": "repo:google/anneal",
+          "rel": "relevant_to",
+          "dst": "pattern:evidence-boundaries",
+          "primera_mencion": "2026-09-15"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "google-anneal",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "vercel/turborepo",
+      "url": "https://github.com/vercel/turborepo",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "el conocido orquestador de monorepos de Vercel, escrito en Rust. Lo nuevo no es el código: su descripción y su README dicen literalmente que es «el sistema de compilación para agentes de código», sin mencionar ya al desarrollador humano en la primera frase. Mantiene caché remota de tareas, ejecución en paralelo y detección de cambios por paquete.",
+        "por_que_importa": "es el síntoma más limpio de un giro que llevamos semanas viendo: cuando un agente edita diez paquetes en un monorepo, el coste de recompilar y reintentar se dispara, y el argumento de venta deja de ser «ahorra tiempo a tu equipo» para ser «no quemes tokens ni minutos de CI en tareas que no cambiaron». Ya lo rozamos el 2026-09-08 al hablar de búsqueda en monorepos; ahora el README se dirige literalmente al agente y no menciona al humano en la primera frase. La pregunta abierta: si la caché y el grafo de dependencias bastan para que el agente sepa qué tocar sin leer el repositorio entero.",
+        "madurez_senales": "31.460 estrellas · 2.520 forks · Rust · creado 2021-10-05 · último push 2026-12-09 · MIT · 52 incidencias abiertas · topics: `build-system`, `build-tool`, `javascript`, `monorepo`, `typescript` · rama `main` · +15 hoy en Trending (rebanada de Rust) · el README completo son 52 líneas: la documentación vive en turborepo.dev (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**vigilar** — el cambio de discurso ya está hecho; lo que falta por ver es si el producto añade algo específico para agentes o solo cambia la portada.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:vercel/turborepo",
+          "rel": "implements",
+          "dst": "concept:agent-first-build-system",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:vercel/turborepo",
+          "rel": "competes_with",
+          "dst": "repo:nrwl/nx",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:vercel/turborepo",
+          "rel": "relevant_to",
+          "dst": "concept:monorepo-search",
+          "primera_mencion": "2026-09-08"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "vercel-turborepo",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "Aditya1404Sal/wasmdroid",
+      "url": "https://github.com/Aditya1404Sal/wasmdroid",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "una demostración que arranca Android 17 (LineageOS 24) dentro de una pestaña, sin instalar nada y sin teléfono en la nube. Se apoya en `unkernel`, el kernel de Linux compilado a WebAssembly de Pooya Parsa: el código arm64 de LineageOS corre sobre un emulador arm64 cuyo JIT traduce a WebAssembly, y el dibujo OpenGL ES se reproduce en WebGL2 mediante virglrenderer. La página restaura una instantánea de un móvil ya arrancado y guarda los 620 MB iniciales en el almacenamiento del navegador con verificación SHA-256.",
+        "por_que_importa": "es la prueba más clara de hasta dónde llega WebAssembly cuando se usa como máquina virtual completa y no como formato de módulos: el arm64 de LineageOS corre sobre un emulador cuyo JIT traduce a Wasm y el OpenGL ES se pinta en WebGL2. Retoma el hilo del kernel en WebAssembly que cubrimos el 2026-11-28 con `unkernel`, del que esta demo depende. Los límites, sin adornos: ~3 GB por pestaña, solo Chrome o Edge con JSPI, solo apps arm64 y red TCP tras un proxy con captcha; para quien escribe frontend, el navegador ya es un sistema operativo y conviene saber qué cuesta.",
+        "madurez_senales": "738 estrellas · 79 forks · JavaScript · creado 2026-12-06 · último push 2026-12-09 · MIT · 4 incidencias abiertas · topics: `android`, `webassembly`, `linux-kernel`, `jit`, `webgl2` · rama `main` · posición 24 en Trendshift · tres días de vida (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — abrir wasmdroid.dev y medir con el inspector cuánta memoria y CPU consume un arranque real antes de citarlo como demostración práctica.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Aditya1404Sal/wasmdroid",
+          "rel": "extends",
+          "dst": "concept:kernel-in-wasm",
+          "primera_mencion": "2026-11-28"
+        },
+        {
+          "src": "repo:Aditya1404Sal/wasmdroid",
+          "rel": "uses",
+          "dst": "tech:wasm",
+          "primera_mencion": "2026-10-12"
+        },
+        {
+          "src": "repo:Aditya1404Sal/wasmdroid",
+          "rel": "uses",
+          "dst": "repo:pithings/unkernel",
+          "primera_mencion": "2026-11-28"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "aditya1404sal-wasmdroid",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "una herramienta de línea de comandos en Python que unifica la lectura y búsqueda en X, Reddit, YouTube, GitHub, Bilibili y Xiaohongshu para que un agente consulte esas plataformas sin claves de API propias. Encadena herramientas externas con alternativas de respaldo cuando una falla y se integra con Claude Code, Cursor y otros arneses por MCP y CLI.",
+        "por_que_importa": "vuelve al boletín casi cinco meses después: ya lo tratamos como radar el 2026-07-20 con 66.020 estrellas y hoy pasa de 118.000, con la advertencia intacta. El README lo patrocinan Bright Data, RapidProxy y BrowserAct —tres vendedores de proxies residenciales— y el «cero cuotas de API» se apoya en leer plataformas que prohíben el scraping en sus condiciones; es el caso de estudio de viabilidad que seguimos desde el 2026-08-09. Funciona y es cómodo, pero conviene saber quién paga la fiesta y qué se rompe cuando X cambia el muro de acceso.",
+        "madurez_senales": "118.867 estrellas · 10.768 forks · Python · creado 2026-02-24 · último push 2026-12-04 · MIT · 199 incidencias abiertas · topics: `mcp`, `web-scraper`, `twitter-scraper`, `reddit-scraper`, `youtube-transcript` · rama `main` · +748 hoy en Trending · ya apareció como radar el 2026-07-20 con 66.020 estrellas y se verificó con 104.240 el 2026-10-27 (verificado vía GitHub API; README en chino con versión inglesa en `docs/README_en.md`).",
+        "accion_sugerida": "**leer** — leer la lista de patrocinadores y la sección de límites antes de recomendarlo; el crecimiento justifica el análisis, no la adopción.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Panniantong/Agent-Reach",
+          "rel": "relevant_to",
+          "dst": "concept:web-scraping-viability",
+          "primera_mencion": "2026-08-09"
+        },
+        {
+          "src": "repo:Panniantong/Agent-Reach",
+          "rel": "risk",
+          "dst": "risk:proxy-vendor-dependency",
+          "primera_mencion": "2026-08-09"
+        },
+        {
+          "src": "repo:Panniantong/Agent-Reach",
+          "rel": "implements",
+          "dst": "concept:agent-internet-access",
+          "primera_mencion": "2026-08-09"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "panniantong-agent-reach",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "RinDig/icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "una skill de agente, en el formato abierto Agent Skills, que diseña un proceso en una carpeta ICM: carpetas numeradas que marcan el orden de los pasos, jerarquía que delimita el contexto de cada uno y archivos markdown que guardan el estado. Tiene dos modos —construir desde una descripción o reestructurar una carpeta existente clasificando cada archivo— y remata cada paso con una comprobación y con la «prueba del paseo»: un agente sin memoria debe poder orientarse, actuar y reportar el estado solo leyendo los archivos.",
+        "por_que_importa": "es la alternativa más barata al framework multiagente que casi nadie necesita: el estado vive en carpetas numeradas y markdown sobre el sistema de archivos, no en una base de datos, y cualquiera abre la carpeta y ve en qué punto está el trabajo. Retoma la idea de estructura de carpetas como arquitectura de agente que cubrimos el 2026-12-07 y se apoya en el estándar de skills que seguimos desde el 2026-09-13. Encaja con cómo está montado este boletín. Cautela: el último push es de octubre, así que el interés (10.275 estrellas) va por delante del mantenimiento.",
+        "madurez_senales": "10.275 estrellas · 983 forks · Python · creado 2026-07-18 · último push 2026-10-24 · MIT · 31 incidencias abiertas · sin topics declarados · rama `main` · +1.709 hoy en Trending · referenciado por el artículo «Interpretable Context Methodology» en arXiv y por la comunidad de pago Clief Notes (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — reestructurar una carpeta de trabajo real con el modo «Restructure» y comprobar si la prueba del paseo pasa sin intervención humana.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:RinDig/icm-architect",
+          "rel": "implements",
+          "dst": "concept:folder-structure-as-agent-architecture",
+          "primera_mencion": "2026-12-07"
+        },
+        {
+          "src": "repo:RinDig/icm-architect",
+          "rel": "solves",
+          "dst": "problem:multi-agent-orchestration-overhead",
+          "primera_mencion": "2026-12-07"
+        },
+        {
+          "src": "repo:RinDig/icm-architect",
+          "rel": "extends",
+          "dst": "concept:agent-skills-standard",
+          "primera_mencion": "2026-09-13"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "rindig-icm-architect",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "cactus-compute/cactus",
+      "url": "https://github.com/cactus-compute/cactus",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "un paquete de Python que ejecuta en local modelos de texto, voz y visión con llamadas a herramientas y extracción de datos estructurados. Trae tres modelos propios: Needle 3 para agentes, Whistle para transcripción en siete idiomas con marcas de tiempo y Mirage para describir imágenes. La inferencia corre en el dispositivo y no depende de un servidor.",
+        "por_que_importa": "es la otra mitad de la conversación sobre agentes locales: frente a los modelos grandes que se pelean por la nube, aquí la inferencia corre en el dispositivo con modelos de menos de 50 MB, que es donde tienen sentido los asistentes que no pueden llamar a una API. Continúa el hilo on-device que abrimos el 2026-08-12 con los agentes locales y el 2026-09-07 con los LLM en dispositivo; Whistle enlaza además con la transcripción local que vimos el 2026-10-13. Para una pila local-first marca el suelo realista: qué logra un modelo diminuto y qué hay que delegar.",
+        "madurez_senales": "15.299 estrellas · 1.112 forks · Python · creado 2026-02-24 · último push 2026-11-29 · Apache-2.0 · 17 incidencias abiertas · topics: `on-device-ai`, `edge-ai`, `function-calling`, `tinyml` · rama `main` · +66 hoy en Trending (rebanada de Python) · licencia Apache-2.0 y modelos publicados en Hugging Face (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — instalar el paquete en un venv y medir latencia y tamaño real de Needle 3 en la máquina antes de darlo por apto para un dispositivo pequeño.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:cactus-compute/cactus",
+          "rel": "implements",
+          "dst": "concept:on-device-agent",
+          "primera_mencion": "2026-08-12"
+        },
+        {
+          "src": "repo:cactus-compute/cactus",
+          "rel": "relevant_to",
+          "dst": "concept:on-device-llm",
+          "primera_mencion": "2026-09-07"
+        },
+        {
+          "src": "repo:cactus-compute/cactus",
+          "rel": "enables",
+          "dst": "technique:on-device-asr",
+          "primera_mencion": "2026-10-13"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "cactus-compute-cactus",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "nrwl/nx",
+      "url": "https://github.com/nrwl/nx",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(29.525 estrellas, último push 2026-12-09, TypeScript) — el otro gran orquestador de monorepos, que ya se anuncia como plataforma «para desarrolladores y agentes» y presume de corregir PRs fallidos automáticamente — señales: https://github.com/nrwl/nx",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/nrwl/nx",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nrwl-nx",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "genspark-ai/genoffice",
+      "url": "https://github.com/genspark-ai/genoffice",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(13.658 estrellas, último push 2026-12-09, TypeScript) — suite ofimática libre con agentes dentro, CLI propio y skill para que Claude Code, Codex o Cursor generen y editen .docx y .xlsx reales — señales: https://github.com/genspark-ai/genoffice",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/genspark-ai/genoffice",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "genspark-ai-genoffice",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "google/artemis",
+      "url": "https://github.com/google/artemis",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(18.725 estrellas, último push 2026-10-01, Python) — convierte instrucciones en lenguaje natural en automatizaciones de Android con captura de registros; vuelve a Trendshift pero lleva dos meses sin commits — señales: https://github.com/google/artemis",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/google/artemis",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "google-artemis",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "matthart1983/netwatch",
+      "url": "https://github.com/matthart1983/netwatch",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.143 estrellas, último push 2026-12-07, Rust) — diagnóstico de red en la terminal: conexiones con su proceso, latencia por salto y captura decodificada hasta la capa de aplicación — señales: https://github.com/matthart1983/netwatch",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/matthart1983/netwatch",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "matthart1983-netwatch",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "brianlee0113/hire-your-mck",
+      "url": "https://github.com/brianlee0113/hire-your-mck",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(418 estrellas, último push 2026-11-30, Python) — skill de Claude que monta presentaciones al estilo McKinsey con gráficos editables y una hoja de fuentes por cada cifra; hecho por un exconsultor — señales: https://github.com/brianlee0113/hire-your-mck",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/brianlee0113/hire-your-mck",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "brianlee0113-hire-your-mck",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "erkamyaman/sleepytoken",
+      "url": "https://github.com/erkamyaman/sleepytoken",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(323 estrellas, último push 2026-12-09, Rust) — gasta las cuotas de tokens que sobran por la noche: lee notas y sesiones, elige ideas pendientes y lanza agentes a construirlas con un informe por la mañana — señales: https://github.com/erkamyaman/sleepytoken",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/erkamyaman/sleepytoken",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "erkamyaman-sleepytoken",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 12,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 6,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "12/12 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
