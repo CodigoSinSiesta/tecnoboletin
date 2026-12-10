@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "date": "2026-12-10",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "GitHub Next cambia la unidad de revisión del diff al grafo del sistema",
+  "posicionamiento": "El coste de sostener contexto es el hilo real: Hindsight lo convierte en servicio con bancos de memoria y Magnitude reparte el modelo entre tarjeta, memoria y disco para no tener que caber. Projections empuja en la misma dirección desde el otro lado, cambiando la unidad de lo que se revisa. Menos herramientas nuevas, más precio por recordar.",
+  "convergencia_stack_css": "Dos hallazgos tocan la pila de cerca. Hindsight ya era el nodo local-first-agent-memory con modo embebido y conexión a Ollama y LM Studio; Magnitude menciona a Hermes entre sus arneses compatibles y compite con Ollama, así que es la pieza que más conviene probar en casa.",
+  "cruzado_grafo": "Se refuerzan tres nodos viejos: agent-memory desde 2026-08-10, moe-inference y on-device-llm desde 2026-08-21, agent-ide desde 2026-07-16. Aparecen por primera vez architecture-level-code-review y userspace-os-virtualization, sin fecha previa, y con ellos el riesgo apple-firmware-license.",
+  "tendencias_5_boletines": "Solo hay dos días de contexto: el 2026-12-09 el eje era la procedencia comprobable y el 2026-12-08 la entrega de lo que produce el agente. Hoy el acento se mueve al coste de esa evidencia, qué cuesta guardarla y quién paga el contexto.",
+  "alertas": [
+    "Magnitude lleva tres días en el radar y crece en estrellas, pero nadie ha medido aún la velocidad de precargar expertos desde disco",
+    "Orca arrastra 12.601 incidencias abiertas con un proyecto joven: soporte desbordado o cola que no se cierra",
+    "iDroid depende de firmware de Apple y su README traslada toda la responsabilidad legal a quien lo use",
+    "Projections solo muestra lo que el extractor sabe mirar; lo que no se extrae desaparece de la revisión"
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 1,
+      "razon": "Es el cambio conceptual del día y afecta a cómo se revisa cualquier PR. El prototipo corre extractores en local, así que se puede probar sin depender de GitHub."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 3,
+      "razon": "Menciona a Hermes entre los arneses compatibles y esquiva el límite de la VRAM. Falta el dato de rendimiento real con expertos en disco."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "Es el nodo exacto de la pila local-first: modo embebido, servidor MCP y Ollama. El cambio de nombre de la organización es la lección operativa del día."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 4,
+      "razon": "El volumen de incidencias dice más de la tracción que las estrellas. Sirve para contrastar si la capa de escritorio aporta algo sobre el terminal."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 2,
+      "razon": "Un kernel como interfaz sustituible es material didáctico directo, sin hype. El matiz legal hay que decirlo desde la primera línea."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

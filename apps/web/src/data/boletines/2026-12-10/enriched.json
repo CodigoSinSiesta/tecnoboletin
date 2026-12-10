@@ -1,0 +1,430 @@
+{
+  "version": 2,
+  "date": "2026-12-10",
+  "boletin_origen": "2026-12-10-trending.md",
+  "resumen_ejecutivo": "- El eje del día es el coste de tener memoria y contexto: Hindsight vuelve a Trending ya con el nombre de su empresa y 68.829 estrellas, y Magnitude, que reparte el modelo entre tarjeta gráfica, memoria y disco, salta al primer puesto de la portada con 15.410.\n- La idea más interesante no es una herramienta nueva sino un cambio de unidad: GitHub Next publica Projections, que compara la arquitectura de un cambio en lugar del diff línea a línea.\n- La rareza técnica es iDroid, que arranca el espacio de usuario de iOS dentro de un móvil Android sin emulador ni hipervisor, con un sustituto del kernel escrito a mano.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 80 repositorios únicos) y GitHub API (14 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "un servidor de memoria para agentes con tres operaciones —retener, recuperar y reflexionar— sobre bancos de memoria separados. Guarda modelos mentales y páginas que el agente consulta después; se puede ejecutar con Docker, `pip` o Helm; tiene clientes en Python, TypeScript y Go, modo embebido sin servidor, servidor MCP y conexión con más de veinte proveedores de modelo, incluidos Ollama, LM Studio y las suscripciones de Claude Code y ChatGPT.",
+        "por_que_importa": "Ya cubrimos la memoria de agentes el 2026-08-10 y la comparamos con mem0 el 2026-09-30; ahora el repositorio cambia de `vectorize-io` a `hindsightai` porque la empresa pasó a llamarse como el producto. Lección práctica antes que noticia: los enlaces, tutoriales y paquetes que citan el nombre viejo envejecen de golpe, así que conviene enlazar por producto y no por organización. Lo que de verdad se consolida (y venimos siguiendo desde el 2026-09-27) es que la memoria deja de ser un archivo de notas y pasa a ser un servicio con operaciones, ámbito por banco y clientes en varios lenguajes.",
+        "madurez_senales": "68.829 estrellas · 8.269 forks · Python · creado 2025-10-30 · último push 2026-12-10 · MIT · 211 abiertas (incidencias y PRs) · topics: `agentic-ai`, `agents`, `ai-memory`, `memory` · rama `main` · +1.573 hoy en Trending (rebanada de Python) · posición 15 en Trendshift · reentrada: ya fue hallazgo el 2026-09-30 como `vectorize-io/hindsight` con 43.219 estrellas (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el README de hoy explica el modo embebido y las integraciones con arneses; el paper enlazado es la referencia si quieres las cifras del benchmark.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:hindsightai/hindsight",
+          "rel": "implements",
+          "dst": "concept:agent-memory",
+          "primera_mencion": "2026-08-10"
+        },
+        {
+          "src": "repo:hindsightai/hindsight",
+          "rel": "competes_with",
+          "dst": "repo:mem0ai/mem0",
+          "primera_mencion": "2026-09-30"
+        },
+        {
+          "src": "repo:hindsightai/hindsight",
+          "rel": "relevant_to",
+          "dst": "concept:local-first-agent-memory",
+          "primera_mencion": "2026-09-27"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hindsightai-hindsight",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "githubnext/projections",
+      "url": "https://github.com/githubnext/projections",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "un prototipo de GitHub Next con tres piezas: un extractor que produce un JSON estático del sistema (dependencias entre módulos, esquema de base de datos, políticas de seguridad, salida de comandos), un comparador que hace el diff entre dos extracciones con reglas y un renderizador en el navegador que lo dibuja. Sirve para commits y para pull requests, y los extractores corren en tu máquina o en Actions, con el lenguaje y las herramientas que quieras.",
+        "por_que_importa": "Propone mover la unidad de revisión del texto al sistema: cuando hay más código del que nadie puede leer, el diff línea a línea deja de ser evidencia suficiente y un grafo que dice «este servicio dejó de depender de aquel» sí lo es. El límite es el que ya discutimos el 2026-09-15 al hablar de los límites de la evidencia: la proyección solo enseña lo que el extractor sabe mirar, y lo que no se extrae desaparece de la revisión. También conecta con la revisión de código agéntica que cubrimos el 2026-11-14. Buena conversación para el boletín porque obliga a definir qué significa entender un cambio.",
+        "madurez_senales": "550 estrellas · 13 forks · Rust · creado 2026-11-14 · último push 2026-12-10 · MIT · 47 abiertas (incidencias y PRs) · topics: `architecture`, `code-review`, `code-visualization`, `developer-tools`, `diagrams`, `github-actions`, `vscode-extension` · rama `main` · posición 16 en Trendshift · el README se declara prototipo pre-1.0, con cambios incompatibles garantizados (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — montar una proyección de dependencias sobre un repositorio propio y comparar lo que enseña frente a leer el diff completo de una semana.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:githubnext/projections",
+          "rel": "implements",
+          "dst": "concept:architecture-level-code-review",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:githubnext/projections",
+          "rel": "relevant_to",
+          "dst": "concept:agentic-code-review",
+          "primera_mencion": "2026-11-14"
+        },
+        {
+          "src": "repo:githubnext/projections",
+          "rel": "extends",
+          "dst": "pattern:evidence-boundaries",
+          "primera_mencion": "2026-09-15"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "githubnext-projections",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "tiann/iDroid",
+      "url": "https://github.com/tiann/iDroid",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "una app de Android que arranca el espacio de usuario de un firmware iOS sin modificar —launchd, unos doscientos demonios, SpringBoard— hasta la pantalla de inicio. No emula la CPU: un programa propio, `ikernel`, hace de kernel XNU y responde a cada llamada al sistema que atrapa un filtro de seccomp; cada proceso de iOS es un proceso Linux creado con `fork` sobre una zona de memoria compartida. El firmware se descarga de los servidores de Apple al instalar y se prepara una vez en el propio móvil.",
+        "por_que_importa": "El mejor recordatorio de que un kernel es una interfaz y no un objeto sagrado: donde otros meten una máquina virtual entera, aquí se sustituye solo la capa que el software invitado espera encontrar. Enlaza con lo que vimos el 2026-11-24 sobre simuladores de iOS en Linux, un camino que ahora salta al móvil real. El límite legal está dicho sin rodeos: el firmware es de Apple y el README deja la responsabilidad en quien lo use. Sirve para explicar qué hace de verdad un kernel y por qué «nativo» no siempre significa «sin trucos».",
+        "madurez_senales": "2.678 estrellas · 408 forks · C++ · creado 2026-12-09 · último push 2026-12-10 · GPL-3.0 · 44 abiertas (incidencias y PRs) · topics: `android`, `ios`, `virtual-machine` · rama `main` · posición 1 en Trendshift · un día de vida y el README avisa de que es trabajo en curso · pide un móvil arm64 con 8 GB de memoria y 50 GB libres (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el README y el apartado de `guest/` cuentan qué se sustituye y qué se describe; sin un móvil arm64 compatible no hay nada que probar.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:tiann/iDroid",
+          "rel": "relevant_to",
+          "dst": "concept:ios-simulator-on-linux",
+          "primera_mencion": "2026-11-24"
+        },
+        {
+          "src": "repo:tiann/iDroid",
+          "rel": "implements",
+          "dst": "concept:userspace-os-virtualization",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:tiann/iDroid",
+          "rel": "risk",
+          "dst": "risk:apple-firmware-license",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "tiann-idroid",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "un motor de inferencia en Rust que trocea el modelo por niveles: la tarjeta guarda las capas compartidas y los expertos más usados, la memoria del sistema el siguiente nivel y el disco el resto, con predicción y precarga de expertos antes de que el token los necesite. Al descargar un modelo compila los kernels para el chip concreto y se conecta con Pi, OpenCode, Hermes, Codex o cualquier cliente compatible con la API de OpenAI.",
+        "por_que_importa": "Toca el supuesto que sostiene casi toda la conversación sobre modelos locales: que el modelo tiene que caber en la tarjeta. Lo venimos siguiendo desde el 2026-08-21 (inferencia de mezclas de expertos, LLM en dispositivo y la comparación con Ollama); si solo se activa una fracción de los expertos por token, se pueden dejar en disco y traer por adelantado. Y es el tercer día en el radar: 10.863 estrellas el 2026-12-07. Que mencione a Hermes entre los arneses compatibles lo hace accionable para esta pila; el precio a mirar es la velocidad, porque precargar desde disco no sale gratis.",
+        "madurez_senales": "15.410 estrellas · 1.282 forks · Rust · creado 2026-06-12 · último push 2026-12-10 · Apache-2.0 · 121 abiertas (incidencias y PRs) · sin topics declarados · rama `main` · +1.598 hoy en Trending (portada y rebanada de Rust) · tercer día seguido en el radar del boletín: 10.863 estrellas el 2026-12-07 y 12.208 el 2026-12-08 (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — instalar el CLI en un entorno aparte y medir tokens por segundo con un modelo pequeño antes de plantearlo como sustituto de la pila actual.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:magnitudedev/magnitude",
+          "rel": "extends",
+          "dst": "concept:moe-inference",
+          "primera_mencion": "2026-08-21"
+        },
+        {
+          "src": "repo:magnitudedev/magnitude",
+          "rel": "relevant_to",
+          "dst": "concept:on-device-llm",
+          "primera_mencion": "2026-08-21"
+        },
+        {
+          "src": "repo:magnitudedev/magnitude",
+          "rel": "competes_with",
+          "dst": "tool:ollama",
+          "primera_mencion": "2026-08-21"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "magnitudedev-magnitude",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "un entorno de escritorio para macOS, Windows y Linux que ejecuta bots sobre tu propia suscripción a Claude Code o Codex. Se le pide a un bot desde Slack, Linear o GitHub que arregle un fallo y devuelve un pull request probado; un agente coordinador reparte el trabajo entre agentes trabajadores en espacios separados; la misma conversación se puede mover entre interfaz y terminal, y los espacios pueden vivir en otra máquina.",
+        "por_que_importa": "Es el extremo comercial del patrón que abrimos el 2026-07-16 con el concepto de agent-ide: no se vende el modelo, se vende el sitio donde corren varios. Y trae la otra cara en la misma ficha, 12.601 incidencias abiertas para un proyecto joven, que suele significar soporte desbordado o una cola de errores que el equipo no cierra. Ya el 2026-07-16 señalamos el coste de coordinación de orquestar varios agentes; la pregunta útil al escribir es si esta capa añade algo que el terminal no hacía o solo cobra por ponerle botones.",
+        "madurez_senales": "170.792 estrellas · 10.961 forks · TypeScript · creado 2026-03-17 · último push 2026-12-10 · MIT · 12.601 abiertas (incidencias y PRs) · topics: `agent-ide`, `claude-code`, `codex`, `hermes-agent`, `openclaw`, `orchestration`, `swarm`, `worktrees` · rama `main` · +3.020 hoy en Trending (rebanada de TypeScript) · reentrada: ya aparecía como radar el 2026-07-25 con 139.004 estrellas declaradas (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**vigilar** — el producto ya es usable y el crecimiento es real; lo que hay que seguir es si la cola de abiertas baja o si el modelo de pago se come la promesa de traer tu propia suscripción.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:stablyai/orca",
+          "rel": "implements",
+          "dst": "concept:agent-ide",
+          "primera_mencion": "2026-07-16"
+        },
+        {
+          "src": "repo:stablyai/orca",
+          "rel": "competes_with",
+          "dst": "repo:ruvnet/ruflo",
+          "primera_mencion": "2026-07-16"
+        },
+        {
+          "src": "repo:stablyai/orca",
+          "rel": "relevant_to",
+          "dst": "concept:multi-agent-orchestration-overhead",
+          "primera_mencion": "2026-07-16"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "stablyai-orca",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(35.562 estrellas, último push 2026-12-10, JavaScript) — plugin local para once arneses que ejecuta las herramientas en un sandbox, guarda la salida completa en un índice SQLite por proyecto y deja en contexto solo lo que el agente pide; su licencia es Elastic v2, no aprobada por la OSI, y el plugin se acompaña de un servicio de pago — señales: https://github.com/mksglu/context-mode",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/mksglu/context-mode",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "mksglu-context-mode",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "agentvivekkumar/dontbemichael",
+      "url": "https://github.com/agentvivekkumar/dontbemichael",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.284 estrellas, último push 2026-12-09, TypeScript) — «una oficina de IA» para pequeños negocios: un agente por departamento, cada uno con su carpeta y su memoria, corriendo en local sobre la suscripción de Claude Code — señales: https://github.com/agentvivekkumar/dontbemichael",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/agentvivekkumar/dontbemichael",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "agentvivekkumar-dontbemichael",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "AienTech/dossier",
+      "url": "https://github.com/AienTech/dossier",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(5.773 estrellas, último push 2026-12-06, TypeScript) — buscador de empleo y generador de currículos autoalojados: una ficha personal, una versión adaptada por oferta y seguimiento de cada candidatura, con modelo local opcional mediante Ollama o LM Studio — señales: https://github.com/AienTech/dossier",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/AienTech/dossier",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "aientech-dossier",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "facebookresearch/universal-brain",
+      "url": "https://github.com/facebookresearch/universal-brain",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(725 estrellas, último push 2026-12-09, Jupyter Notebook) — un solo modelo fundacional para cinco técnicas de registro cerebral (EEG, MEG, iEEG, fMRI y fNIRS), con pesos publicados y licencia no comercial solo para los pesos — señales: https://github.com/facebookresearch/universal-brain",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/facebookresearch/universal-brain",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "facebookresearch-universal-brain",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "thesysdev/openui",
+      "url": "https://github.com/thesysdev/openui",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(22.233 estrellas, último push 2026-12-10, TypeScript) — especificación y biblioteca para que un modelo devuelva interfaces en lugar de texto, con implementaciones para React y otros clientes — señales: https://github.com/thesysdev/openui",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/thesysdev/openui",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "thesysdev-openui",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "rtk-ai/rtk",
+      "url": "https://github.com/rtk-ai/rtk",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(89.343 estrellas, último push 2026-12-09, Rust) — proxy de línea de comandos que recorta el consumo de tokens de las órdenes habituales; un binario sin dependencias y 1.775 incidencias abiertas que dan la medida de cuánto se usa — señales: https://github.com/rtk-ai/rtk",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/rtk-ai/rtk",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "rtk-ai-rtk",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "LibreChat-AI/LibreChat",
+      "url": "https://github.com/LibreChat-AI/LibreChat",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(48.051 estrellas, último push 2026-12-10, TypeScript) — plataforma de chat autoalojada con agentes, subagentes, MCP, memoria y proyectos para varios usuarios — señales: https://github.com/LibreChat-AI/LibreChat",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/LibreChat-AI/LibreChat",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "librechat-ai-librechat",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "ruvnet/ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(83.926 estrellas, último push 2026-12-10, TypeScript) — arnés multiagente con memoria adaptativa, federación y búsqueda vectorial, y enchufe nativo a varios arneses de código — señales: https://github.com/ruvnet/ruflo",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/ruvnet/ruflo",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ruvnet-ruflo",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 13,
+    "items_hallazgo_principal": 5,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "13/13 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "5/5 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
