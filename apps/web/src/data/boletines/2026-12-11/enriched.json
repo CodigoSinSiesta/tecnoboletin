@@ -1,0 +1,473 @@
+{
+  "version": 2,
+  "date": "2026-12-11",
+  "boletin_origen": "2026-12-11-trending.md",
+  "resumen_ejecutivo": "- T3 Code vuelve a Trending: el plano de control de agentes que ya salió en noviembre pasa de 65.619 a 96.282 estrellas en 22 días y sigue sumando 1.216 al día.\n- El hallazgo técnico es Tear, con un día de vida: ejecuta miles de órdenes de acciones contra el código real para encontrar carreras y estados imposibles, reduce el fallo al mínimo y devuelve un token que lo reproduce igual en cualquier máquina.\n- Simbox continúa la línea de iDroid —Apple en Linux sin máquina virtual— y trae un detalle que decide más que sus cifras: la licencia solo permite uso personal, educativo y de investigación.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 73 repositorios únicos) y GitHub API (17 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "pingdotgg/t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "aplicación de escritorio, web y móvil (iOS y Android) que conduce los agentes ya instalados en tu máquina —Claude Code, Codex, OpenCode, Grok Build, Antigravity, Kiro, Pi, Muse Code, fx y cualquiera que hable ACP— sobre un servidor local. Cada hilo puede correr en su propio worktree de git y, desde la misma interfaz, se revisan las diferencias y se hace commit, push y pull request. No revende tokens: usa las suscripciones que ya están autenticadas.",
+        "por_que_importa": "Vuelve a portada 22 días después de su última aparición y con más de 30.000 estrellas de diferencia. Ya lo situamos el 2026-08-09 como plano de control de agentes y protocolo ACP, y el 2026-07-16 como competencia de Orca; el interés ahora está en el detalle legal: la MIT cubre solo el código, mientras el README separa marcas y logotipos en otro documento y avisa de que perseguirá los forks que se presenten como oficiales. Para quien escribe de herramientas abiertas es el ejemplo limpio de «código abierto, identidad cerrada», un matiz que casi nunca se cuenta al recomendar.",
+        "madurez_senales": "96.282 estrellas · 16.388 forks · TypeScript · creado 2026-02-08 · último push 2026-12-11 · MIT (solo el código; nombre y logotipos quedan fuera) · 4.873 abiertas (incidencias y PRs) · topics: `agent-orchestration`, `agents`, `claude-code` · rama `main` · +1.216 hoy en Trending (rebanada de TypeScript) · reentrada: fue hallazgo el 2026-11-19 con 65.619 estrellas (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — `npx t3@latest` contra un agente ya autenticado y comprobar si el worktree por hilo sustituye la costumbre de abrir varias terminales.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:pingdotgg/t3code",
+          "rel": "implements",
+          "dst": "concept:agent-harness-control-plane",
+          "primera_mencion": "2026-08-09"
+        },
+        {
+          "src": "repo:pingdotgg/t3code",
+          "rel": "integrates",
+          "dst": "protocol:acp",
+          "primera_mencion": "2026-08-09"
+        },
+        {
+          "src": "repo:pingdotgg/t3code",
+          "rel": "competes_with",
+          "dst": "repo:stablyai/orca",
+          "primera_mencion": "2026-07-16"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "pingdotgg-t3code",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "anomalyco/tear",
+      "url": "https://github.com/anomalyco/tear",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "kit de pruebas deterministas y basadas en modelos. Describes las acciones que puede hacer un usuario o un cliente y la herramienta las ejecuta en miles de órdenes distintas contra el código real, comprobando las invariantes en cada paso. Puede lanzar acciones a la vez y elegir el orden de las tareas asíncronas; correr cliente y servidor —o navegador y backend— con la herramienta haciendo de red, reloj y planificador; y ofrece pruebas de propiedades en TypeScript, Rust y Swift sobre un mismo motor. Cuando algo falla, reduce el caso al mínimo y devuelve un token de repetición que reproduce el fallo en cualquier máquina. Trae una skill para que un agente escriba el primer modelo.",
+        "por_que_importa": "Los agentes escriben mucho código con estado y el fallo que más duele —comprobar y luego actuar, actualizaciones perdidas, doble cobro— no lo detecta un test unitario. La técnica no es nueva (model-based testing), pero el envase sí: mismo motor para pruebas de propiedades en TypeScript, Rust y Swift, replay exacto, visor paso a paso y una skill para que el agente escriba el modelo. La fiabilidad de agentes ya la tocamos el 2026-10-12; esto le pone herramienta concreta. Cautela: un día de vida y sin topics declarados.",
+        "madurez_senales": "1.093 estrellas · 25 forks · TypeScript · creado 2026-12-10 · último push 2026-12-10 · MIT · 8 abiertas (incidencias y PRs) · sin topics declarados · rama `dev` · posición 22 en Trendshift · un día de vida y el README ya pide un `npm install` de un paquete publicado (verificado vía GitHub API; README en `dev`).",
+        "accion_sugerida": "**explorar** — `npx tear init` levanta un proyecto de ejemplo con un bug plantado; es la forma barata de ver si el modelo encaja con nuestro código antes de escribir nada.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:anomalyco/tear",
+          "rel": "implements",
+          "dst": "concept:deterministic-model-based-testing",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:anomalyco/tear",
+          "rel": "relevant_to",
+          "dst": "technique:agent-reliability-testing",
+          "primera_mencion": "2026-10-12"
+        },
+        {
+          "src": "repo:anomalyco/tear",
+          "rel": "solves",
+          "dst": "problem:race-condition-detection",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "anomalyco-tear",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "anshpay/simbox",
+      "url": "https://github.com/anshpay/simbox",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "una CLI en Python que unifica tres proyectos de terceros (x86sim, reims-vgpu y xtool) para dos tareas. La primera, correr sobre Linux x86_64 los simuladores ARM64 sin modificar de iOS, iPadOS, watchOS, tvOS y visionOS 27.2, sin ninguna máquina virtual de macOS. La segunda, arrancar máquinas macOS completas por KVM con congelación y reanudación en torno a 300 ms. Encima monta el ciclo de desarrollo sin Mac: SDK de Swift recortado, compilaciones incrementales de SwiftUI, XCTest, CocoaPods, React Native y Flutter, más ajuste del anfitrión para NVIDIA, AMD, Intel o CPU.",
+        "por_que_importa": "Continúa el movimiento de iDroid —arrancar iOS dentro de Android— pero aplicado a la cadena de herramientas: describir el hardware en lugar de imitarlo. El 2026-11-24 ya cubrimos el simulador de iOS sobre Linux y el 2026-12-10 marcamos el riesgo de las licencias source-available; esto es ambos a la vez: el permiso se limita a uso personal, educativo, académico y de investigación, y prohíbe el comercial sin permiso escrito. Ese detalle decide más que los tiempos del README, medidos por el autor en su propio portátil.",
+        "madurez_senales": "994 estrellas · 85 forks · Python · creado 2026-12-08 · último push 2026-12-11 · licencia solo no comercial (la API devuelve NOASSERTION y el fichero LICENSE restringe el uso comercial) · 1 abierta · topics: `apple`, `ios-simulator`, `kvm`, `linux`, `swiftui` · rama `main` · posición 4 en Trendshift · tres días de vida (verificado vía GitHub API; README y LICENSE en `main`).",
+        "accion_sugerida": "**leer** — el README separa qué es orquestación propia y qué son motores ajenos, y esa frontera es lo que hay que entender antes de dedicarle una máquina.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:anshpay/simbox",
+          "rel": "implements",
+          "dst": "concept:zero-vm-apple-simulators",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:anshpay/simbox",
+          "rel": "relevant_to",
+          "dst": "concept:ios-simulator-on-linux",
+          "primera_mencion": "2026-11-24"
+        },
+        {
+          "src": "repo:anshpay/simbox",
+          "rel": "risk",
+          "dst": "risk:source-available-license",
+          "primera_mencion": "2026-12-10"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "anshpay-simbox",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "MiniMax-AI/minimax-code",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "arnés de código agéntico y runtime local, en la versión 0.8.5: interfaz de terminal, ejecución sin interfaz (`mcode exec` y `exec review`), SDK en TypeScript y Python, servidor ACP para editores y un coordinador en vista previa que mantiene una conversación principal con un registro de estado en SQLite, espacios en paralelo y asignaciones delegadas. Orquesta las llamadas a herramientas en QuickJS compilado a WebAssembly, guarda y recupera sesiones, compacta el contexto conservando los comandos que funcionaron y también los caminos muertos, y admite MCP remoto con OAuth y sandbox del sistema operativo. Funciona con cuenta de MiniMax o con clave propia en cuatro protocolos.",
+        "por_que_importa": "Repite la jugada de Anthropic con Claude Code y OpenAI con Codex, pero con el proveedor del modelo de esta pila: el arnés es runtime oficial, no envoltorio de terceros. Lo venimos siguiendo: el 2026-07-28 lo comparamos con Claude Code y el 2026-11-02 registramos su integración con el protocolo ACP. Dos ideas trasladables aunque no lo adoptes: ejecutar herramientas en un intérprete JavaScript aislado en vez de darle shell al modelo, y compactar el contexto conservando los callejones sin salida para que el agente no reincida.",
+        "madurez_senales": "3.141 estrellas · 428 forks · TypeScript · creado 2026-06-01 · último push 2026-12-10 · MIT · 225 abiertas (incidencias y PRs) · topics: `coding-agents`, `harness`, `minimax` · rama `main` · +201 hoy en Trending (portada y rebanada de TypeScript) · versión 0.8.5 con informe en arXiv 2612.13801 (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el informe técnico explica el intérprete aislado y la compactación; el código del coordinador es la parte que merece una tarde.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:MiniMax-AI/minimax-code",
+          "rel": "implements",
+          "dst": "concept:first-party-model-harness",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:MiniMax-AI/minimax-code",
+          "rel": "integrates",
+          "dst": "protocol:agent-client-protocol",
+          "primera_mencion": "2026-11-02"
+        },
+        {
+          "src": "repo:MiniMax-AI/minimax-code",
+          "rel": "competes_with",
+          "dst": "repo:anthropics/claude-code",
+          "primera_mencion": "2026-07-28"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "minimax-ai-minimax-code",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "Ar9av/obsidian-wiki",
+      "url": "https://github.com/Ar9av/obsidian-wiki",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "paquete de Python y un conjunto de skills en markdown que convierten una carpeta de Obsidian en una wiki enlazada que crece con el agente. Instala dos ganchos de sesión —uno abre con quién eres y qué tienes pendiente, otro cierra capturando lo reutilizable— y añade un visor web local con una función de preguntas que responde citando páginas del vault. Sigue el patrón del apunte de Karpathy sobre compilar conocimiento una vez y mantenerlo al día en lugar de consultar al modelo cada vez.",
+        "por_que_importa": "Es el mismo bucle que ya tenemos montado aquí —vault, skills, memoria— pero empaquetado con ganchos automáticos de sesión y respuestas que citan páginas, dos piezas que en nuestra implementación siguen siendo artesanales. El tema nos ocupa desde hace meses: el 2026-10-27 cubrimos la memoria de agente sobre Obsidian y el 2026-09-27 la memoria local-first. Sirve para un artículo incómodo: si el conocimiento se compila una vez, ¿qué se gana y qué se pierde frente a preguntar cada vez? El riesgo es duplicar el grafo propio.",
+        "madurez_senales": "3.932 estrellas · 390 forks · Python · creado 2026-04-06 · último push 2026-12-11 · MIT · 11 abiertas (incidencias y PRs) · topics: `agent-memory`, `claude-skills`, `knowledge-graph`, `obsidian`, `second-brain` · rama `main` · +25 hoy en Trending (rebanada de Python) · publicado en PyPI y como plugin de Claude Code (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — `pip install obsidian-wiki` sobre una copia del vault, nunca sobre el original, y comparar la función de preguntas con lo que ya responde el grafo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Ar9av/obsidian-wiki",
+          "rel": "implements",
+          "dst": "concept:obsidian-agent-memory",
+          "primera_mencion": "2026-10-27"
+        },
+        {
+          "src": "repo:Ar9av/obsidian-wiki",
+          "rel": "relevant_to",
+          "dst": "repo:atomicstrata/llm-wiki-compiler",
+          "primera_mencion": "2026-09-25"
+        },
+        {
+          "src": "repo:Ar9av/obsidian-wiki",
+          "rel": "complements",
+          "dst": "concept:local-first-agent-memory",
+          "primera_mencion": "2026-09-27"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ar9av-obsidian-wiki",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "Graphify-Labs/graphify",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "convierte un repositorio —código, documentación, esquemas SQL, configuraciones y PDFs— en un grafo consultable, con análisis sintáctico determinista en local, cada arista explicada y sin almacén vectorial. Se instala como skill para Claude Code, Cursor, Codex y Gemini CLI, y expone el grafo por MCP.",
+        "por_que_importa": "No es una herramienta nueva para nosotros: es la que ya sostiene el grafo de esta casa y hoy vuelve a Trending. La cubrimos el 2026-08-09 como grafo de conocimiento con evidencia y grafo de código para agentes, frente a codegraph. Su tesis es la que importa: si cada arista lleva una explicación, el agente puede justificar por qué abrió un fichero, algo que un índice vectorial no ofrece. Cautela: 1.942 incidencias y PRs abiertos y una rama de publicación llamada `v8`.",
+        "madurez_senales": "159.641 estrellas · 15.381 forks · Python · creado 2026-04-03 · último push 2026-12-09 · Apache-2.0 · 1.942 abiertas (incidencias y PRs) · topics: `ast`, `code-analysis`, `graphrag`, `knowledge-graph`, `mcp`, `tree-sitter` · rama `v8` · +453 hoy en Trending (rebanada de Python) · reentrada: ya estaba en el grafo desde octubre y apareció como referencia el 2026-11-20 (verificado vía GitHub API; README en `v8`).",
+        "accion_sugerida": "**vigilar** — ya está en uso aquí; lo que interesa es si el crecimiento trae un producto de pago o un cambio de licencia.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Graphify-Labs/graphify",
+          "rel": "implements",
+          "dst": "concept:knowledge-graph-with-evidence",
+          "primera_mencion": "2026-08-09"
+        },
+        {
+          "src": "repo:Graphify-Labs/graphify",
+          "rel": "relevant_to",
+          "dst": "concept:code-graph-for-agents",
+          "primera_mencion": "2026-08-09"
+        },
+        {
+          "src": "repo:Graphify-Labs/graphify",
+          "rel": "competes_with",
+          "dst": "repo:colbymchenry/codegraph",
+          "primera_mencion": "2026-08-09"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "graphify-labs-graphify",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "QwenLM/Qwen-SVG",
+      "url": "https://github.com/QwenLM/Qwen-SVG",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.018 estrellas, último push 2026-12-11, sin lenguaje detectado en la API) — propone representar imagen, texto y audio en un único SVG: `<path>` para dibujar, `<text>` para escribir, y `<cosine>` y `<band>` para reconstruir sonido con un decodificador en JavaScript — señales: https://github.com/QwenLM/Qwen-SVG",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/QwenLM/Qwen-SVG",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "qwenlm-qwen-svg",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "51bodila/all-uncensored-ai",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.571 estrellas, último push 2026-12-10, Python) — un comando mide tu tarjeta, memoria y disco, elige el mayor modelo sin negativas que quepa y lo monta en Ollama con el contexto ajustado; las «20 preguntas» de su prueba son marketing, no una evaluación — señales: https://github.com/51bodila/all-uncensored-ai",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/51bodila/all-uncensored-ai",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "51bodila-all-uncensored-ai",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "LF3551/awesome-webmcp-sites",
+      "url": "https://github.com/LF3551/awesome-webmcp-sites",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(511 estrellas, último push 2026-12-10, CSS) — lista de webs reales que ya registran herramientas para agentes con WebMCP, verificadas en navegador y revalidadas cada semana, con un JSON público de todas las herramientas — señales: https://github.com/LF3551/awesome-webmcp-sites",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/LF3551/awesome-webmcp-sites",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "lf3551-awesome-webmcp-sites",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "langchain-ai/deepagents",
+      "url": "https://github.com/langchain-ai/deepagents",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(31.950 estrellas, último push 2026-12-11, Python) — arnés «con todo incluido» de LangChain sobre LangGraph: subagentes, sistema de ficheros, planificación y trazabilidad; sirve como referencia de qué trae un arnés de serie — señales: https://github.com/langchain-ai/deepagents",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/langchain-ai/deepagents",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "langchain-ai-deepagents",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "hatchet-dev/hatchet",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(8.420 estrellas, último push 2026-12-11, Go) — motor de orquestación para tareas en segundo plano, agentes y flujos durables, con SDK en Python, TypeScript y Go; es la pieza que falta cuando un cron empieza a tener dependencias — señales: https://github.com/hatchet-dev/hatchet",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/hatchet-dev/hatchet",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hatchet-dev-hatchet",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "nightly-labs/openbot",
+      "url": "https://github.com/nightly-labs/openbot",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(16.131 estrellas, último push 2026-12-11, TypeScript) — escritorio local-first para agentes persistentes con espacios, colas, navegador propio y mensajería entre agentes, pero con licencia PolyForm no comercial, 10.410 incidencias abiertas y agentes sin confirmación por acción — señales: https://github.com/nightly-labs/openbot",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/nightly-labs/openbot",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nightly-labs-openbot",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(270.451 estrellas, último push 2026-12-11, Python) — el arnés en el que corre este boletín: skills que se mejoran con el uso, búsqueda de sesiones pasadas y seis backends de terminal; la API sigue devolviendo licencia NOASSERTION pese al MIT del README — señales: https://github.com/NousResearch/hermes-agent",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/NousResearch/hermes-agent",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nousresearch-hermes-agent",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "zed-industries/gpui",
+      "url": "https://github.com/zed-industries/gpui",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.901 estrellas, último push 2026-12-11, Rust) — el marco de interfaz del editor Zed, ahora en repositorio propio, con modo inmediato y retenido sobre GPU; útil para interfaces de escritorio en Rust, con licencia sin identificar en la API — señales: https://github.com/zed-industries/gpui",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/zed-industries/gpui",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zed-industries-gpui",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 14,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "14/14 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}

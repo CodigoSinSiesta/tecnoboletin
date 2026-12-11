@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "date": "2026-12-11",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "El arnés de agentes se estandariza y la licencia pone el precio",
+  "posicionamiento": "La capa que conduce agentes deja de ser un experimento: T3 Code dobla su tracción en tres semanas y MiniMax publica su propio runtime. Lo que separa a estos hallazgos no es la función, es lo que cada uno admite por escrito. Tear prueba, T3 y Simbox limitan, Graphify ya es casa.",
+  "convergencia_stack_css": "Graphify es la pieza que ya sostiene nuestro grafo, y obsidian-wiki replica el bucle vault-skills-memoria con dos ganchos de sesión y citas de página que aquí siguen siendo artesanales. MiniMax Code ataca desde el proveedor del modelo. Tear encaja como banco de pruebas determinista para código escrito por agentes.",
+  "cruzado_grafo": "Tear estrena dos nodos sin fecha previa: prueba determinista basada en modelos y detección de carreras. El resto refuerza aristas viejas: T3 desde el 2026-08-09, MiniMax Code desde el 2026-11-02, Graphify desde el 2026-08-09. Simbox reabre el nodo de licencia source-available que quedó abierto el 2026-12-10.",
+  "tendencias_5_boletines": "La continuidad es explícita: el 2026-12-09 el eje fue la procedencia comprobable y el 2026-12-10 el coste de sostener contexto junto al riesgo de licencias. Los tres frentes reaparecen, pero el acento se mueve del precio a la herramienta que prueba. Lo nuevo es el arnés como producto de primera parte.",
+  "alertas": [
+    "T3 usa MIT solo para el código; marcas y logotipos quedan en otro documento y el README avisa de perseguir forks que se presenten como oficiales",
+    "Simbox limita el uso a personal, educativo, académico y de investigación, y prohíbe el comercial sin permiso escrito",
+    "Tear tiene un día de vida y ningún topic declarado: el replay exacto no está verificado por terceros",
+    "Los tiempos de arranque de Simbox los midió el autor en su propio portátil, no un banco reproducible",
+    "Graphify acumula 1.942 incidencias y PRs abiertos y publica desde una rama llamada v8"
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 1,
+      "razon": "Es el hallazgo técnico del día: probar invariantes sobre código con estado ataca la clase de fallo que un test unitario no ve. Vale la pena leer si el modelo se escribe a mano o lo genera el agente."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "La licencia no comercial es el dato que decide su uso real, y ya tocamos ese riesgo el 2026-12-10. Conviene seguirlo hasta ver si alguien lo adopta fuera del aula."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 0,
+      "razon": "Es el ejemplo limpio de código abierto con identidad cerrada, un matiz que casi nunca se cuenta al recomendar una herramienta. Da material para una sección de criterio, no de novedad."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 4,
+      "razon": "Permite el artículo incómodo que el propio hallazgo apunta: si el conocimiento se compila una vez, qué se gana y qué se pierde frente a preguntar cada vez."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}
