@@ -1,0 +1,504 @@
+{
+  "version": 2,
+  "date": "2026-12-12",
+  "boletin_origen": "2026-12-12-trending.md",
+  "resumen_ejecutivo": "- La jornada la manda la seguridad: ARTEX suma 1.501 estrellas en un día con un agente de pentest que ata cada hallazgo a la petición que lo demuestra, y la skill de auditoría de Cloudflare, con 462, publica su propio coste y sus límites sin adornos.\n- El hallazgo técnico es Harness²: optimiza el arnés —indicaciones, herramientas, memoria, habilidades— y deja congelados los pesos del modelo, con artículo en arXiv y ganancias medidas en tres bancos de pruebas.\n- El motor de DeepSeek ya tiene ecosistema propio: el cliente móvil dsh-Go es tercero en Trendshift y el agente de escritorio de NetEase Youdao corre sobre el mismo motor.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 79 repositorios únicos) y GitHub API (18 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "BaaRai/ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "plataforma de pruebas de penetración autónoma y autoalojada. Un planificador parte el objetivo en intenciones, los trabajadores las ejecutan con herramientas reales y los resultados se escriben en dos grafos enlazados: uno dice qué existe en el objetivo, otro qué se intentó y qué produjo. Un proxy intermediario que graba el tráfico y una extensión de navegador capturan la petición y la respuesta concretas que sostienen cada hallazgo. Toda acción autónoma pasa por reglas de alcance, puertas de aprobación humana y presupuestos de turnos y tokens. Es un binario Go con la interfaz Next.js embebida y PostgreSQL, y funciona con un endpoint compatible con Anthropic u OpenAI o con un Ollama local.",
+        "por_que_importa": "El ángulo no son las estrellas: es la procedencia. El repositorio original quedó fuera de circulación y hoy conviven dos continuaciones bajo AGPL-3.0: esta, que se declara continuación comunitaria, y otra más pequeña que se presenta como obra del desarrollador original. Ya el 2026-11-14 cubrimos la comparación con esa segunda, RuoJi6/ARTEX, y el concepto de hallazgos atados a la petición que los demuestra; el pentest con agentes lo seguimos desde el 2026-09-03. En lo técnico, atar cada hallazgo a la petición y la respuesta que lo sostienen es la forma honesta de atajar los falsos positivos, y esa es la parte citable.",
+        "madurez_senales": "38.372 estrellas · 13.861 forks · Go · creado 2026-10-08 · último push 2026-12-12 · AGPL-3.0 · 164 abiertas (incidencias y PRs) · topics: `ai-agents`, `mcp`, `penetration-testing`, `red-team`, `self-hosted` · rama `main` · +1.501 hoy en Trending (rebanada de Go) · el repositorio original `Autumn-27/ARTEX` devuelve 404 en la API y la segunda continuación, `RuoJi6/ARTEX`, tiene 3.751 estrellas (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el README documenta el modelo de confianza (alcance, aprobaciones, presupuestos) y esa parte se traslada a cualquier agente que toque sistemas ajenos.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:BaaRai/ARTEX",
+          "rel": "implements",
+          "dst": "concept:evidence-bound-pentest",
+          "primera_mencion": "2026-11-14"
+        },
+        {
+          "src": "repo:BaaRai/ARTEX",
+          "rel": "relevant_to",
+          "dst": "concept:ai-pentest-agent",
+          "primera_mencion": "2026-09-03"
+        },
+        {
+          "src": "repo:BaaRai/ARTEX",
+          "rel": "competes_with",
+          "dst": "repo:RuoJi6/ARTEX",
+          "primera_mencion": "2026-11-14"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "baarai-artex",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "google-research/harness2",
+      "url": "https://github.com/google-research/harness2",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "marco para lo que sus autores llaman aprovechamiento recursivo del arnés. En lugar de reentrenar el modelo, edita el sistema que lo rodea —indicaciones, herramientas, memoria, habilidades, orquestación— y comprueba cada edición sobre la misma tarea. Tiene dos niveles: uno por tarea, que propone cambios, los prueba y compone un arnés refinado comparando comportamientos entre ejecuciones sin respuestas correctas de referencia; y otro persistente, que acumula los arneses adoptados y las lecciones de cada tarea para guiar la siguiente. Incluye ejecutores para OpenCode y Codex, recursión en paralelo o en secuencia, y tres bancos de pruebas profesionales de tareas de oficina.",
+        "por_que_importa": "Es la formalización de lo que hacemos a mano cuando retocamos una skill tras verla fallar: el 2026-10-19 ya cubrimos la optimización recursiva del arnés y el 2026-09-08 el concepto de ajustar el arnés. La diferencia es que aquí la mejora se mide contra ejecuciones de la misma tarea, sin respuestas correctas, y se guarda como experiencia reutilizable en vez de intuición. Para Código Sin Siesta da un marco citable: el arnés es objeto de diseño con su propio bucle, y el modelo puede quedarse congelado. Cautela: los bancos son de tareas de oficina y el repositorio no recibe cambios desde el 2026-11-02, así que es publicación de investigación, no producto.",
+        "madurez_senales": "28.118 estrellas · 2.796 forks · Python · creado 2026-10-06 · último push 2026-11-02 · Apache-2.0 · 215 abiertas (incidencias y PRs) · sin topics declarados · rama `main` · artículo en arXiv 2610.14224 · +187 hoy en Trending (rebanada de Python) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — el bucle de proponer, probar y componer se puede copiar sin adoptar el marco entero.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:google-research/harness2",
+          "rel": "implements",
+          "dst": "concept:recursive_harness_optimization",
+          "primera_mencion": "2026-10-19"
+        },
+        {
+          "src": "repo:google-research/harness2",
+          "rel": "relevant_to",
+          "dst": "concept:agent-harness-optimization",
+          "primera_mencion": "2026-09-08"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "google-research-harness2",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "skill para agentes de código que convierte al agente en auditor. Audita un repositorio completo, revisa cada cambio en integración continua contra el resultado de esa auditoría y, en modo profundo, lanza seis fases con agentes aislados que reproducen los fallos en un entorno cerrado. Pide permiso antes de arrancar agentes, antes de consultar bases de avisos y antes de descargar el código de las dependencias; el código solo viaja al proveedor del modelo del arnés. Devuelve cada defecto con la ruta de ataque, el impacto, la corrección propuesta y el veredicto de una segunda comprobación independiente. Su propio texto avisa de que una auditoría media cuesta entre 17 y 51 dólares y tarda entre una y dos horas y media, y de que los hallazgos son pistas sólidas, no pruebas: la auditoría por defecto no ejecuta código.",
+        "por_que_importa": "El caso más limpio de proveedor que publica una skill como pieza de ingeniería: el 2026-09-15 ya cubrimos la auditoría de seguridad con agentes y el riesgo de falsos positivos, que aquí se ataca con una segunda comprobación independiente, y desde el 2026-08-14 seguíamos un complemento, KeygraphHQ/shannon. La franqueza del texto es lo que falta en casi todos los anuncios de seguridad con modelos: entre 17 y 51 dólares por auditoría, una a dos horas y media, cero pruebas automáticas y hallazgos que son pistas sólidas, no pruebas. Material directo para una pieza sobre qué se puede prometer cuando el auditor es un agente.",
+        "madurez_senales": "85.607 estrellas · 5.930 forks · JavaScript · creado 2026-06-18 · último push 2026-12-09 · MIT · 164 abiertas (incidencias y PRs) · sin topics declarados · rama `main` · posición 8 en Trendshift · +462 hoy en Trending (portada y rebanada de JavaScript) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el flujo de seis fases y las puertas de permiso son la parte reutilizable aunque no usemos su arnés.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:cloudflare/security-audit-skill",
+          "rel": "implements",
+          "dst": "concept:agent-security-audit",
+          "primera_mencion": "2026-09-15"
+        },
+        {
+          "src": "repo:cloudflare/security-audit-skill",
+          "rel": "risk",
+          "dst": "problem:security-audit-false-positives",
+          "primera_mencion": "2026-09-15"
+        },
+        {
+          "src": "repo:cloudflare/security-audit-skill",
+          "rel": "complements",
+          "dst": "repo:KeygraphHQ/shannon",
+          "primera_mencion": "2026-08-14"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "cloudflare-security-audit-skill",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "aplicación móvil para DeepSeek Harness escrita en Flutter. Corre el arnés en el propio teléfono y también sirve para manejar el equipo de escritorio en remoto. La versión de Android está publicada como paquete instalable; la de iOS sigue en desarrollo y hay que firmarla en un Mac, y la de HarmonyOS está en camino. Trae mascotas animadas que reaccionan al estado del agente, consola de terminal propia y varios plugins.",
+        "por_que_importa": "El arnés de un proveedor de modelos deja de ser una ventana de terminal y pasa a plataforma con clientes de terceros: extiende DeepSeek Harness, que ya cubrimos el 2026-08-14, y el agente que corre en el propio móvil lo tratamos el 2026-10-31. Hoy es la tercera posición de Trendshift y comparte jornada con un agente de escritorio de NetEase Youdao sobre el mismo motor, así que la lectura no es «otra aplicación china» sino que el motor ya tiene ecosistema: consola, escritorio, extensiones, plugins y móvil. Ese patrón decide quién se queda con el usuario final; ojo con las 1.491 incidencias abiertas frente a 47.861 estrellas.",
+        "madurez_senales": "47.861 estrellas · 2.090 forks · Dart · creado 2026-10-25 · último push 2026-12-12 · AGPL-3.0 · 1.491 abiertas (incidencias y PRs) · topics: `ai-agent`, `android`, `deepseek-harness`, `dsh`, `flutter` · rama `main` · posición 3 en Trendshift · las 1.491 abiertas frente a 47.861 estrellas dejan una proporción alta, señal de mucho reporte y poca capacidad de triaje · README principal en chino, con versión en inglés (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**vigilar** — lo interesante es si el cliente móvil mantiene el ritmo o se queda atrapado en su lista de incidencias.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:ccch1mneyyy/dsh-Go",
+          "rel": "extends",
+          "dst": "repo:deepseek-ai/deepseek-harness",
+          "primera_mencion": "2026-08-14"
+        },
+        {
+          "src": "repo:ccch1mneyyy/dsh-Go",
+          "rel": "implements",
+          "dst": "concept:on-device-mobile-agent",
+          "primera_mencion": "2026-10-31"
+        },
+        {
+          "src": "repo:ccch1mneyyy/dsh-Go",
+          "rel": "relevant_to",
+          "dst": "concept:agent-harness-control-plane",
+          "primera_mencion": "2026-11-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ccch1mneyyy-dsh-go",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "habilidad para agentes de código que impone una sola regla: no escribas lo que no hace falta. Se instala en una veintena de arneses distintos (Claude Code, Codex, Cursor y compañía) y empuja al agente a reutilizar lo que ya existe, a rechazar dependencias nuevas y a resolver con la menor superficie posible; su propia documentación lo resume con «no dice nada, escribe una línea, funciona». La versión 5 se presenta con una medición hecha por los autores: menos código, menos tiempo, menos coste y menos tokens, y a la vez más lógica delicada cubierta por pruebas.",
+        "por_que_importa": "No es solo que el marco de estrellas impresione: es la corriente contraria al agente que llena el repositorio de andamios. La skill YAGNI la cubrimos el 2026-11-20, igual que el riesgo de los benchmarks autoinformados, y el concepto de skills para agentes lo venimos siguiendo desde el 2026-10-22. La cifra interesante no es el ahorro sino la cobertura de pruebas, porque sostiene que escribir menos implica probar mejor, y esa sí merece replicarse antes de citarla. Para Código Sin Siesta es una pieza de dos capas: el consejo de ingeniería, viejo y bueno, y el método de medición, que es de los autores.",
+        "madurez_senales": "209.702 estrellas · 12.259 forks · JavaScript · creado 2026-06-12 · último push 2026-12-12 · MIT · 342 abiertas (incidencias y PRs) · topics: `agent-skills`, `claude-code-plugin`, `prompt-engineering`, `yagni` · rama `main` · posición 18 en Trendshift · +643 hoy en Trending (portada y rebanada de JavaScript) · la medición del README usa 39 tareas, cinco ejecuciones por configuración y un modelo concreto (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — instalarlo en un repositorio de prueba y contar líneas antes y después es la única forma de saber si el efecto es del skill o del modelo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:DietrichGebert/ponytail",
+          "rel": "implements",
+          "dst": "concept:yagni-agent-skill",
+          "primera_mencion": "2026-11-20"
+        },
+        {
+          "src": "repo:DietrichGebert/ponytail",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skills",
+          "primera_mencion": "2026-10-22"
+        },
+        {
+          "src": "repo:DietrichGebert/ponytail",
+          "rel": "risk",
+          "dst": "problem:self-reported-benchmark",
+          "primera_mencion": "2026-11-20"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "dietrichgebert-ponytail",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "HelixDB/helix-foundry",
+      "url": "https://github.com/HelixDB/helix-foundry",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "constructor de grafos de conocimiento para datos de empresa. Conecta bases de datos, herramientas y documentos, deja que un agente redacte una ontología sobre ellos y la carga en HelixDB como un solo grafo enlazado; cada valor se puede seguir hasta la fila o la cita de la que salió, y las preguntas se responden con esa cita al lado. Se ofrece alojado o con un comando en tu máquina, con Docker y el proveedor de modelo que elijas, incluido un modelo local en Ollama o LM Studio. Expone el grafo por MCP para que los agentes consulten lo mismo que el equipo.",
+        "por_que_importa": "El README se presenta sin rodeos como alternativa abierta a la ontología de Palantir Foundry: el mismo movimiento de «esto que se vende a los bancos, en tu portátil», aplicado a la capa semántica. Ya el 2026-10-08 cubrimos el grafo de conocimiento con evidencia, y la trazabilidad de cada valor hasta su fila o su cita es justo lo que separa un grafo auditable de uno que solo impresiona; aquí además se expone por MCP. No está solo: otro repositorio de la jornada, koala73/worldmonitor, usa el mismo discurso frente a Palantir para un panel de inteligencia global.",
+        "madurez_senales": "2.514 estrellas · 344 forks · Go · creado 2026-10-07 · último push 2026-12-11 · Apache-2.0 · 22 abiertas (incidencias y PRs) · topics: `graph-database`, `knowledge-graph`, `ontology`, `data-integration` · rama `main` · +95 hoy en Trending (rebanada de Go) · `koala73/worldmonitor`, también hoy en portada, declara el topic `palantir` (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — el arranque local es un comando y la pregunta «cuánto de esto ya hace nuestro grafo» se responde en una tarde.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:HelixDB/helix-foundry",
+          "rel": "implements",
+          "dst": "concept:company-ontology-from-data",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:HelixDB/helix-foundry",
+          "rel": "relevant_to",
+          "dst": "concept:knowledge-graph-with-evidence",
+          "primera_mencion": "2026-10-08"
+        },
+        {
+          "src": "repo:HelixDB/helix-foundry",
+          "rel": "extends",
+          "dst": "repo:HelixDB/helix-db",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "helixdb-helix-foundry",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "zed-industries/gpui",
+      "url": "https://github.com/zed-industries/gpui",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "marco de interfaz acelerado por GPU para Rust, de los creadores de Zed y Delta. Dibuja sobre Metal, DirectX 11, wgpu o WebAssembly, maqueta con flexbox y estilos escritos como métodos, y separa vistas declarativas de estado explícito, sin DOM virtual ni hooks: se actualiza una estructura normal de Rust, se avisa y el marco pinta el fotograma siguiente. Corre en macOS, Windows, Linux y navegador, con iOS en fase experimental, y sigue por debajo de la versión 1.0, así que las actualizaciones pueden romper la interfaz de programación.",
+        "por_que_importa": "No es solo que el marco suba: hoy comparte portada con varios programas construidos sobre él —un kit de componentes, un explorador de ficheros, un gestor de tareas y un cliente de bases de datos—; el marco lo presentamos el 2026-09-24 y el kit gpui-kit lo tocamos el 2026-11-24. Eso es lo que distingue un marco con vida de una extracción de código. Aviso práctico: quien lo adopte hereda parches sobre dependencias ajenas que el propio proyecto documenta, y sigue por debajo de la 1.0, así que la interfaz de programación puede romperse.",
+        "madurez_senales": "5.598 estrellas · 294 forks · Rust · creado 2022-06-20 · último push 2026-12-12 · Apache-2.0 según el README y el fichero `LICENSE-APACHE`, aunque la API devuelve NOASSERTION porque no hay un `LICENSE` genérico · 271 abiertas (incidencias y PRs) · topics: `gpu`, `gui`, `rust`, `framework` · rama `main` · +1.080 hoy en Trending (portada y rebanada de Rust) · reentrada: en el radar de ayer figuraba con 4.901 estrellas (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — el ejemplo de ventana mínima sigue siendo la prueba de cinco minutos.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:zed-industries/gpui",
+          "rel": "implements",
+          "dst": "concept:rust-gpui-framework",
+          "primera_mencion": "2026-09-24"
+        },
+        {
+          "src": "repo:zed-industries/gpui",
+          "rel": "relevant_to",
+          "dst": "repo:longbridge/gpui-kit",
+          "primera_mencion": "2026-11-24"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zed-industries-gpui",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "netease-youdao/LobsterAI",
+      "url": "https://github.com/netease-youdao/LobsterAI",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(6.592 estrellas, último push 2026-12-11, TypeScript) — agente de escritorio local-first de NetEase Youdao sobre DeepSeek Harness, con edición nativa de documentos de oficina, uso del navegador y aplicaciones móviles — señales: https://github.com/netease-youdao/LobsterAI",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/netease-youdao/LobsterAI",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "netease-youdao-lobsterai",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(71.045 estrellas, último push 2026-12-11, Python) — memoria de agentes que aprende y se sirve como servicio; ya tiene nodo propio por la integración con el agente oh-my-pi — señales: https://github.com/hindsightai/hindsight",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/hindsightai/hindsight",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hindsightai-hindsight",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(93.123 estrellas, último push 2026-12-12, TypeScript) — panel de inteligencia global en tiempo real con API REST y servidor MCP, bajo AGPL-3.0 — señales: https://github.com/koala73/worldmonitor",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/koala73/worldmonitor",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "koala73-worldmonitor",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "jub0t/Concat",
+      "url": "https://github.com/jub0t/Concat",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(26.572 estrellas, último push 2026-12-11, Rust) — editor de vídeo no lineal con MCP y licencia AGPL-3.0, presentado como alternativa abierta a CapCut — señales: https://github.com/jub0t/Concat",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/jub0t/Concat",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jub0t-concat",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(176.450 estrellas, último push 2026-12-12, TypeScript) — flota de agentes sobre suscripciones ya pagadas; +3.266 hoy en Trending, el mayor salto de la portada, con 12.367 abiertas acumuladas — señales: https://github.com/stablyai/orca",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/stablyai/orca",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "stablyai-orca",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(37.146 estrellas, último push 2026-12-12, JavaScript) — plugin que saca la salida de las herramientas de la ventana de contexto y la indexa con SQLite, pero su licencia es Elastic 2.0 y eso no es código abierto — señales: https://github.com/mksglu/context-mode",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/mksglu/context-mode",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "mksglu-context-mode",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "usemoss/moss",
+      "url": "https://github.com/usemoss/moss",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.637 estrellas, último push 2026-12-11, Python) — inferencia de baja latencia con recuperación incorporada para agentes de voz y de larga duración; el servicio se cobra por créditos y la licencia combina BSD-2 con PolyForm Shield en parte del código — señales: https://github.com/usemoss/moss",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/usemoss/moss",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "usemoss-moss",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 14,
+      "titulo": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(17.813 estrellas, último push 2026-12-12, Rust) — motor de inferencia que reparte el modelo entre tarjeta gráfica, memoria y disco para que quepa en un portátil corriente — señales: https://github.com/magnitudedev/magnitude",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/magnitudedev/magnitude",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "magnitudedev-magnitude",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 15,
+    "items_hallazgo_principal": 7,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "15/15 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "7/7 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
