@@ -1,0 +1,449 @@
+{
+  "version": 2,
+  "date": "2026-12-13",
+  "boletin_origen": "2026-12-13-trending.md",
+  "resumen_ejecutivo": "- La jornada la manda la geometría: `wrong-nebula/sculta` entra segunda en Trendshift con un motor de modelado 3D en Rust puro que aspira a sustituir a Blender sin interfaz y se ofrece a los agentes por MCP, con 21.157 estrellas en once días de vida.\n- El contrapunto es `anomalyco/blood`: 1.247 estrellas para un repositorio que solo contiene README, licencia y política de seguridad, porque su compilador «llega la semana que viene». Es el mejor caso del día para hablar de anuncios sin código.\n- El arnés sigue siendo el campo de batalla: PenguinHarness empaqueta la autoevolución del arnés como producto con banco de evaluación, y ayer la misma idea apareció como investigación en `google-research/harness2`.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 74 repositorios únicos) y GitHub API (14 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "wrong-nebula/sculta",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "motor de modelado 3D poligonal escrito en Rust puro, presentado como alternativa a Blender sin interfaz para agentes. Trae un lenguaje declarativo propio (`box | bevel | shell | cut`) con selectores semánticos en vez de índices de vértice, un kernel de mallas herméticas con booleanos, importación y exportación de `.glb`, `.obj`, `.stl`, `.3mf` y B-Rep `.step`, render de estudio sin GPU y generación de planos vectoriales. Se usa como CLI, como paquete WASM por `npx` o como servidor MCP con cuatro herramientas y un esquema de unos 900 tokens.",
+        "por_que_importa": "Es el patrón «herramienta de escritorio enorme sustituida por un binario pequeño con interfaz para agentes» aplicado a un campo donde el agente no puede improvisar: la geometría. Ya cubrimos el modelado 3D sin interfaz el 2026-12-01, y el 2026-09-07 pasamos `ahujasid/blender-mcp`, el atajo de manejar Blender por MCP; aquí el kernel es propio, así que el agente emite un guion declarativo y recibe un STEP. Cautela: las comparativas contra Blender sin interfaz —arranque en frío, tokens de finalización, tasa de acierto— las firma el proyecto, no un tercero.",
+        "madurez_senales": "21.157 estrellas · 1.662 forks · Rust · creado 2026-12-02 · último push 2026-12-13 · GPL-3.0 · 161 abiertas (incidencias y PRs) · topics: `3d`, `3mf`, `ai-agents`, `cad`, `gltf`, `mcp`, `rust`, `step` · rama `main` · posición 2 en Trendshift · última etiqueta v0.4.6 del 2026-12-07 · comparativas de rendimiento autodeclaradas en el README (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — un `npx` y una pieza de cuatro líneas bastan para saber si el lenguaje declarativo aguanta algo real.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:wrong-nebula/sculta",
+          "rel": "implements",
+          "dst": "concept:headless-3d-for-agents",
+          "primera_mencion": "2026-12-01"
+        },
+        {
+          "src": "repo:wrong-nebula/sculta",
+          "rel": "relevant_to",
+          "dst": "concept:mcp-3d-modeling",
+          "primera_mencion": "2026-11-06"
+        },
+        {
+          "src": "repo:wrong-nebula/sculta",
+          "rel": "competes_with",
+          "dst": "repo:ahujasid/blender-mcp",
+          "primera_mencion": "2026-09-07"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "wrong-nebula-sculta",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "anomalyco/blood",
+      "url": "https://github.com/anomalyco/blood",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "anuncio de un lenguaje de sistemas con cero `unsafe`, efectos tipados (`needs` y `fails`), semántica de valores y compilador autoanfitrión. El repositorio contiene únicamente el README, la licencia MIT y la política de seguridad: no hay código del compilador, que según el texto «llega la semana que viene». Lo que sí se puede usar hoy son cinco utilidades ya compiladas en Blood y distribuidas como binarios para macOS y Linux, con comparativas propias contra ripgrep, fd, du, jq y gawk.",
+        "por_que_importa": "El caso de manual del lanzamiento que se estrella antes de existir: el árbol del repositorio no tiene fuente, las cifras de rendimiento son del propio autor y la llamada a la acción es pedir una estrella para saber cuándo llega el compilador. El riesgo de las comparativas autoinformadas ya lo anotamos el 2026-12-12, y el 2026-12-09 tocamos la verificación formal en Rust, el tipo de garantía que aquí se anuncia pero no se puede comprobar sin fuente. Que las utilidades se descarguen en binario no cambia el fondo: sin código no hay nada que auditar, y un lenguaje de sistemas se juzga por su compilador, no por su tabla.",
+        "madurez_senales": "1.247 estrellas · 17 forks · sin lenguaje detectado por la API · creado 2026-12-12 · último push 2026-12-12 · MIT · 12 abiertas (incidencias y PRs) · topics: `algebraic-effects`, `compiler`, `programming-language`, `refinement-types`, `systems-programming` · rama `main` · árbol con solo `LICENSE`, `README.md`, `SECURITY.md` y `.github` (2 KB) · posición 25 en Trendshift · sitio blood-lang.org (verificado vía GitHub API y listado de contenidos; README en `main`).",
+        "accion_sugerida": "**leer** — el README es corto y enseña exactamente qué se promete y qué no se entrega todavía.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:anomalyco/blood",
+          "rel": "implements",
+          "dst": "concept:typed-effects-language",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:anomalyco/blood",
+          "rel": "risk",
+          "dst": "problem:self-reported-benchmark",
+          "primera_mencion": "2026-12-12"
+        },
+        {
+          "src": "repo:anomalyco/blood",
+          "rel": "relevant_to",
+          "dst": "concept:rust-formal-verification",
+          "primera_mencion": "2026-12-09"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "anomalyco-blood",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "Prism-Shadow/penguin-harness",
+      "url": "https://github.com/Prism-Shadow/penguin-harness",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "aplicación de escritorio, web, CLI y SDK que ejecuta muchas aplicaciones de agente sobre una misma base que reparte entre todas los tokens de modelo y la memoria. Su pieza central es un banco de autoevolución: un optimizador y varios evaluadores en paralelo retocan indicaciones, skills, herramientas y hooks, y solo conservan la versión que puntúa mejor en el banco. Incluye más de veinte algoritmos de mejora (OPRO, APE, ACE), navegador propio, uso del escritorio, modo objetivo, modo empresa, sandbox por agente y tareas programadas.",
+        "por_que_importa": "El eje es el mismo que trajo `google-research/harness2` el 2026-10-19 —mejorar el arnés y dejar el modelo congelado—, y ya el 2026-09-08 seguíamos la optimización de arneses; hoy aparece como producto con nombres de algoritmos, banco de evaluación y control de versiones. Comparar los dos es material directo: uno mide y publica el bucle, el otro lo convierte en un banco del que no sales salvo con la versión que mejor puntúa. El detalle práctico es el coste por versión: mantener solo la que mejora exige un banco que no esté contaminado por el propio optimizador.",
+        "madurez_senales": "3.839 estrellas · 391 forks · TypeScript · creado 2026-07-19 · último push 2026-12-12 · Apache-2.0 · 160 abiertas (incidencias y PRs) · topics: `agent`, `agentic-ai`, `claude-code`, `deepseek`, `harness`, `rsi`, `self-evolving` · rama `main` · 125 MB de repositorio · +61 hoy en Trending (rebanada de TypeScript) · las cifras de precisión y coste son autodeclaradas en el README (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — el banco de autoevolución se puede replicar sin adoptar la aplicación entera.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Prism-Shadow/penguin-harness",
+          "rel": "implements",
+          "dst": "concept:recursive_harness_optimization",
+          "primera_mencion": "2026-10-19"
+        },
+        {
+          "src": "repo:Prism-Shadow/penguin-harness",
+          "rel": "competes_with",
+          "dst": "repo:google-research/harness2",
+          "primera_mencion": "2026-10-19"
+        },
+        {
+          "src": "repo:Prism-Shadow/penguin-harness",
+          "rel": "extends",
+          "dst": "concept:agent-harness-optimization",
+          "primera_mencion": "2026-09-08"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "prism-shadow-penguin-harness",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "electricsheephq/heartbeat2",
+      "url": "https://github.com/electricsheephq/heartbeat2",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "plugin de Hermes que da al agente vida propia entre mensajes. El agente recibe roles con carta y ritmo, turnos de «tiempo propio» sin tarea asignada, recordatorios y vigilantes deterministas sobre un fichero, un proceso, una URL, un comando de solo lectura o un evento de Hermes. El código comprueba cada vigilia y el modelo solo arranca si hay trabajo o se cumple una condición, con topes diarios de turnos y de mensajes, límite de gasto y horas de silencio configurables.",
+        "por_que_importa": "Es la pieza que convierte al agente reactivo en agente con jornada, y hace público lo que casi nadie enseña: los presupuestos. Venimos siguiendo `NousResearch/hermes-agent` desde el 2026-08-03 y el agente persistente desde el 2026-08-25; esto es el mecanismo que faltaba. El límite se aplica antes de cada turno, el agente puede endurecer sus topes pero nunca ampliar los del dueño, y el silencio nocturno retiene mensajes sin parar el trabajo. Para nuestra instalación es lectura obligatoria: así un agente proactivo no se come la cuota.",
+        "madurez_senales": "313 estrellas · 13 forks · Python · creado 2026-10-11 · último push 2026-12-13 · Apache-2.0 · 41 abiertas (incidencias y PRs) · topics: `ai-agent`, `hermes`, `hermes-agent`, `hermes-plugin`, `proactive-agents` · rama `main` · posición 17 en Trendshift · requiere Hermes ≥ 0.21.6 con pasarela de mensajería (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — su propio comando de instalación es `hermes plugins install electricsheephq/heartbeat2 --enable`.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:electricsheephq/heartbeat2",
+          "rel": "extends",
+          "dst": "repo:NousResearch/hermes-agent",
+          "primera_mencion": "2026-08-03"
+        },
+        {
+          "src": "repo:electricsheephq/heartbeat2",
+          "rel": "implements",
+          "dst": "concept:proactive-agent-budgets",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:electricsheephq/heartbeat2",
+          "rel": "relevant_to",
+          "dst": "concept:persistent-agent",
+          "primera_mencion": "2026-08-25"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "electricsheephq-heartbeat2",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "davidondrej/cloudroom",
+      "url": "https://github.com/davidondrej/cloudroom",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "aplicación de escritorio más un servicio en Rust que ejecuta arneses de programación —Claude Code, Codex, Pi, OpenCode y otros— como sus propios CLIs dentro de un sandbox aislado por hilo, cada uno con su rama de git. El servicio graba la sesión nativa de cada arnés, así que una sesión en marcha se puede congelar, mover y reanudar en la otra máquina con el mismo chat, modelo y esfuerzo. El núcleo se puede alojar en un servidor propio con un script para Ubuntu 24.04.",
+        "por_que_importa": "La diferencia con Claude Code en web o Codex cloud es de propiedad: esos servicios solo ejecutan su propio arnés; aquí el arnés es el producto y la nube solo lo hospeda. El sandbox como unidad de trabajo lo venimos cubriendo desde el 2026-09-09, y el 2026-09-25 tocamos los sandboxes de agentes de código como problema de seguridad; esto lo lleva al extremo, con aislamiento por hilo y sesión transportable. El README publica la decisión incómoda: los agentes corren sin pedir aprobación, de ahí la recomendación de una máquina por usuario de confianza.",
+        "madurez_senales": "2.477 estrellas · 391 forks · TypeScript · creado 2026-09-17 · último push 2026-12-13 · Apache-2.0 · 119 abiertas (incidencias y PRs) · topics: `ai-agents`, `background-agents`, `claude-code`, `codex`, `hermes-agent`, `opencode`, `self-hosted` · rama `main` · +41 hoy en Trending (rebanada de TypeScript) · siete arneses sobre cuatro protocolos nativos según el README (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — montar el núcleo en un servidor propio y ver si el traslado de sesión sobrevive a un corte de red.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:davidondrej/cloudroom",
+          "rel": "implements",
+          "dst": "concept:harness-agnostic-cloud-sandbox",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:davidondrej/cloudroom",
+          "rel": "uses",
+          "dst": "concept:agent-sandbox",
+          "primera_mencion": "2026-09-09"
+        },
+        {
+          "src": "repo:davidondrej/cloudroom",
+          "rel": "relevant_to",
+          "dst": "concept:coding-agent-sandbox-secure",
+          "primera_mencion": "2026-09-25"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "davidondrej-cloudroom",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "openai/math",
+      "url": "https://github.com/openai/math",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "repositorio de resultados matemáticos producidos por un modelo interno de OpenAI no publicado. Reúne 748 manuscritos agrupados en 379 familias, con artículos principales, argumentos acompañantes, consecuencias y pruebas alternativas, más la biblioteca Lean donde están las formalizaciones disponibles y resúmenes del razonamiento de diez familias. El propio texto avisa de que no todos los resultados están formalizados, que algunos sin formalizar pueden tener errores y que la colección debe leerse como datos de investigación en crudo, no como artículos revisados.",
+        "por_que_importa": "Es el ejemplo más claro de resultado matemático publicado como repositorio de datos: 379 familias de manuscritos y un catálogo que se actualiza con peticiones de cambio generadas por el propio modelo. Cubrimos la matemática formal con IA el 2026-10-07 y el repo ya asomó como nodo relacionado el 2026-11-25; hoy vuelve ampliado. Lo editorial es doble: el README se adelanta a las críticas —crédito, precedencia, trabajo concurrente— y deja la verificación en Lean y en la comunidad. Eso permite hablar de resultados generados sin titular fácil: «el modelo demostró» no es «hay un PDF y, a veces, una prueba que compila».",
+        "madurez_senales": "19.669 estrellas · 2.159 forks · Lean · creado 2026-10-06 · último push 2026-12-12 · Apache-2.0 · 0 abiertas (incidencias y PRs) · rama `main` · posición 3 en Trendshift · reentrada: ya figuraba como nodo relacionado en el boletín del 2026-11-25; hoy vuelve con el catálogo ampliado y el commit «Add December 12 mathematics manuscripts and Lean formalizations» · el README declara unos 4.000 problemas planteados y un 42% de resultados principales formalizados (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el índice de manuscritos y el estado de formalización se recorren en una tarde y dan la medida real del anuncio.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:openai/math",
+          "rel": "implements",
+          "dst": "concept:ai-formal-mathematics",
+          "primera_mencion": "2026-10-07"
+        },
+        {
+          "src": "repo:openai/math",
+          "rel": "relevant_to",
+          "dst": "repo:anthropics/formal-math",
+          "primera_mencion": "2026-10-07"
+        },
+        {
+          "src": "repo:openai/math",
+          "rel": "relevant_to",
+          "dst": "concept:ai-generated-formal-proofs",
+          "primera_mencion": "2026-10-07"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "openai-math",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "abhinavxd/libredesk",
+      "url": "https://github.com/abhinavxd/libredesk",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(3.786 estrellas, último push 2026-12-13, Go) — mesa de soporte autoalojada en un solo binario, con chat, centro de ayuda y bandeja omnicanal, presentada como alternativa a Intercom y Zendesk bajo AGPL-3.0 — señales: https://github.com/abhinavxd/libredesk",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/abhinavxd/libredesk",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "abhinavxd-libredesk",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "hejingzhouai/geminidock",
+      "url": "https://github.com/hejingzhouai/geminidock",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(584 estrellas, último push 2026-12-12, Python) — envuelve la aplicación nativa Gemini de macOS por la API de accesibilidad y la convierte en subagente MCP sin capturar tráfico ni tokens; solo Apple Silicon con macOS 15 y suscripción con modo tarea — señales: https://github.com/hejingzhouai/geminidock",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/hejingzhouai/geminidock",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hejingzhouai-geminidock",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "horizon-rust/horizon",
+      "url": "https://github.com/horizon-rust/horizon",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(12.140 estrellas, último push 2026-12-13, Rust) — reimplementación de Minecraft en Rust con motor de vóxeles y Vulkan, 1.962 incidencias abiertas y licencia que la API devuelve como NOASSERTION — señales: https://github.com/horizon-rust/horizon",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/horizon-rust/horizon",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "horizon-rust-horizon",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "kaifcodec/user-scanner",
+      "url": "https://github.com/kaifcodec/user-scanner",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(6.008 estrellas, último push 2026-12-12, Python) — suite de búsqueda de huella digital por correo y nombre de usuario con más de 2.700 vectores de sondeo y soporte MCP nativo — señales: https://github.com/kaifcodec/user-scanner",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/kaifcodec/user-scanner",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "kaifcodec-user-scanner",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "Hithink-Tech-Org/Financial-API",
+      "url": "https://github.com/Hithink-Tech-Org/Financial-API",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(5.322 estrellas, último push 2026-12-11, HTML) — datos bursátiles del mercado chino por API, MCP, CLI y consultas sobre DuckDB, con paquete oficial y licencia MIT — señales: https://github.com/Hithink-Tech-Org/Financial-API",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Hithink-Tech-Org/Financial-API",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hithink-tech-org-financial-api",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(100.613 estrellas, último push 2026-12-13, TypeScript) — editor de vídeo que convierte HTML en MP4 de forma determinista; reentrada en el primer puesto de Trendshift, ya cubierto en octubre y con la misma propuesta: escribir HTML y renderizar MP4 — señales: https://github.com/heygen-com/hyperframes",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/heygen-com/hyperframes",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "heygen-com-hyperframes",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "PyModel/verdict",
+      "url": "https://github.com/PyModel/verdict",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(219 estrellas, último push 2026-12-12, Swift) — aplicación de barra de menús que ejecuta un modelo de decisión en local sobre Apple Silicon con llama.cpp y sirve su API en el propio equipo — señales: https://github.com/PyModel/verdict",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/PyModel/verdict",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "pymodel-verdict",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 13,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 7,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "13/13 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
