@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-14",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "rscode publica la factura del port de VS Code a Rust",
+  "posicionamiento": "La jornada se mide en números que alguien firma: rscode pone precio y cobertura a su port, neo cuenta quién revisó cada fusión y los que no pueden hacerlo lo admiten antes de que se lo pidan.",
+  "convergencia_stack_css": "tailremote es la pieza que más toca el stack local-first: host de medio megabyte, HEVC por WebRTC y Tailscale, sin cuenta ni relé. Es la misma resta de Electron y nube que ya defendimos, ahora aplicada al escritorio remoto.",
+  "cruzado_grafo": "Aparecen dos nodos sin fecha previa: agent-written-port y cross-family-agent-review. Se refuerzan gpui (2026-08-12), hot-path-porting (2026-11-23) y las flotas multimodelo del 2026-08-16; el riesgo de benchmark autodeclarado repite desde el 2026-12-12.",
+  "tendencias_5_boletines": "Los dos días previos pedían prueba por afirmación y un agente que exigiera condiciones; hoy la prueba llega empaquetada: factura de 10.434 dólares, registro de 1.296 fusiones y recibo de cumplimiento en la primera página.",
+  "alertas": [
+    "El banco de rendimiento de rscode lo firma el mismo autor, con la máquina cargada",
+    "La calibración de P-Accept sale de su propio informe técnico, sin evaluación independiente",
+    "neo vende el bucle como producto; lo copiable hoy es mucho más modesto",
+    "agnes-harness es vista previa de desarrollador y no migra datos de la versión anterior",
+    "tailremote es AGPL-3.0 y en Linux solo funciona con Hyprland"
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "El libro de cobertura de 633 filas permite discutir qué partes del port coinciden con VS Code original. Es el mejor caso público para estudiar qué significa portar un programa grande con agentes."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 4,
+      "razon": "Medio megabyte, sin cuenta ni relé, y cliente que es cualquier navegador. Merece una prueba real contra el escritorio antes de recomendarlo."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 1,
+      "razon": "El quórum entre familias rivales es la parte copiable del proyecto. Conviene seguir si sostiene el ratio de 463 devoluciones sin quemar a los revisores."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "Empaquetar cada despliegue como plugin encaja con trabajo en cliente, pero los plugins corren como código de confianza. Ver si endurecen el aislamiento antes de la estable."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 3,
+      "razon": "El anclaje contra papers aceptados resuelve la dureza distinta de cada modelo, algo que ya nos mordió al hablar de evaluación con LLM."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

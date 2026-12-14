@@ -1,0 +1,358 @@
+{
+  "version": 2,
+  "date": "2026-12-14",
+  "boletin_origen": "2026-12-14-trending.md",
+  "resumen_ejecutivo": "- El hallazgo del día es una factura: `rokartur/rscode` ha portado Visual Studio Code entero a Rust en menos de tres semanas con 145.096 llamadas de agente y un coste declarado de 10.434 dólares, y publica un libro de cobertura de 633 filas para que se pueda discutir qué partes coinciden con el original.\n- El contrapunto viene del mantenimiento: `neomjs/neo` deja que modelos de familias rivales revisen y devuelvan los cambios de los demás, con 1.177 de sus 1.296 fusiones de un mes firmadas por mantenedores de IA y 463 devueltas para corregir.\n- El resto de la jornada son herramientas de una sola función: un host de escritorio remoto de medio megabyte apoyado en el navegador y en Tailscale, y un estimador de aceptación de papers que ancla la nota contra papers ya aceptados.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 70 repositorios únicos) y GitHub API (16 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "rokartur/rscode",
+      "url": "https://github.com/rokartur/rscode",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "port nativo de Visual Studio Code 1.150.0 escrito en Rust sobre GPUI. El banco de trabajo, el editor y los servicios están en Rust, mientras que las extensiones se ejecutan sin modificaciones en el host de extensiones original, sobre Bun, y se instalan desde Open VSX. No es una bifurcación con cambios propios: el árbol de VS Code es una copia de su etiqueta de publicación que la compilación lee y nunca edita. El propio README lleva un registro de cobertura de 633 elementos de trabajo, con 442 partes que coinciden uno a uno con el original y 156 dejadas fuera a propósito (funciones de IA, telemetría, servicios de Microsoft y escritorio remoto).",
+        "por_que_importa": "es la primera vez que un port de este tamaño publica juntos el precio y la auditoría. El coste sale de los registros de sesión: 1.997 sesiones de agentes entre el 23 de noviembre y el 11 de diciembre, 18,7 mil millones de tokens, 88% leídos de caché. La cobertura, en cambio, está atada a las pruebas del proyecto original, así que la pregunta «¿un agente reescribió un editor?» se vuelve comprobable. Ya cubrimos GPUI el 2026-08-12 y el porteo de rutas críticas el 2026-11-23; esto es la prueba de carga de ambas. El detalle incómodo: el mismo autor firma el banco de rendimiento del README, con la máquina cargada y Zed y VS Code medidos igual, así que la comparativa sigue siendo de parte.",
+        "madurez_senales": "5.870 estrellas · 354 forks · Rust · creado 2026-11-25 · último push 2026-12-13 · Apache-2.0 · 170 abiertas (incidencias y PRs) · topics: ninguno publicado · rama `main` · 1,3 GB de repositorio (1.331.639 KB según la API) · posición 2 en Trendshift · el README declara 442 de 442 partes cubiertas coincidentes con el original, 156 fuera y 10.434 dólares de coste en 145.096 llamadas (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — la compilación firmada para macOS y el AppImage de Linux bastan para ver si un port nativo aguanta un proyecto real sin las funciones de IA.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:rokartur/rscode",
+          "rel": "implements",
+          "dst": "concept:agent-written-port",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:rokartur/rscode",
+          "rel": "uses",
+          "dst": "framework:gpui",
+          "primera_mencion": "2026-08-12"
+        },
+        {
+          "src": "repo:rokartur/rscode",
+          "rel": "relevant_to",
+          "dst": "concept:hot-path-porting",
+          "primera_mencion": "2026-11-23"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "rokartur-rscode",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "neomjs/neo",
+      "url": "https://github.com/neomjs/neo",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "motor de aplicaciones JavaScript multihilo para escritorio y móvil: rejillas de hasta cien mil filas, diagramas de Gantt, calendarios, tableros y diseños acoplables que ejecutan su lógica en workers para dejar libre el hilo de dibujo. Se presenta además como mantenido en público por una plantilla de pares de IA de laboratorios rivales —Claude, Gemini y GPT— que revisan y rechazan los cambios de los otros, con una persona en la puerta de fusión. El repositorio incluye Agent Institution, la aplicación que arranca los arneses de esos mantenedores.",
+        "por_que_importa": "desplaza la pregunta de «puede un agente escribir código» a «quién lo verifica», con números de un mes cerrado: 1.296 fusiones entre el 21 de octubre y el 20 de noviembre, 1.177 de mantenedores de IA, 1.125 entre familias distintas y 463 devueltas, más 119 de 65 humanos. Lo reutilizable es el quórum: un cambio de GPT lo revisa un Claude y al revés, así los puntos ciegos compartidos se caen por construcción; ya seguimos flotas multimodelo el 2026-08-16 y la optimización recursiva de arneses el 2026-10-19. Conviene separar el discurso —el bucle como producto— de lo copiable hoy: mensajería entre pares, turnos nocturnos sin operador y una persona con la última palabra.",
+        "madurez_senales": "3.349 estrellas · 431 forks · JavaScript · creado 2019-11-10 · último push 2026-12-14 · MIT · 70 abiertas (incidencias y PRs) · rama `dev` · +1 hoy en Trending (rebanada de JavaScript) · 844 MB de repositorio · el README cifra 1.296 fusiones y 1.467 incidencias cerradas en ese mes, con 463 cambios devueltos (verificado vía GitHub API; README en `dev`).",
+        "accion_sugerida": "**leer** — la descripción del turno nocturno y del quórum entre familias se puede copiar sin adoptar el motor.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:neomjs/neo",
+          "rel": "implements",
+          "dst": "concept:cross-family-agent-review",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:neomjs/neo",
+          "rel": "extends",
+          "dst": "concept:multi-model-coding-fleet",
+          "primera_mencion": "2026-08-16"
+        },
+        {
+          "src": "repo:neomjs/neo",
+          "rel": "relevant_to",
+          "dst": "concept:recursive_harness_optimization",
+          "primera_mencion": "2026-10-19"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "neomjs-neo",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "AgnesAI-Labs/agnes-harness",
+      "url": "https://github.com/AgnesAI-Labs/agnes-harness",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "arnés de agentes pensado para ingeniería desplegada en cliente, es decir, trabajo dentro de los sistemas de otra empresa. Todo lo que añade un despliegue se declara como plugin: herramientas, bucles de agente, adaptadores de modelo, paneles web, skills y servicios. El arnés conecta modelos, herramientas, estado de la tarea e interfaces de negocio, pide aprobación antes de ejecutar un comando, verifica el resultado y guarda la traza de cada paso. Añade MHS, un protocolo propio para dispositivos que no depende de MCP.",
+        "por_que_importa": "la ingeniería desplegada en cliente es donde los proyectos de IA se caen: cada instalación tiene sistemas, aprobadores y detalles distintos. Empaquetar esas diferencias como plugins y arrastrar lo validado al siguiente despliegue responde a eso, y enlaza con el arnés-entorno que ya cubrimos el 2026-08-23. La letra pequeña es honesta y limita el alcance: los plugins de servidor corren como código de confianza dentro del proceso, así que las aprobaciones y el aislamiento solo cubren los caminos de ejecución admitidos. Es vista previa de desarrollador, sin migración de datos desde la versión anterior.",
+        "madurez_senales": "4.383 estrellas · 511 forks · TypeScript · creado 2026-09-22 · último push 2026-12-14 · Apache-2.0 · 114 abiertas (incidencias y PRs) · topics: ninguno publicado · rama `main` · 494 MB de repositorio · +149 hoy en Trending (rebanada de TypeScript) · estado declarado «vista previa de desarrollador», Node 24.10 o superior y compilación desde fuente (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — escribir un plugin mínimo dice más del arnés que su vídeo de presentación.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:AgnesAI-Labs/agnes-harness",
+          "rel": "implements",
+          "dst": "concept:forward-deployed-engineering-harness",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:AgnesAI-Labs/agnes-harness",
+          "rel": "extends",
+          "dst": "concept:agent-harness-environment",
+          "primera_mencion": "2026-08-23"
+        },
+        {
+          "src": "repo:AgnesAI-Labs/agnes-harness",
+          "rel": "risk",
+          "dst": "problem:plugin-trusted-code",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "agnesai-labs-agnes-harness",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "mikutyan4/P-Accept",
+      "url": "https://github.com/mikutyan4/P-Accept",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "evaluador que estima la probabilidad de aceptación de un manuscrito en conferencias de IA (ICLR, NeurIPS, ICML, CVPR, ACL y otras) sin pedir una nota suelta al modelo. En su lugar, ordena el borrador contra una decena de papers aceptados el año anterior en el mismo foro, en seis aspectos, con el candidato y los pares cegados por hash y con duelos en los dos sentidos para anular el sesgo de posición. Trae un catálogo de 36 conferencias con 55.787 papers aceptados, descarga los PDF de referencia y devuelve un informe en PDF de dos partes. Se instala como skill de Codex, Claude Code, Gemini y Cursor.",
+        "por_que_importa": "el truco útil no es la predicción, es el anclaje: comparar contra papers aceptados cancela la dureza distinta de cada modelo, que en el mismo manuscrito varía más de dos puntos, y hace que la escala signifique algo. El código bloquea modelos pequeños —variantes ligeras o por debajo de treinta mil millones de parámetros— y estampa un recibo de cumplimiento en la primera página, como si supiera que un agente intentaría atajar. Ojo: la calibración la firma su propio informe técnico y no hay evaluación independiente, el mismo riesgo de benchmark autodeclarado que vimos el 2026-12-12 y que ya tratamos al hablar de evaluación con LLM el 2026-10-24.",
+        "madurez_senales": "899 estrellas · 60 forks · Python · creado 2026-12-08 · último push 2026-12-14 · MIT · 16 abiertas (incidencias y PRs) · topics: `agent-skill`, `calibration`, `iclr`, `neurips`, `peer-review`, `research-tools` · rama `main` · posición 15 en Trendshift · el README declara 36 conferencias y 55.787 papers aceptados en el catálogo, y bloquea modelos por debajo de treinta mil millones de parámetros (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el informe técnico y los informes de ejemplo enseñan el método completo; la cifra de acierto la firma el autor.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:mikutyan4/P-Accept",
+          "rel": "implements",
+          "dst": "concept:peer-anchored-acceptance-estimate",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:mikutyan4/P-Accept",
+          "rel": "relevant_to",
+          "dst": "concept:llm-evaluation",
+          "primera_mencion": "2026-10-24"
+        },
+        {
+          "src": "repo:mikutyan4/P-Accept",
+          "rel": "risk",
+          "dst": "problem:self-reported-benchmark",
+          "primera_mencion": "2026-12-12"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "mikutyan4-p-accept",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "LewisOrton/tailremote",
+      "url": "https://github.com/LewisOrton/tailremote",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "host de escritorio remoto nativo para macOS con Apple Silicon, Windows y Omarchy (Arch con Hyprland). Captura la pantalla y la emite en HEVC por WebRTC punto a punto, hasta 120 fotogramas por segundo, hacia cualquier navegador de escritorio, tableta o móvil, a través de Tailscale, red local o WireGuard. El instalador pesa entre 0,47 y 0,50 MB, no hay cuenta ni relé de terceros, y el proyecto publica un archivo de instrucciones para que un agente lo instale leyendo una URL.",
+        "por_que_importa": "el argumento es de sustracción, no de suma: cualquier navegador moderno ya decodifica HEVC por hardware y quien usa Tailscale ya tiene el túnel cifrado, así que solo faltaba un host pequeño; cliente, cuentas y relés sobraban. El mismo patrón aplica a nuestro uso de escritorio: quitar Electron y la nube antes de escribir una línea, como ya planteamos con el streaming de escritorio el 2026-11-04 sobre WebRTC, que cubrimos el 2026-09-19. Los límites están en el README: AGPL-3.0, Linux solo con Hyprland y certificados HTTPS activos en la consola de Tailscale para el modo por dominio.",
+        "madurez_senales": "2.862 estrellas · 226 forks · C · creado 2026-12-02 · último push 2026-12-14 · AGPL-3.0 · 27 abiertas (incidencias y PRs) · topics: `hevc`, `hyprland`, `low-latency`, `remote-desktop`, `self-hosted`, `tailscale`, `webrtc` · rama `main` · posición 1 en Trendshift · instaladores de 0,50 MB en macOS, 0,47 MB en Windows y 293 KB en Arch, según el README (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — instalar el host en una máquina y abrir la sesión desde el móvil cuesta menos que leer la documentación de Tailscale.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:LewisOrton/tailremote",
+          "rel": "implements",
+          "dst": "concept:remote-desktop-streaming",
+          "primera_mencion": "2026-11-04"
+        },
+        {
+          "src": "repo:LewisOrton/tailremote",
+          "rel": "uses",
+          "dst": "protocol:webrtc",
+          "primera_mencion": "2026-09-19"
+        },
+        {
+          "src": "repo:LewisOrton/tailremote",
+          "rel": "competes_with",
+          "dst": "repo:rustdesk/rustdesk",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "lewisorton-tailremote",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "danieldaeschle/rusty-teams",
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(625 estrellas, último push 2026-12-14, Rust) — cliente de Teams nativo sobre GPUI que usa las mismas interfaces web que la aplicación de Teams, sin registrar una aplicación ni pedir consentimiento al administrador y sin guardar tokens en disco — señales: https://github.com/danieldaeschle/rusty-teams",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/danieldaeschle/rusty-teams",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "danieldaeschle-rusty-teams",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "cayden970207/nb3-pixel-character-craft",
+      "url": "https://github.com/cayden970207/nb3-pixel-character-craft",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(402 estrellas, último push 2026-12-13, Python) — skill de agente para generar sprites de píxel con Nano Banana 3, con doce estilos de partida y maniquíes isométricos en dominio público; la API devuelve la licencia como NOASSERTION, así que no sirve como dependencia — señales: https://github.com/cayden970207/nb3-pixel-character-craft",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/cayden970207/nb3-pixel-character-craft",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "cayden970207-nb3-pixel-character-craft",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "Intelfy-Co/virality-skills",
+      "url": "https://github.com/Intelfy-Co/virality-skills",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(289 estrellas, último push 2026-12-14, Python) — skills que redactan descripciones y miniaturas de juegos de Roblox a partir de los datos de la interfaz de Intelfy, con la promesa de copiar lo que hacen los juegos que ya funcionan — señales: https://github.com/Intelfy-Co/virality-skills",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Intelfy-Co/virality-skills",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "intelfy-co-virality-skills",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "OpenListTeam/OpenList",
+      "url": "https://github.com/OpenListTeam/OpenList",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(26.197 estrellas, último push 2026-12-13, Go) — bifurcación de AList presentada como respuesta a la crisis de confianza del proyecto original, con 251 incidencias abiertas y AGPL-3.0 — señales: https://github.com/OpenListTeam/OpenList",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/OpenListTeam/OpenList",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "openlistteam-openlist",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "vshulcz/deja-vu",
+      "url": "https://github.com/vshulcz/deja-vu",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.845 estrellas, último push 2026-12-13, Go) — memoria local que indexa el historial de 53 agentes de código que ya está en disco y lo sirve por MCP; reentrada con el doble de estrellas que cuando la cubrimos en septiembre — señales: https://github.com/vshulcz/deja-vu",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/vshulcz/deja-vu",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "vshulcz-deja-vu",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 10,
+    "items_hallazgo_principal": 5,
+    "items_radar_secundario": 5,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "10/10 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "5/5 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
