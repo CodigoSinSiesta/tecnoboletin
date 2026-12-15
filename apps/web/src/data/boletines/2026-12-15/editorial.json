@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-15",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "El vídeo para agentes se industrializa mientras alguien audita las promesas",
+  "posicionamiento": "La producción de vídeo con agentes deja de ser una plantilla suelta y se vuelve cadena de montaje: dos proyectos ocupan el mismo hueco con enfoques opuestos, uno por volumen de estilos y otro por gobernanza. El contrapeso llega de quien mide lo prometido en vez de lo enseñado.",
+  "convergencia_stack_css": "Nada de hoy toca el núcleo local-first (Ollama, PGLite, Graphify). Lo más cercano es el render sin ventana con Chromium y FFmpeg de explainer-video y el binario Rust local de owlr: ejecución en máquina propia, sin API de vídeo de por medio.",
+  "cruzado_grafo": "Tres nodos aparecen por primera vez, los tres sin mención previa: safety-gated-computer-use, unofficial-reproduction-audit y jepa-world-models. El resto refuerza aristas conocidas: producción de vídeo con agentes (2026-08-12), control de escritorio (2026-10-31) y observabilidad de agentes de código (2026-09-05).",
+  "tendencias_5_boletines": "Engancha con el 2026-12-14, donde pesaban la cobertura y la revisión firmada: el vídeo para agentes llega con puertas de calidad y, en paralelo, un reclamo viral se somete a banco de pruebas. La exigencia al agente como cliente continúa el hilo del 2026-12-13.",
+  "alertas": [
+    "explainer-video imita el envoltorio visual de canales con nombre propio; el «coste cero» es de API de vídeo, no de tiempo de máquina.",
+    "OpenMontage es AGPL: uso personal o interno sí, ofrecerlo como servicio no.",
+    "youtube-agent-skill no tiene cambios desde su publicación (2026-09-16): artefacto congelado, no proyecto vivo.",
+    "freefall solo funciona en macOS 14+ y acaba de nacer.",
+    "El método original de JEPA sigue sin paper ni código oficial; la reproducción es no oficial y se hunde en LIBERO-10."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "Probar las plantillas en 16:9 y 9:16 y su comprobación automática de solapes de texto; es el camino de render reproducible sin modelo de vídeo."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 1,
+      "razon": "El valor está en los pipelines como unidad de trabajo y las puertas de calidad; patrón trasladable a otros entregables, con cuidado por la AGPL."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 5,
+      "razon": "Es el ejemplo de cómo auditar un reclamo viral: reproducción declarada no oficial, banco de tareas y tabla punto por punto."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 4,
+      "razon": "Agrupar cambios por prompt y atarlos al commit deja la revisión donde ya se hace el trabajo."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "Heurísticas confesadas útiles como plantilla de pack de skills honesto, pero congelado desde septiembre."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

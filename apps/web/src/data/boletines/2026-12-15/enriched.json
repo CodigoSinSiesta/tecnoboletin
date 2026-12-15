@@ -1,0 +1,467 @@
+{
+  "version": 2,
+  "date": "2026-12-15",
+  "boletin_origen": "2026-12-15-trending.md",
+  "resumen_ejecutivo": "- El día lo ocupa la fábrica de vídeo para agentes: `doorlessai/explainer-video` reproduce 132 estilos de canal en Three.js y Canvas con coste cero de modelos de vídeo, y `OpenMontageInc/OpenMontage` sube la apuesta a un sistema de producción completo por pipelines y ficheros de skill.\n- La letra pequeña la ponen `Jakeschincariol/youtube-agent-skill`, once skills de canal con heurísticas confesadas y un solo commit en su historial, y `vanwayplus/open_solved_jepa`, una reproducción no oficial que somete a banco el reclamo viral de «he resuelto JEPA» y lo deja en un alcance mucho menor de lo prometido.\n- Para quien construye herramientas: `JJordan0C/owlr-ai` convierte el editor en el sitio donde se ve escribir al agente, y `walidboulanouar/freefall` publica cómo poner simulación y compuerta de seguridad delante de un agente de voz y pantalla.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 77 repositorios únicos) y GitHub API (16 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "doorlessai/explainer-video",
+      "url": "https://github.com/doorlessai/explainer-video",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "skill para agentes de código que trae 132 plantillas de animación en Three.js, WebGL, Canvas y CSS: más de cien inspiradas en canales de explicación conocidos (Vox, Kurzgesagt, Fern, 3Blue1Brown) y el resto para lanzamientos de producto, demos de terminal y formatos verticales. El agente elige estilo y escribe la escena; el render se hace en Chromium sin ventana, el montaje y la mezcla en FFmpeg, la voz con `edge-tts`, y una comprobación automática (`readcheck`) busca solapes de texto en 16:9 y 9:16. Se instala como skill con `npx skills add doorlessai/explainer-video`.",
+        "por_que_importa": "El vídeo explicativo no es un problema de modelo generativo sino de tipografía, datos y cámara; aquí se resuelve con código reproducible. Ya tocamos la producción de vídeo con agentes el 2026-08-12 y el render para agentes el 2026-10-03; esto aterriza ambas con 132 plantillas y una comprobación automática de solapes de texto en 16:9 y 9:16. Cuidado con dos cosas: las plantillas imitan el envoltorio visual de canales con nombre propio, no su guion ni su investigación, y el «coste cero» es de API de imagen y vídeo, no de tiempo de máquina.",
+        "madurez_senales": "1.050 estrellas · 149 forks · HTML · creado 2026-12-06 · último push 2026-12-15 · MIT · 0 abiertas (incidencias y PRs) · topics: `agent-skills`, `threejs`, `remotion`, `manim`, `motion-graphics`, `webgl`, `video-generation` · rama `main` · 204.144 KB de repositorio · posición 6 en Trendshift · el README declara 132 plantillas en 8 colecciones y render en Chromium sin ventana más FFmpeg y voz con `edge-tts`, sin claves de pago (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — instalar la skill y renderizar un clip de quince segundos dice más que su catálogo de demostraciones.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:doorlessai/explainer-video",
+          "rel": "implements",
+          "dst": "concept:agentic-video-production",
+          "primera_mencion": "2026-08-12"
+        },
+        {
+          "src": "repo:doorlessai/explainer-video",
+          "rel": "uses",
+          "dst": "concept:video-rendering-for-agents",
+          "primera_mencion": "2026-10-03"
+        },
+        {
+          "src": "repo:doorlessai/explainer-video",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skill-distribution",
+          "primera_mencion": "2026-11-09"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "doorlessai-explainer-video",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "OpenMontageInc/OpenMontage",
+      "url": "https://github.com/OpenMontageInc/OpenMontage",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "sistema de producción de vídeo para agentes: 10+ pipelines (explicadores, cabezas parlantes, demos de pantalla, tráilers, podcasts, localización), 700+ ficheros de skill y de conocimiento de producción, y un registro de herramientas que permite descubrir qué hay disponible. El agente investiga con búsqueda web, genera imágenes, escribe y narra el guion, busca música libre, quema subtítulos y renderiza; antes de enseñar el vídeo se autoevalúa con `ffprobe`, muestreo de fotogramas, análisis de nivel de audio y comprobación de subtítulos. Cada elección de proveedor se puntúa en 7 dimensiones y queda en un registro auditable; el presupuesto está acotado. Necesita Python 3.10+, FFmpeg, Node 22/24/26 y un asistente de código.",
+        "por_que_importa": "Lo valioso no es que «haga vídeo», sino el andamiaje que lo hace gobernable: pipelines como unidad de trabajo, puertas de calidad antes de entregar y un registro auditable de decisiones de proveedor. Es la diferencia entre pedir un vídeo a un chat y operar una cadena de montaje, patrón que traslada a cualquier dominio con entregables. Ya cubrimos la producción de vídeo con agentes el 2026-08-12 y el riesgo AGPL el 2026-09-11: la licencia no impide uso personal o interno, sí ofrecerlo como servicio, y los proveedores externos opcionales tienen sus propias cuentas y condiciones.",
+        "madurez_senales": "88.034 estrellas · 12.048 forks · Python · creado 2026-03-29 · último push 2026-12-14 · AGPL-3.0 · 369 abiertas (incidencias y PRs) · topics: `agentic-ai`, `video-production`, `ffmpeg`, `remotion`, `text-to-video` · rama `main` · 78.581 KB de repositorio · posición 12 en Trendshift · el README declara 10+ pipelines, 700+ ficheros de skill y conocimiento, y autoevaluación con `ffprobe` y muestreo de fotogramas (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el `AGENT_GUIDE.md` y la sección de gobernanza enseñan el diseño sin instalar el estudio entero.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:OpenMontageInc/OpenMontage",
+          "rel": "implements",
+          "dst": "concept:agentic-video-production",
+          "primera_mencion": "2026-08-12"
+        },
+        {
+          "src": "repo:OpenMontageInc/OpenMontage",
+          "rel": "relevant_to",
+          "dst": "concept:agent-video-pipeline",
+          "primera_mencion": "2026-09-09"
+        },
+        {
+          "src": "repo:OpenMontageInc/OpenMontage",
+          "rel": "risk",
+          "dst": "problem:agpl-copyleft",
+          "primera_mencion": "2026-09-11"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "openmontageinc-openmontage",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "Jakeschincariol/youtube-agent-skill",
+      "url": "https://github.com/Jakeschincariol/youtube-agent-skill",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "pack de once skills para Claude y Claude Code que cubre el ciclo de un canal: guion con 21 fórmulas de gancho y puntuación del gancho antes de gastar una toma, título y miniatura revisados como pareja, lista de decisiones de montaje a partir de la transcripción, lectura del informe de retención, capítulos, SEO y corte de Shorts. Trae seis herramientas Python sin dependencias que hacen el trabajo (puntuador de ganchos, linter de título y miniatura, detector de silencios, capítulos, retención y detección de atípicos por múltiplo sobre la mediana del propio canal). No publica nada: escribe y tú subes.",
+        "por_que_importa": "Lo interesante es la letra pequeña, justo lo que estos packs suelen omitir: el puntuador de ganchos separa bien los malos de los buenos pero apenas distingue aciertos de fallos de un mismo creador; los tags importan poco; y no publica nada, aunque la API de YouTube lo permitiría. Es la plantilla de cómo publicar un pack de skills sin vender humo, en línea con la distribución de skills que ya tratamos el 2026-11-09 y la evaluación de skills del 2026-08-14. En el debe: sin cambios desde el día de su publicación (2026-09-16), hoy es un artefacto congelado más que un proyecto vivo.",
+        "madurez_senales": "10.122 estrellas · 2.687 forks · Python · creado 2026-09-16 · último push 2026-09-16 · MIT · 173 abiertas (incidencias y PRs) · topics: ninguno publicado · rama `main` · 32 KB de repositorio · +175 hoy en Trending (rebanada de Python) · un solo commit en el historial (`a2feb21`, 2026-09-16) · el README declara once skills y seis herramientas Python sin dependencias, y un panel calibrado con 74 ganchos reales (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — su letra pequeña sobre heurísticas y límites es material reutilizable aunque no hagas vídeos.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Jakeschincariol/youtube-agent-skill",
+          "rel": "implements",
+          "dst": "concept:agent-skill-distribution",
+          "primera_mencion": "2026-11-09"
+        },
+        {
+          "src": "repo:Jakeschincariol/youtube-agent-skill",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skills-evaluation",
+          "primera_mencion": "2026-08-14"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jakeschincariol-youtube-agent-skill",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "walidboulanouar/freefall",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "agente para macOS que escucha y ve la pantalla, planifica con un modelo y ejecuta órdenes de ratón y teclado línea a línea mientras el plan se va escribiendo. Separa el modelo planificador de otro decisor rápido (¿es para mí?, ¿ya está?, ¿es arriesgado?) y hace pasar cada orden por una compuerta de seguridad basada en reglas, riesgo y confirmación. Arranca en simulación salvo `--live`, admite cualquier proveedor por cadena `proveedor:modelo`, incluido uno local, mide seis tiempos por acción en un registro JSONL y se expone a otros agentes con un servidor MCP. La captura usa ScreenCaptureKit y solo envía los fotogramas que cambian.",
+        "por_que_importa": "Pocas veces un agente de computer use publica el desglose de latencia por acción y pone el freno en el camino crítico: doble Escape para parar, tocar teclado o ratón para pausar. Ese esquema de planificador lento más decisor rápido, con registro de cada tramo, se puede copiar a cualquier automatización de escritorio; la simulación previa sobre pantalla real permite evaluarlo sin darle el ratón, y el servidor MCP enlaza con lo que ya tratamos el 2026-09-21. Retomamos así el control de escritorio que cubrimos el 2026-10-31. Límite honrado: solo macOS 14 o superior y el proyecto acaba de nacer.",
+        "madurez_senales": "559 estrellas · 103 forks · Python · creado 2026-12-15 · último push 2026-12-15 · MIT · 45 abiertas (incidencias y PRs) · topics: `computer-use`, `mcp`, `swift`, `voice-assistant`, `macos` · rama `main` · 5.123 KB de repositorio · posición 9 en Trendshift · el README declara modo simulación por defecto, compuerta de seguridad por reglas y riesgo, y seis tiempos por acción en JSONL (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — leer la compuerta de seguridad y el decisor rápido vale más que instalar la aplicación hoy.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:walidboulanouar/freefall",
+          "rel": "implements",
+          "dst": "concept:desktop-computer-use",
+          "primera_mencion": "2026-10-31"
+        },
+        {
+          "src": "repo:walidboulanouar/freefall",
+          "rel": "implements",
+          "dst": "concept:safety-gated-computer-use",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:walidboulanouar/freefall",
+          "rel": "uses",
+          "dst": "protocol:mcp",
+          "primera_mencion": "2026-09-21"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "walidboulanouar-freefall",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "JJordan0C/owlr-ai",
+      "url": "https://github.com/JJordan0C/owlr-ai",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "extensión de VS Code (también en Open VSX y el mercado de VS Code) con un binario Rust, `owlr`, que se engancha a los hooks de Claude Code, Codex y Gemini CLI. Reproduce cada edición en el editor con un cursor marcado con el nombre del agente (naranja para Claude Code, azul para Codex), agrupa los cambios por prompt y los ata al commit que los contiene, y da a los comandos de shell del agente una terminal visible que devuelve el código de salida. Los hooks hablan con el editor por `127.0.0.1` con autenticación HMAC y sin peticiones a la red externa.",
+        "por_que_importa": "La observabilidad de agentes suele prometer paneles y trazas; aquí el punto de observación es el editor y la unidad de revisión es el prompt, que es como revisamos de verdad. Ver la edición rehacerse línea a línea cambia lo que se acepta a ciegas, y agrupar por prompt con enlace al commit deja la revisión donde ya se hace el trabajo. Enlaza con la observabilidad de agentes de código que cubrimos el 2026-09-05 y con la revisión humana del 2026-11-16. Precio: un montaje de hooks por arnés con CLI propia y permisos locales; la terminal autónoma solo está en Windows con Windows Terminal.",
+        "madurez_senales": "412 estrellas · 23 forks · Rust · creado 2026-12-07 · último push 2026-12-15 · MIT · 10 abiertas (incidencias y PRs) · topics: `ai-agents`, `coding-agents`, `vscode-extension`, `rust`, `claude-code`, `codex` · rama `main` · 5.612 KB de repositorio · posición 24 en Trendshift · el README declara soporte de Claude Code, Codex (CLI y escritorio) y Gemini CLI, y comunicación local por `127.0.0.1` con HMAC (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — instalar la extensión y lanzar un prompt a cualquier agente basta para ver si el replay ayuda a revisar o solo a mirar.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:JJordan0C/owlr-ai",
+          "rel": "implements",
+          "dst": "concept:coding-agent-observability",
+          "primera_mencion": "2026-09-05"
+        },
+        {
+          "src": "repo:JJordan0C/owlr-ai",
+          "rel": "relevant_to",
+          "dst": "concept:human-in-the-loop-review",
+          "primera_mencion": "2026-11-16"
+        },
+        {
+          "src": "repo:JJordan0C/owlr-ai",
+          "rel": "relevant_to",
+          "dst": "concept:agent-observability",
+          "primera_mencion": "2026-08-29"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jjordan0c-owlr-ai",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "vanwayplus/open_solved_jepa",
+      "url": "https://github.com/vanwayplus/open_solved_jepa",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "reproducción comunitaria y no oficial del método presentado en un post viral del 13 de diciembre («he resuelto JEPA»), reconstruido a partir de gráficas filtradas y del código previo del autor original. El README declara con claridad que no es el código oficial y publica una tabla de replicación punto por punto, un banco de 40 tareas LIBERO con líneas base publicadas y tres limitaciones estructurales. Su veredicto: el modelo de 15,29 M de parámetros decide en 1,83 ms, alcanza 57,5% de media con 10 demostraciones por tarea frente a 76,5%–97,1% de las VLA preentrenadas, y se hunde en la tarea larga LIBERO-10 con 16,7%–20%.",
+        "por_que_importa": "Convierte una afirmación de red social en algo auditable en días: el modelo de 15,29 M de parámetros decide en 1,83 ms y logra 57,5% de media con 10 demostraciones, frente a 76,5%–97,1% de las VLA preentrenadas, y se hunde en la tarea larga LIBERO-10 con 16,7%–20%. La parte incómoda está en medir: alinear en espacio tangente supera al fotograma estático pero no a una VLA grande. Es un ejemplo de cómo se discute un reclamo —reproducir, declarar que es no oficial, publicar el banco—, en la línea de la investigación reproducible que cubrimos el 2026-09-22. El método original aún no tiene paper ni código oficial.",
+        "madurez_senales": "356 estrellas · 56 forks · Python · creado 2026-12-14 · último push 2026-12-15 · MIT · 0 abiertas (incidencias y PRs) · topics: ninguno publicado · rama `main` · 21.050 KB de repositorio · posición 17 en Trendshift · el README declara 15,29 M de parámetros, 1,83 ms por decisión, 57,5% de media a 10 demostraciones, 16,7%–20% en LIBERO-10 y una comparativa con VLA publicadas de 76,5%–97,1% (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la tabla de replicación y el veredicto empírico se leen en diez minutos y sirven para cualquier reclamo viral parecido.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:vanwayplus/open_solved_jepa",
+          "rel": "implements",
+          "dst": "concept:unofficial-reproduction-audit",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:vanwayplus/open_solved_jepa",
+          "rel": "relevant_to",
+          "dst": "concept:reproducible-empirical-research",
+          "primera_mencion": "2026-09-22"
+        },
+        {
+          "src": "repo:vanwayplus/open_solved_jepa",
+          "rel": "relevant_to",
+          "dst": "concept:jepa-world-models",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "vanwayplus-open-solved-jepa",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "HappyFox001/CleanJepa",
+      "url": "https://github.com/HappyFox001/CleanJepa",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(529 estrellas, último push 2026-12-15, Python) — framework de JEPA y de modelos del mundo latentes en PyTorch, con CI, paquete en PyPI y pesos oficiales de I-JEPA, V-JEPA y V-JEPA 2 por `from_pretrained` — señales: https://github.com/HappyFox001/CleanJepa",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/HappyFox001/CleanJepa",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "happyfox001-cleanjepa",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "Gradiated/grad",
+      "url": "https://github.com/Gradiated/grad",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(722 estrellas, último push 2026-12-15, TypeScript) — CLI y SDKs en beta para post-entrenar modelos pequeños de tarea con recetas de SFT, enrutador y modelo de decisión, con autohospedaje sobre Postgres, S3 y Redis — señales: https://github.com/Gradiated/grad",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Gradiated/grad",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "gradiated-grad",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "PopostAI/popost",
+      "url": "https://github.com/PopostAI/popost",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(540 estrellas, último push 2026-12-14, HTML) — skills para rehacer vídeos y carruseles virales desde un enlace de diez plataformas con 200+ plantillas; su licencia es Apache 2.0 con términos extra que exigen permiso para ofrecerlo como servicio — señales: https://github.com/PopostAI/popost",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/PopostAI/popost",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "popostai-popost",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "wide-trace/open-higgsfield",
+      "url": "https://github.com/wide-trace/open-higgsfield",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(9.953 estrellas, último push 2026-09-17, TypeScript) — estudio de generación de imagen y vídeo con varios modelos y una sola barra de prompt, sin licencia declarada y sin pushes desde septiembre — señales: https://github.com/wide-trace/open-higgsfield",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/wide-trace/open-higgsfield",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "wide-trace-open-higgsfield",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "philschmidd/veyra-wallet",
+      "url": "https://github.com/philschmidd/veyra-wallet",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.640 estrellas, último push 2026-12-14, TypeScript) — prototipo de cartera con firmas post-cuánticas ML-DSA-65, cifrado AES-256 y solo 2 forks, sin licencia ni incidencias abiertas — señales: https://github.com/philschmidd/veyra-wallet",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/philschmidd/veyra-wallet",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "philschmidd-veyra-wallet",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "ANDRETRIPOL/OpenGhost",
+      "url": "https://github.com/ANDRETRIPOL/OpenGhost",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(513 estrellas, último push 2026-12-13, JavaScript) — agente de escritorio construido desde cero sobre Electron con motor de dibujo propio de 43 tipos de diagrama y planes que verifican cada paso con pruebas o linters — señales: https://github.com/ANDRETRIPOL/OpenGhost",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/ANDRETRIPOL/OpenGhost",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "andretripol-openghost",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "Genymobile/scrcpy",
+      "url": "https://github.com/Genymobile/scrcpy",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(158.041 estrellas, último push 2026-12-14, C) — espejo y control de Android por USB o inalámbrico, de vuelta en Trending tras publicar la versión 5.1 el 11 de diciembre — señales: https://github.com/Genymobile/scrcpy",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Genymobile/scrcpy",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "genymobile-scrcpy",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "T-Auto/dsh-ops",
+      "url": "https://github.com/T-Auto/dsh-ops",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(6.347 estrellas, último push 2026-12-14, JavaScript) — complemento de bajo nivel para DSH, el arnés de DeepSeek, que promete menos tokens y menos tiempo por tarea, con toda la documentación en chino — señales: https://github.com/T-Auto/dsh-ops",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/T-Auto/dsh-ops",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "t-auto-dsh-ops",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 14,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "14/14 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
