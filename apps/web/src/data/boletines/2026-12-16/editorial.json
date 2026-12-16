@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "date": "2026-12-16",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "reformed-agent y hoprig atacan la intendencia del arnés, no el modelo",
+  "posicionamiento": "La capa que decide dónde corre un agente y quién aprueba cada paso pesa más que el modelo. Paridad declarada con auditoría diaria, cuota como enrutado de proveedor y permisos escritos en configuración, no en confianza.",
+  "convergencia_stack_css": "El stack local-first suma dos piezas: opensky con Whisper y Ollama en local, y hatamoto como CMS autoalojado con servidor MCP en el mismo binario. hoprig añade proveedores intercambiables sin reiniciar la sesión.",
+  "cruzado_grafo": "search-free-control es el único nodo que estrena hoy sin mención previa, en INTACT-JEPA. Se refuerzan agent-harness (2026-08-25), agent-session-continuity (2026-09-25) y single-binary-cms (2026-12-04).",
+  "tendencias_5_boletines": "Tercer día en la misma línea. 2026-12-15 midió gobernanza frente a volumen y 2026-12-14 quién firma cada número; la infraestructura del arnés se declara por escrito: paridad auditada, permisos en config y recorte reconocido.",
+  "alertas": [
+    "reformed-agent: tamaño y arranque son banco del propio autor, no comparativa independiente; admite 17 canales frente a 26 de upstream.",
+    "hoprig: instalador sin preguntas, enlace público opcional del panel y modo Auto que puede gastar en proveedores facturados por uso.",
+    "hatamoto: SDK de plugins en v0 y estadísticas de instalación activadas por defecto.",
+    "INTACT-JEPA: 95,61% en banco de laboratorio simulado, no control general."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "Su panel de paridad fijado a una revisión de upstream y la auditoría diaria de desvío son reutilizables tal cual."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 4,
+      "razon": "La tabla de 17 CLI con superficie de permisos argumenta que los permisos se diseñan en configuración."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 3,
+      "razon": "CMS en un binario Go con servidor MCP: encaja como destino de los posts que publica el pipeline."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 1,
+      "razon": "Sesión atada a la carpeta y no al proveedor, pero el modo Auto puede facturar por uso."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "Clon libre de computer use de escritorio; limitaciones concretas en Windows elevado y Wayland."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

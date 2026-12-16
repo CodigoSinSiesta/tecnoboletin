@@ -1,0 +1,425 @@
+{
+  "version": 2,
+  "date": "2026-12-16",
+  "boletin_origen": "2026-12-16-trending.md",
+  "resumen_ejecutivo": "- El día lo ocupa la infraestructura del arnés, no el modelo: `yungSNAT/reformed-agent` publica un port de Hermes Agent a Rust con paridad declarada y banco de tamaño, y `allswebtech/hoprig` convierte el límite de cuota en un cambio de proveedor dentro de la misma sesión.\n- Dos piezas viven en la frontera de la pantalla: `saadkamal/opensky`, agente de escritorio por voz o texto con versión 0.7.0 y licencia MIT a dos días de nacer, y `Zen-Labs-Corp/hatamoto`, un CMS en Go con plugins WebAssembly firmados y servidor MCP dentro del producto.\n- Cierran el mapa `amElnagdy/delegate-skills` (qué CLI implementa cada carril y con qué permisos, con revisión y commit humanos) e `zju3dv/INTACT-JEPA` (quitar el buscador de acciones del control robótico), segundo día consecutivo con JEPA en este boletín.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 72 repositorios únicos) y GitHub API (13 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "yungSNAT/reformed-agent",
+      "url": "https://github.com/yungSNAT/reformed-agent",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "runtime de agente autónomo en Rust basado en Hermes Agent, continuación del port de Shea Winkler desde el commit `c002f8c4`. Instala binarios precompilados (Linux, macOS y Windows; `.deb`/`.rpm`, Homebrew, `cargo install`) y no necesita Python ni Node. Trae 17 plataformas de chat integradas, servidor de API y webhooks, cron, MCP, ACP, skills, subagentes y backends de terminal (local, Docker, SSH y Singularity; Modal y Daytona quedan fuera de la compilación y, si se configuran, devuelven error en vez de ejecutar en local). `reformed migrate` importa de Hermes, Claude Code, Codex, Cursor y OpenClaw, y el `tool_guard` habla el formato de hook PreToolUse de Claude Code: terminal, `write_file`, `patch` y scripts de cron preguntan antes de correr.",
+        "por_que_importa": "corre sobre Hermes Agent, que ya cubrimos el 2026-08-03, así que el port toca nuestro propio suelo: separa cuánto del coste de un arnés es runtime (Python, Node, npm, pnpm, ripgrep, FFmpeg) y cuánto el agente. Lo reutilizable es cómo declara la paridad: panel fijado a una revisión de upstream, auditoría diaria del desvío y reglas de divergencia en JSON, no un «compatible» a secas. Dos avisos: el README acusa a los runs `rl_*` heredados de simular ejecuciones y escribir texto fijo sin llamar al modelo, y las cifras de tamaño y arranque son banco del propio autor, no comparativa independiente. Los 17 canales frente a 26 de upstream son recorte.",
+        "madurez_senales": "861 estrellas · 71 forks · Rust · creado 2026-11-09 · último push 2026-12-16 · MIT · 90 abiertas (incidencias y PRs) · topics: `agent-harness`, `ai-agent`, `rust`, `local-first`, `mcp`, `security`, `zero-data-retention` · rama `main` · 71.555 KB de repositorio · el README declara base en el port de Shea Winkler (`c002f8c4`), releases firmadas con cosign y paquetes `.deb`/`.rpm`, 17 plataformas de chat y paridad medida contra Hermes Agent v0.23.6 con panel y auditoría diaria; su banco del 12 de diciembre mide 43.504.416 B instalados frente a 1.100.662.323 B de Hermes Agent v1.0.2 (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la tabla de paridad y los ficheros de divergencia intencional enseñan cómo se audita un port sin pedir fe.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:yungSNAT/reformed-agent",
+          "rel": "implements",
+          "dst": "concept:agent-harness",
+          "primera_mencion": "2026-08-25"
+        },
+        {
+          "src": "repo:yungSNAT/reformed-agent",
+          "rel": "extends",
+          "dst": "repo:NousResearch/hermes-agent",
+          "primera_mencion": "2026-08-03"
+        },
+        {
+          "src": "repo:yungSNAT/reformed-agent",
+          "rel": "relevant_to",
+          "dst": "concept:drop-in-replacement-parity",
+          "primera_mencion": "2026-12-05"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "yungsnat-reformed-agent",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "allswebtech/hoprig",
+      "url": "https://github.com/allswebtech/hoprig",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "instalador de una línea (PowerShell o shell) que deja una máquina lista para Claude Code y OpenCode (git, Node.js 24.13.1 o superior si falta, Python, GitHub CLI y lo que haga falta) y abre un panel en el navegador, también en el móvil. La sesión se ata a la carpeta y no al proveedor: suscripciones, claves de API y gateways son «proveedores», y un toque —o el modo Auto— mueve la sesión a otro proveedor o cuenta cuando uno alcanza el límite de uso. Trae editor con el núcleo de VS Code en la página, escritorio en el navegador (terminal, ficheros, editor, procesos, servicios y logs), reglas, skills y memoria por proyecto guardadas en un repositorio git que se repone con un comando en otra máquina, y permisos Allow/Deny desde el móvil. tmux mantiene vivas las terminales cuando cae el panel.",
+        "por_que_importa": "la fricción de programar con agentes es cada vez menos de modelo y más de intendencia: instalación, cuota agotada, revisión desde el móvil. La idea que ya tocamos el 2026-09-25 —sesión como estado en disco de la carpeta, no del proveedor— es lo que permite sobrevivir al límite de uso sin reiniciar el trabajo, con proveedores intercambiables por un toque o en modo Auto. La letra pequeña: un instalador que no pregunta nada y toca varias herramientas, un enlace público opcional para el panel y un modo Auto que puede gastar en proveedores facturados por uso (el README dice que cuenta contra un límite diario).",
+        "madurez_senales": "990 estrellas · 103 forks · JavaScript · creado 2026-11-14 · último push 2026-12-14 · Apache-2.0 · 0 abiertas (incidencias y PRs) · topics: `ai-coding`, `claude-code`, `opencode`, `dev-environment`, `llm-gateway`, `mobile`, `self-hosted`, `tmux` · rama `main` · 39.870 KB de repositorio · posición 8 en Trendshift · el README declara instalación de una línea para Windows, macOS y Linux, Node.js 24.13.1 o superior cuando falta, y tres clases de proveedor (suscripción, clave de API y gateway) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — leer cómo ata la sesión a la carpeta y cómo decide el modo Auto antes de instalarlo en una máquina con credenciales.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:allswebtech/hoprig",
+          "rel": "implements",
+          "dst": "concept:agent-session-continuity",
+          "primera_mencion": "2026-09-25"
+        },
+        {
+          "src": "repo:allswebtech/hoprig",
+          "rel": "relevant_to",
+          "dst": "concept:coding-agent-provider-config",
+          "primera_mencion": "2026-12-03"
+        },
+        {
+          "src": "repo:allswebtech/hoprig",
+          "rel": "relevant_to",
+          "dst": "concept:human-in-the-loop-review",
+          "primera_mencion": "2026-11-16"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "allswebtech-hoprig",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "saadkamal/opensky",
+      "url": "https://github.com/saadkamal/opensky",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "agente de escritorio en Electron para macOS, Windows y Linux: abre apps, señala botones, hace clic, desplaza y escribe entre ventanas por voz o texto. Se conecta a ChatGPT por Codex, Gemini Live (audio y pantalla en directo, con comprobación de cambios de pantalla más o menos cada segundo), OpenAI Realtime, API compatible con OpenAI, DeepSeek, OpenRouter y Vercel AI Gateway, y en local con Ollama o MonstarX Studio más Whisper. En la 0.7.0 mira primero la ventana activa en local y, si encuentra el control, puede señalarlo sin enviar una captura nueva al modelo; cada acción propuesta se muestra con Allow once o Cancel. Descarga firmada en macOS (notarizada por Apple), Windows y AppImage, 74 idiomas de interfaz y comandos que funcionan sin cuenta ni clave (`label Hello`, `open downloads`).",
+        "por_que_importa": "el uso de escritorio por agentes desembarca en producto de consumo —OpenAI anunció Skydive este mes— y en dos días ya hay un clon libre, hecho, según su autor, con GPT-6.3 Astra en Codex. El ángulo no es gratis contra pago (ya lo cubrimos el 2026-10-31), sino dónde vive la decisión y qué sale del equipo: comprobación local del objetivo, peticiones solo al pausar, proveedores intercambiables, Whisper local. Limitaciones concretas: en Windows no controla ventanas elevadas; en Wayland GNOME pide compilar desde fuente, Hyprland un solo monitor, niri y Sway experimentales sin teclado ni voz. El listado de «qué recibe cada proveedor» sirve para hablar de privacidad.",
+        "madurez_senales": "1.391 estrellas · 254 forks · JavaScript · creado 2026-12-14 · último push 2026-12-16 · MIT · 43 abiertas (incidencias y PRs) · topics: `ai-agent`, `computer-use`, `desktop-agent`, `electron`, `ollama`, `openai-skydive`, `voice-assistant`, `windows`, `macos`, `linux` · rama `main` · 78.494 KB de repositorio · posición 3 en Trendshift · versión 0.7.0 con instaladores firmados para macOS y Windows y AppImage para Linux · el README declara 74 idiomas y que la comprobación local de objetivo puede señalar un botón sin enviar captura nueva (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — en Linux o macOS, lanzar un comando que no pida modelo (`open downloads`) antes de conectar una cuenta.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:saadkamal/opensky",
+          "rel": "implements",
+          "dst": "concept:desktop-computer-use",
+          "primera_mencion": "2026-10-31"
+        },
+        {
+          "src": "repo:saadkamal/opensky",
+          "rel": "uses",
+          "dst": "concept:local-agent-inference",
+          "primera_mencion": "2026-10-30"
+        },
+        {
+          "src": "repo:saadkamal/opensky",
+          "rel": "competes_with",
+          "dst": "repo:walidboulanouar/freefall",
+          "primera_mencion": "2026-12-15"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "saadkamal-opensky",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "Zen-Labs-Corp/hatamoto",
+      "url": "https://github.com/Zen-Labs-Corp/hatamoto",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "CMS autoalojado en un binario Go con Postgres: constructor de páginas, tipos de contenido, localización, SEO, caché, formularios, comentarios, redirecciones, analítica de tráfico IA, enlazado automático, esquema, biblioteca de medios, API REST, API pública de contenidos y servidor MCP. Los plugins y temas son paquetes WebAssembly firmados (extism/wazero): antes de instalar se ve quién lo firma y qué permisos pide, y los riesgosos quedan apagados hasta activarlos. Instala con un script (Postgres, systemd, Caddy y copias nocturnas), con Docker o con el binario; el admin vive en una dirección privada propia. El servidor MCP permite a un agente conectarse con una clave, listar herramientas, crear un borrador y publicarlo.",
+        "por_que_importa": "para un canal cuyo pipeline publica solo por API, el problema es dónde aterrizan los posts. Este propone un CMS que también es pieza del arnés: mismo binario y misma base de datos para web, admin, API y MCP (el CMS de binario único ya lo cubrimos el 2026-12-04), y plugins firmados en WebAssembly con permisos declarados que se ven antes de instalar y quedan apagados si son riesgosos, en vez de plugins PHP. Dos avisos: el SDK de plugins es v0 y puede cambiar entre versiones menores, y las estadísticas de instalación van activadas por defecto (interruptor y `HATAMOTO_TELEMETRY=off`); detrás hay hosting gestionado propio.",
+        "madurez_senales": "1.562 estrellas · 480 forks · Go · creado 2026-10-27 · último push 2026-12-16 · Apache-2.0 · 6 abiertas (incidencias y PRs) · topics: `cms`, `go`, `postgres`, `wasm`, `extism`, `mcp`, `self-hosted`, `headless-cms`, `wordpress-alternative` · rama `main` · 41.937 KB de repositorio · posición 5 en Trendshift · imagen `ghcr.io/zen-labs-corp/hatamoto:v1.5.2`; el README marca «v1, plugin SDK v0» y estadísticas de instalación activadas por defecto (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la documentación de plugins firmados y de MCP se lee como caso de diseño antes que como manual de usuario.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Zen-Labs-Corp/hatamoto",
+          "rel": "implements",
+          "dst": "concept:single-binary-cms",
+          "primera_mencion": "2026-12-04"
+        },
+        {
+          "src": "repo:Zen-Labs-Corp/hatamoto",
+          "rel": "uses",
+          "dst": "concept:wasm-plugin-extension",
+          "primera_mencion": "2026-08-28"
+        },
+        {
+          "src": "repo:Zen-Labs-Corp/hatamoto",
+          "rel": "integrates",
+          "dst": "protocol:mcp",
+          "primera_mencion": "2026-09-21"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zen-labs-corp-hatamoto",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "amElnagdy/delegate-skills",
+      "url": "https://github.com/amElnagdy/delegate-skills",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "pack de skills para agentes orquestadores que descubre los CLI de implementadores instalados y los organiza en carriles (feature, tests, ui y lo que definas) para delegar por carril o elegir implementador directamente. Publica una tabla de 17 CLI (aider, claude, cline, codex, cursor, grok, kimi, opencode, pi, omp, qoder, trae, vibe, copilot, zcode, devin, muse, agy) con su superficie de permisos y su modo de solo lectura. El orquestador conserva la revisión y el commit. La configuración del proyecto está atada al contenido aprobado y falla cerrada si se edita; `DELEGATE_ORCHESTRATOR` declara la identidad y los carriles compartidos exigen identidad explícita.",
+        "por_que_importa": "con varios CLI de código instalados, casi nadie tiene escrito cuál hace qué y con qué permisos; la orquestación entre ellos ya la tocamos el 2026-09-04 y aquí se vuelve tabla y contrato: una tabla de CLI con su superficie de permisos y su modo de solo lectura, banderas de autoaprobación documentadas por herramienta, y configuración de proyecto atada al contenido aprobado que falla cerrada si se edita. El orquestador conserva la revisión y el commit, y los carriles compartidos exigen identidad explícita con `DELEGATE_ORCHESTRATOR`. Sirve para argumentar que los permisos se diseñan en la configuración, no en la confianza.",
+        "madurez_senales": "2.809 estrellas · 272 forks · JavaScript · creado 2026-06-14 · último push 2026-12-09 · MIT · 21 abiertas (incidencias y PRs) · topics: `agent-skills`, `claude-code-skills`, `codex`, `cursor`, `opencode`, `skills-sh` · rama `master` · 2.818 KB de repositorio · +26 hoy en Trending (rebanada de JavaScript) · el README publica la tabla de implementadores con su modo solo lectura correspondiente y describe el perfil de proyecto como fallo cerrado (verificado vía GitHub API; README en `master`).",
+        "accion_sugerida": "**leer** — la tabla de permisos por CLI vale como referencia aunque no instales las skills.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:amElnagdy/delegate-skills",
+          "rel": "implements",
+          "dst": "concept:multi-harness-orchestration",
+          "primera_mencion": "2026-09-04"
+        },
+        {
+          "src": "repo:amElnagdy/delegate-skills",
+          "rel": "uses",
+          "dst": "concept:agent-skill-distribution",
+          "primera_mencion": "2026-11-09"
+        },
+        {
+          "src": "repo:amElnagdy/delegate-skills",
+          "rel": "relevant_to",
+          "dst": "concept:human-in-the-loop-review",
+          "primera_mencion": "2026-11-16"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "amelnagdy-delegate-skills",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "zju3dv/INTACT-JEPA",
+      "url": "https://github.com/zju3dv/INTACT-JEPA",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "código, checkpoints y evaluación de INTACT (arXiv:2607.26056), de Zhejiang University, AIR (Tsinghua), InSpatio y RoboParty Lab: un JEPA que aprende de extremo a extremo una correspondencia entre intención (cambio observado y meta) y acción para control robótico condicionado a objetivo, sin búsqueda amplia de acciones. Un operador condicional compartido sirve para la intención local y para la meta; su media condicional actúa como controlador sin búsqueda y el muestreo queda solo para diversidad o verificación local. Resultados declarados: 95,61% ± 0,59 de éxito macro directo en INTACT E1 por tarea, 96,58% con Guarded A, 91,22% con el codificador compartido E5, y 3,9–4,8 ms por decisión; checkpoints en Hugging Face (`INTACT-JEPA/INTACT`).",
+        "por_que_importa": "es la tercera pieza del hilo JEPA: el 2026-12-15 cubrimos una reproducción no oficial de un post viral y el framework CleanJepa, y hoy llega un paper con código. Lo que se lleva el lector no es el porcentaje (95,61% en un banco de laboratorio) sino el diseño: en vez de predecir y luego buscar la acción con CEM o MPPI, aprender la correspondencia entre cambio observado y acción, sin búsqueda amplia. El repositorio es honesto con su proceso: la nota del 14 de septiembre corrige un fallo de protocolo y recalcula. Todo es robótica simulada de laboratorio, no una promesa de agentes generales.",
+        "madurez_senales": "797 estrellas · 126 forks · Python · creado 2026-07-28 · último push 2026-12-01 · MIT · 0 abiertas (incidencias y PRs) · topics: `jepa`, `world-models`, `robot-learning`, `goal-conditioned-control`, `latent-dynamics`, `pytorch` · rama `main` · 188.131 KB de repositorio · posición 9 en Trendshift · enlaza arXiv:2607.26056, checkpoints en Hugging Face y una nota de corrección de evaluación del 2026-09-14 (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — el README y la nota de corrección dejan clara en diez minutos la diferencia entre predecir y controlar.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:zju3dv/INTACT-JEPA",
+          "rel": "implements",
+          "dst": "concept:jepa-world-models",
+          "primera_mencion": "2026-12-15"
+        },
+        {
+          "src": "repo:zju3dv/INTACT-JEPA",
+          "rel": "relevant_to",
+          "dst": "repo:vanwayplus/open_solved_jepa",
+          "primera_mencion": "2026-12-15"
+        },
+        {
+          "src": "repo:zju3dv/INTACT-JEPA",
+          "rel": "relevant_to",
+          "dst": "concept:search-free-control",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zju3dv-intact-jepa",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "rasonyang/ai-native-callcenter",
+      "url": "https://github.com/rasonyang/ai-native-callcenter",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(986 estrellas, último push 2026-12-16, Go) — centralita abierta en un binario Go con PostgreSQL y FreeSWITCH: el modelo de voz atiende, los agentes humanos toman la llamada sin cortarla y todo se maneja por API REST con flujos por fases; el README trae incluso la orden para que la instale un agente de código — señales: https://github.com/rasonyang/ai-native-callcenter",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/rasonyang/ai-native-callcenter",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "rasonyang-ai-native-callcenter",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "razeencheng/iosbackup",
+      "url": "https://github.com/razeencheng/iosbackup",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(578 estrellas, último push 2026-12-16, Go) — copias de un iPhone o iPad a un NAS o host Linux, primero por USB y luego por Wi-Fi, con programación, cifrado y avisos; el emparejamiento inicial exige cable y el contenedor va privilegiado — señales: https://github.com/razeencheng/iosbackup",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/razeencheng/iosbackup",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "razeencheng-iosbackup",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "konvajs/konva",
+      "url": "https://github.com/konvajs/konva",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(15.271 estrellas, último push 2026-12-09, TypeScript) — biblioteca de lienzo 2D para editores y pizarras que vuelve a Trending; la API devuelve `NOASSERTION` en licencia, así que no se adopta sin leer el archivo — señales: https://github.com/konvajs/konva",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/konvajs/konva",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "konvajs-konva",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "pmndrs/react-three-fiber",
+      "url": "https://github.com/pmndrs/react-three-fiber",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(34.431 estrellas, último push 2026-12-08, TypeScript) — el renderizador de three.js para React reaparece sin novedad; es referencia estable, no noticia — señales: https://github.com/pmndrs/react-three-fiber",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/pmndrs/react-three-fiber",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "pmndrs-react-three-fiber",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "NextAgentX/qoder-trae-workbuddy-switch",
+      "url": "https://github.com/NextAgentX/qoder-trae-workbuddy-switch",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(634 estrellas, último push 2026-12-16, Rust) — conmutador de cuentas en Tauri para herramientas de código chinas, con vigilancia de créditos; la API devuelve `NOASSERTION` en licencia y el uso consiste en saltar cuotas entre cuentas — señales: https://github.com/NextAgentX/qoder-trae-workbuddy-switch",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/NextAgentX/qoder-trae-workbuddy-switch",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nextagentx-qoder-trae-workbuddy-switch",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "ocsjs/ocsjs",
+      "url": "https://github.com/ocsjs/ocsjs",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(6.092 estrellas, último push 2026-12-15, TypeScript) — automatización de cursos en línea chinos con Playwright y extensiones de navegador; nada que ver con IA/dev y con seis años de historia — señales: https://github.com/ocsjs/ocsjs",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/ocsjs/ocsjs",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ocsjs-ocsjs",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 12,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 6,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "12/12 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
