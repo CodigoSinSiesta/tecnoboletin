@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-17",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "DeskDive y passenger abren escritorio e IDE al agente con permiso por llamada",
+  "posicionamiento": "La pelea de hoy no es por el modelo sino por dónde se sienta el agente: escritorio, IDE, navegador y hasta la sala de montaje, cada uno con su compuerta de permiso propia. ardia va a contracorriente y elige cero asistente integrado: el agente lo pones tú.",
+  "convergencia_stack_css": "Lo más cercano al stack local-first es la intercambiabilidad de modelo: DeskDive habla con Ollama y cualquier API compatible sin Electron, y ardia se niega a integrar asistente propio. modus añade la otra mitad, conocimiento del proyecto en Markdown versionado junto al código, sin servicio externo.",
+  "cruzado_grafo": "mcp (2026-09-21) y desktop-computer-use (2026-10-31) se refuerzan; mcp-per-tool-permissions vuelve desde 2026-11-29 con passenger. Aparecen dos nodos sin fecha previa: remotion-dev/remotion vía cinetic y la competencia ardia/BrowserOS. modus reabre markdown-as-source-of-truth (2026-09-27).",
+  "tendencias_5_boletines": "La continuidad es directa: el 2026-12-16 el eje era quién aprueba cada paso y dónde corre el agente, y passenger y DeskDive lo trasladan al IDE y al escritorio. cinetic enlaza con el 2026-12-15, donde el vídeo con agentes ya se leía como cadena de montaje.",
+  "alertas": [
+    "DeskDive: los 5,74 ms y 10,74 ms son banco del propio autor (i9-14900KF, RTX 4090), no prueba independiente; Wayland solo por opción de compilación y X11 es lo probado.",
+    "passenger: el modo sin ventana --mcp FOLDER no pregunta nada y las traducciones son automáticas.",
+    "ardia: 2.414 incidencias abiertas y GPL-3.0 heredada del motor, con el código propio aparte en Apache-2.0.",
+    "modus: licencia MIT en el archivo pero NOASSERTION en la API, documentación principal en chino y 536 estrellas.",
+    "cinetic: 220 MB de repo y grabaciones con licencias propias."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 1,
+      "razon": "Permisos por herramienta concedidos por sesión tras enseñar qué cambia; comprobar qué permite en realidad --mcp FOLDER."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 4,
+      "razon": "Markdown con anclas al código como alternativa barata y auditable a nuestro grafo; comparar el aviso de huecos de evidencia."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "La licencia heredada del motor y 2.414 incidencias abiertas condicionan si sirve como navegador del arnés."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 0,
+      "razon": "Tercera alternativa a Skydive en dos días, con modelo intercambiable; citar las cifras solo como banco del autor."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 3,
+      "razon": "Skill que convierte motion design en entregable re-renderizable; confirmar licencias antes de recomendarla."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

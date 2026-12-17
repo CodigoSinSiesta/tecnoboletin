@@ -1,0 +1,430 @@
+{
+  "version": 2,
+  "date": "2026-12-17",
+  "boletin_origen": "2026-12-17-trending.md",
+  "resumen_ejecutivo": "- El día se va al sillón del agente: `Zaneris/passenger` expone un IDE .NET entero (depurador, profiler, Hot Reload, base de datos) por MCP con permiso por llamada, y `lymvista/DeskDive` reduce el control del escritorio a un binario Rust de 16,3 MB con su propio servidor MCP.\n- En la capa del navegador, `ardia-browser/ardia` elige «cero IA integrada»: Chromium con uBlock Origin y una CLI para que el agente sea tuyo; enfrente convive con navegadores que traen asistente propio.\n- La salida del agente deja de ser solo texto: `Leonxlnx/cinetic` convierte un brief en película y devuelve el código que la edita, y `tencentmusic/modus` de Tencent Music guarda el conocimiento del proyecto en Markdown con anclas al código.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 70 repositorios únicos) y GitHub API (14 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "lymvista/DeskDive",
+      "url": "https://github.com/lymvista/DeskDive",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "runtime nativo en Rust para Linux, macOS y Windows que captura la pantalla, mueve el puntero y el teclado y conversa con cualquier modelo (DeepSeek, Gemini Live, Ollama o una API compatible con OpenAI). Se compila a un único binario de 16,3 MB sin Electron ni Chromium, expone `deskdive mcp` como servidor stdio JSON-RPC (`desktop_observe`, `desktop_act`, `overlay_annotate`, `session_status`, `session_resume`, `session_stop`) y protege las acciones destructivas con una confirmación física en el escritorio que las llamadas MCP no pueden saltarse; también permite tomar el ratón o pulsar Escape dos veces para parar.",
+        "por_que_importa": "Tercera alternativa a OpenAI Skydive en dos días, junto a freefall y opensky, que ya cubrimos el 2026-12-16. La tesis: captura y compuerta de seguridad en el cliente y modelo intercambiable. El computer use de escritorio ya salió el 2026-10-31 y MCP el 2026-09-21. Ojo con las cifras: 5,74 ms p50 de captura y 10,74 ms de parada son del banco del propio autor en un i9-14900KF con RTX 4090, no de prueba independiente; Wayland está tras opción de compilación y el README solo da X11 por probado; Gemini Live envía micro y capturas mientras la sesión vive.",
+        "madurez_senales": "1.579 estrellas · 172 forks · Rust · creado 2026-12-15 · último push 2026-12-17 · Apache-2.0 según la API (el README declara MIT OR Apache-2.0) · 22 abiertas (incidencias y PRs) · topics: `computer-use`, `desktop-agent`, `mcp`, `ollama`, `rust`, `skydive-alternative`, `voice-control` · rama `main` · 5.597 KB de repositorio · posición 7 en Trendshift · versión v0.3.0 con binarios sin firmar en Windows y verificación SHA256 publicada (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — lanzar `deskdive doctor --json` y `deskdive bench` sin claves ni cuenta antes de conectar ningún modelo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:lymvista/DeskDive",
+          "rel": "implements",
+          "dst": "concept:desktop-computer-use",
+          "primera_mencion": "2026-10-31"
+        },
+        {
+          "src": "repo:lymvista/DeskDive",
+          "rel": "uses",
+          "dst": "protocol:mcp",
+          "primera_mencion": "2026-09-21"
+        },
+        {
+          "src": "repo:lymvista/DeskDive",
+          "rel": "competes_with",
+          "dst": "repo:saadkamal/opensky",
+          "primera_mencion": "2026-12-16"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "lymvista-deskdive",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "Zaneris/passenger",
+      "url": "https://github.com/Zaneris/passenger",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "IDE libre en C# para .NET 11 y C# 15 construido sobre Avalonia, con depurador propio (Step Back, Hot Reload, puntos de parada condicionales), perfilado de CPU y memoria, DB Deck para bases de datos, diseñadores XAML y soporte de Godot 4. Se abre a los agentes por dos vías MCP: `--mcp-attach` se une a la ventana abierta y pregunta «Allow Once» o «Allow for This Session» antes de cada llamada que cambie algo, y `--mcp FOLDER` levanta una instancia sin ventana para trabajo desatendido. El README lista Claude Code, Codex, GitHub Copilot, Antigravity, OpenCode, Pi y T3 Code.",
+        "por_que_importa": "El agente deja de mirar el proyecto por un agujero de ficheros y entra donde están los hechos: breakpoints, variables, Hot Reload, migraciones y la app de Avalonia como la vería una persona. Ya cubrimos los IDE para agentes el 2026-12-10, MCP el 2026-09-21 y los permisos por herramienta el 2026-11-29: aquí cada herramienta se concede por sesión tras enseñar qué cambia. El modo sin ventana (--mcp FOLDER) no pregunta nada, según el README. Sin telemetría; traducciones hechas por máquina.",
+        "madurez_senales": "1.996 estrellas · 144 forks · C# · creado 2026-10-11 · último push 2026-12-16 · MIT · 174 abiertas (incidencias y PRs) · topics: `avalonia`, `csharp`, `debugger`, `dotnet`, `ide`, `mcp`, `profiler`, `roslyn` · rama `main` · 303.645 KB de repositorio · versión 0.5.7 en las notas de release; el README declara «sin cuenta, sin clave y sin telemetría» (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — leer la sección de MCP y la diferencia entre `--mcp-attach` y `--mcp` antes de conectar un agente que pueda cambiar variables en marcha.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Zaneris/passenger",
+          "rel": "implements",
+          "dst": "concept:agent-ide",
+          "primera_mencion": "2026-12-10"
+        },
+        {
+          "src": "repo:Zaneris/passenger",
+          "rel": "integrates",
+          "dst": "protocol:mcp",
+          "primera_mencion": "2026-09-21"
+        },
+        {
+          "src": "repo:Zaneris/passenger",
+          "rel": "implements",
+          "dst": "concept:mcp-per-tool-permissions",
+          "primera_mencion": "2026-11-29"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zaneris-passenger",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "ardia-browser/ardia",
+      "url": "https://github.com/ardia-browser/ardia",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "navegador construido sobre Chromium propio con barra de direcciones en barra lateral, hasta tres paneles en una ventana, uBlock Origin completo integrado, perfiles independientes, importación de datos de Arc, Dia, Chrome, Safari y Firefox, sincronización cifrada de extremo a extremo a través de la carpeta de iCloud del usuario, y versiones para macOS, Windows, Linux, iPhone (TestFlight) y Android (APK). No trae asistente propio: la apuesta es una CLI en `ardia.dev/cli` para que Claude Code y Codex conduzcan el navegador.",
+        "por_que_importa": "Postura contraria a los navegadores con asistente dentro: el producto se queda en motor y superficie y el agente lo eliges tú, vía CLI para Claude Code y Codex. El control del navegador por agentes lo cubrimos el 2026-10-11 y el navegador para agentes el 2026-08-08. Para quien publica por API, el navegador es una herramienta del arnés y no un inquilino con su propio modelo. Riesgos que el repo muestra: 2.414 incidencias abiertas y GPL-3.0 heredada del motor, con el código propio aparte en Apache-2.0.",
+        "madurez_senales": "4.510 estrellas · 592 forks · Rust · creado 2026-06-19 · último push 2026-12-17 · GPL-3.0 (código propio en Apache-2.0) · 2.414 abiertas (incidencias y PRs) · topics: `arc-alternative`, `browser`, `chromium`, `browser-automation`, `claude-code`, `codex`, `ublock-origin` · rama `main` · 1.491.818 KB de repositorio · versión 0.2.51 · el README cita Chromium 159 y un árbol de parches 158.0.8127.88; la tabla de paridad con Dia está en `spec/dia-parity.md` (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la página de la CLI y la tabla de paridad con Dia; decidir si conviene como navegador diario o solo como pieza de arnés.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:ardia-browser/ardia",
+          "rel": "implements",
+          "dst": "concept:agent-browser-control",
+          "primera_mencion": "2026-10-11"
+        },
+        {
+          "src": "repo:ardia-browser/ardia",
+          "rel": "competes_with",
+          "dst": "repo:browseros-ai/BrowserOS",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:ardia-browser/ardia",
+          "rel": "relevant_to",
+          "dst": "concept:agent-browser",
+          "primera_mencion": "2026-08-08"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ardia-browser-ardia",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "skill para agentes de código (Claude Code y Codex) que convierte un brief en una película corta: guion, animación de tipografía y efectos, montaje con música y comprobación del export. Se instala con `npx skills add Leonxlnx/cinetic --skill cinetic-studio`, usa un kit de Remotion y renderiza en local con Python 3.10 o superior, FFmpeg y skia; incluye ejemplos editables (jump, launch, loop) y un evaluador (`evals/studio.py`) que prueba el compositor, las comparaciones de audio y la revisión del export.",
+        "por_que_importa": "El entregable del agente no es texto que llevar a otra herramienta, sino un proyecto que se re-renderiza: cambias una palabra en el ejemplo jump y sale otro plano. Ya hablamos de agent skills el 2026-10-22 y de vídeo explicativo renderizado por código el 2026-12-15; esto es el caso más limpio de una skill que lleva una disciplina entera (motion design) con criterios de revisión propios. Aviso: 220 MB de repo y grabaciones con licencias propias.",
+        "madurez_senales": "2.489 estrellas · 178 forks · TypeScript · creado 2026-09-28 · último push 2026-12-16 · MIT · 5 abiertas (incidencias y PRs) · topics: `agent-skills`, `claude-code`, `claude-skills`, `launch-video`, `motion-design`, `remotion` · rama `main` · 220.218 KB de repositorio · posición 16 en Trendshift · versión v3.0.0 (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — cambiar `ink = \"Cobalt\"` por `ink = \"Coral\"` en el ejemplo jump y renderizar un fotograma antes de gastar un plano completo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Leonxlnx/cinetic",
+          "rel": "implements",
+          "dst": "concept:agent-skills",
+          "primera_mencion": "2026-10-22"
+        },
+        {
+          "src": "repo:Leonxlnx/cinetic",
+          "rel": "uses",
+          "dst": "repo:remotion-dev/remotion",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:Leonxlnx/cinetic",
+          "rel": "implements",
+          "dst": "concept:code-rendered-explainer-video",
+          "primera_mencion": "2026-12-15"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "leonxlnx-cinetic",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "tencentmusic/modus",
+      "url": "https://github.com/tencentmusic/modus",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "CLI en Python (`uv tool install openmodus`, comando `modus`) y flujo `/modus-init` que analiza en local un repositorio, lee requisitos, diseños, wikis y capturas si se le dan, y deja escrito el conocimiento del proyecto en Markdown dentro del propio repo, con anclas y enlaces al código. Incluye proveedores semánticos para Python, Java, Go, C/C++ y TypeScript, parseo estructural para JavaScript, Kotlin, Swift, Objective-C y otros, y se conecta a Claude Code, Codex, Cursor, CodeBuddy y DeepSeek Harness.",
+        "por_que_importa": "Responde a la misma pregunta que nuestro grafo —dónde vive lo que el agente sabe de un proyecto— con una respuesta barata y auditable: Markdown versionado junto al código, enlaces comprobables y borradores que avisan de huecos en la evidencia. Temas ya tocados: harness engineering el 2026-08-22, Markdown como fuente de verdad el 2026-09-27 y grafo de conocimiento con evidencia el 2026-10-08. Letra pequeña: documentación principal en chino, repo pequeño (536 estrellas) y licencia MIT en el archivo pero NOASSERTION en la API.",
+        "madurez_senales": "536 estrellas · 20 forks · Python · creado 2026-10-17 · último push 2026-12-15 · MIT en el archivo LICENSE (la API devuelve NOASSERTION) · 1 abierta (incidencias y PRs) · topics: `agent-skills`, `code-intelligence`, `coding-agents`, `context-engineering`, `knowledge-management`, `python` · rama `main` · 24.719 KB de repositorio · posición 14 en Trendshift · paquete `openmodus` en PyPI (verificado vía GitHub API y LICENSE; README en `main`).",
+        "accion_sugerida": "**leer** — el README en inglés y la parte de anclas y revisiones: es el patrón de conocer un repo sin índice propietario.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:tencentmusic/modus",
+          "rel": "implements",
+          "dst": "concept:harness-engineering",
+          "primera_mencion": "2026-08-22"
+        },
+        {
+          "src": "repo:tencentmusic/modus",
+          "rel": "implements",
+          "dst": "concept:markdown-as-source-of-truth",
+          "primera_mencion": "2026-09-27"
+        },
+        {
+          "src": "repo:tencentmusic/modus",
+          "rel": "relevant_to",
+          "dst": "concept:knowledge-graph-with-evidence",
+          "primera_mencion": "2026-10-08"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "tencentmusic-modus",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "nexu-io/opentv",
+      "url": "https://github.com/nexu-io/opentv",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(708 estrellas, último push 2026-12-17, TypeScript) — estudio local-first de dramas cortos y cómics animados con 41 herramientas MCP para agentes y 210 plantillas; el README es una colección de promesas de crecimiento viral («1M-view», «$100K») y cuesta separar producto de marketing — señales: https://github.com/nexu-io/opentv",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/nexu-io/opentv",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nexu-io-opentv",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "sqfcyily/deva",
+      "url": "https://github.com/sqfcyily/deva",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.394 estrellas, último push 2026-12-08, TypeScript) — agente de escritorio en Electron donde un rol principal reparte trabajo entre subagentes en la misma conversación; atrae por el diseño, pero incluye de serie un rol de jailbreak e ingeniería inversa que conviene leer antes de instalarlo — señales: https://github.com/sqfcyily/deva",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/sqfcyily/deva",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sqfcyily-deva",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "azakhary/humanoit",
+      "url": "https://github.com/azakhary/humanoit",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.062 estrellas, último push 2026-12-16, JavaScript) — editor 3D de personajes en el navegador con Three.js: esculpido, pelo por mechones, ropa y animación; no es una pieza de IA y pide un companion local que descarga unos 440 MB — señales: https://github.com/azakhary/humanoit",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/azakhary/humanoit",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "azakhary-humanoit",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "commaai/openpilot",
+      "url": "https://github.com/commaai/openpilot",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(64.882 estrellas, último push 2026-12-17, Python) — sistema para asistencia a la conducción en más de 300 coches que vuelve a Trending sin novedad; referencia estable, no noticia — señales: https://github.com/commaai/openpilot",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/commaai/openpilot",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "commaai-openpilot",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "wagtail/wagtail",
+      "url": "https://github.com/wagtail/wagtail",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(20.782 estrellas, último push 2026-12-16, Python) — CMS maduro sobre Django que reaparece; ayer tocamos el CMS de binario único con MCP y este es el contrapunto consolidado — señales: https://github.com/wagtail/wagtail",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/wagtail/wagtail",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "wagtail-wagtail",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "zlab-princeton-internal/writing-guide",
+      "url": "https://github.com/zlab-princeton-internal/writing-guide",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(395 estrellas, último push 2026-12-16, sin lenguaje detectado) — guía de escritura de papers del laboratorio de Zhuang Liu en Princeton, con repos hermanos de figuras, revisión automática y revisión por pares; material de criterio, no de herramienta — señales: https://github.com/zlab-princeton-internal/writing-guide",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/zlab-princeton-internal/writing-guide",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zlab-princeton-internal-writing-guide",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "jonobr1/two.js",
+      "url": "https://github.com/jonobr1/two.js",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(9.018 estrellas, último push 2026-12-16, JavaScript) — API de dibujo 2D agnóstica del renderizador que vuelve a Trending; su rama por defecto es `dev`, no `main` — señales: https://github.com/jonobr1/two.js",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/jonobr1/two.js",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jonobr1-two-js",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "Zie619/n8n-workflows",
+      "url": "https://github.com/Zie619/n8n-workflows",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(57.565 estrellas, último push 2026-06-24, Python) — colección de más de 4.300 flujos de n8n con buscador; lleva casi seis meses sin pushes — señales: https://github.com/Zie619/n8n-workflows",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Zie619/n8n-workflows",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zie619-n8n-workflows",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 13,
+    "items_hallazgo_principal": 5,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "13/13 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "5/5 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
