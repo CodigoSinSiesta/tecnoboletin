@@ -1,0 +1,387 @@
+{
+  "version": 2,
+  "date": "2026-12-18",
+  "boletin_origen": "2026-12-18-trending.md",
+  "resumen_ejecutivo": "- `jd-opensource/AnyDive` publica ayer y ya está en el puesto 4 de Trendshift: es el cuarto actor del cluster de control del ordenador por voz en tres días, y el primero que mete robots simulados en la misma conversación.\n- Microsoft entra en el mismo saco con `microsoft/Agensh`, un arnés multiagente sin orquestador central que publica cómo escala a 1.024 agentes sobre Gitea y Mattermost, con paper y guía de reproducción.\n- Meta abre el código de Origami Studio y `knolo-core` estrena Trending de JavaScript con el conocimiento empaquetado como imagen verificable por digest; el resto del día es mayoritariamente reentrada y ruido de lanzamiento.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 70 repositorios únicos), GitHub API (12 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "jd-opensource/AnyDive",
+      "url": "https://github.com/jd-opensource/AnyDive",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "marco de JD (Joy Future Academy) que reúne en una sola arquitectura los agentes que usan ordenadores (CUA) y los que usan robots (RUA). La app de escritorio se maneja por voz en tiempo real y se puede interrumpir a mitad de una acción para corregir (el ejemplo del README es decir «multiplica por 18 en su lugar») o hacer una pregunta de solo lectura y retomar la tarea; en el lado robot hay simulaciones de uno y dos brazos (LIBERO, RoboDojo), control remoto de Android vía AndroidWorld y un ROSWorld para que un robot maneje el ordenador con ratón y teclado simulados. El README se compara en una tabla con OpenSky y Freefall, reivindica retener la siguiente entrada en cuanto se detecta voz local, llevar la cuenta de los caracteres ya escritos cuando una escritura se corta a medias, y avisa de que los instaladores de macOS y Windows son previews sin firma con hash SHA-256 publicado.",
+        "por_que_importa": "Cuarta pieza del cluster de agentes que usan el ordenador: el concepto ya lo cubrimos el 2026-10-31 y a su competidor directo OpenSky el 2026-12-16. La novedad es que no se queda en el escritorio: el robot se sienta detrás del teclado en la misma conversación de voz. Para Código Sin Siesta la pregunta ya no es si el agente controla la pantalla, sino quién puede pararlo a mitad y qué queda de hecho: el README sostiene que parar deja en pie las acciones completadas y que una pregunta de solo lectura no rompe la tarea. Letra pequeña: con proveedor en la nube se envían instrucciones, capturas y audio cuando la voz está activa.",
+        "madurez_senales": "507 estrellas · 5 forks · JavaScript · creado 2026-12-17 · último push 2026-12-18 · Apache-2.0 · 3 abiertas (incidencias y PRs) · sin topics · rama `main` · 2.497 KB de repositorio · posición 4 en Trendshift · previews macOS y Windows sin firmar (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la tabla comparativa con OpenSky y Freefall y la parte de robot antes de instalar una preview sin firma.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:jd-opensource/AnyDive",
+          "rel": "implements",
+          "dst": "concept:desktop-computer-use",
+          "primera_mencion": "2026-10-31"
+        },
+        {
+          "src": "repo:jd-opensource/AnyDive",
+          "rel": "competes_with",
+          "dst": "repo:saadkamal/opensky",
+          "primera_mencion": "2026-12-16"
+        },
+        {
+          "src": "repo:jd-opensource/AnyDive",
+          "rel": "extends",
+          "dst": "concept:robot-use-agent",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jd-opensource-anydive",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "microsoft/Agensh",
+      "url": "https://github.com/microsoft/Agensh",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "arnés multiagente auto-organizado de Microsoft que escala, según su propio README, hasta 1.024 agentes: los trabajadores recogen contexto, reclaman subtareas, actúan, verifican resultados y fusionan avances de forma asíncrona, sin jefe central. La infraestructura no es propia: Gitea hace de espacio de trabajo compartido, Mattermost de mensajería y el contexto compartido se adapta del de DeLM. Acepta Copilot, Codex, Claude Code y Pi como agente individual por debajo. El README publica los resultados sobre las cinco tareas más duras de ProgramBench (reconstruir programas a partir de observaciones de comportamiento y documentación, seis horas de presupuesto y sin internet) y la nota de la versión 1.5 mide la mejora en la frontera coste-rendimiento con Claude Opus 5.5 y GPT 6.1 Sol, comparando un agente con un equipo de 16.",
+        "por_que_importa": "Es la referencia con método que le faltaba a la conversación sobre enjambres: un arnés de Microsoft que, según su README, escala hasta 1.024 agentes sin jefe central y compara un agente con un equipo de 16 en coste-rendimiento. Lo aprovechable para escribir sobre orquestación, y comparable con los orquestadores del grafo que seguimos, es el diseño de la coordinación: los trabajadores reclaman subtareas y fusionan avances sobre infraestructura que ya existe (Gitea como espacio de trabajo, Mattermost como mensajería), no un planificador que lo sepa todo. El dato incómodo: el README reconoce que la coordinación entre iguales y los roles especializados surgen como efecto de escalar.",
+        "madurez_senales": "1.306 estrellas · 154 forks · Python · creado 2026-08-27 · último push 2026-12-15 · MIT · 7 abiertas (incidencias y PRs) · sin topics · rama `main` · 38.992 KB de repositorio · release v1.5 el 2026-12-15 · preprint en arXiv `2609.26781` · página del proyecto en aka.ms/Agensh (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — leer el bucle de cooperación y el guion de reproducción: es el arnés multiagente con método publicado más completo que ha pasado por este boletín.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:microsoft/Agensh",
+          "rel": "implements",
+          "dst": "concept:multi-agent-self-organized",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:microsoft/Agensh",
+          "rel": "uses",
+          "dst": "tool:gitea",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:microsoft/Agensh",
+          "rel": "uses",
+          "dst": "tool:mattermost",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "microsoft-agensh",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "HiveForensics-AI/knolo-core",
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "librería y CLI (`@knolo/core` en npm, versión 6.2.6) para empaquetar una base de conocimiento en un archivo portable: la «Knowledge Image» en formato V5, con codificación determinista, raíces SHA-256 separadas por dominio, secciones acotadas e historial de commits, de modo que otro agente monta el archivo en su máquina, lo comprueba contra un pin y consulta lo que quiera con un recibo que se queda en local. La versión 6 añade KAR, recuperación determinista de un conjunto mínimo de evidencia sobre un grafo de evidencia, con estados explícitos de requisitos cumplidos o no cumplidos. No llama a ningún modelo, no usa base de datos vectorial y el modelo lo pone el anfitrión; trae adaptadores para LangChain y LlamaIndex, servidor MCP y paquetes en Rust y Python.",
+        "por_que_importa": "Es la versión dura del «conocimiento como activo inspeccionable» que defendía `tencentmusic/modus` con Markdown, cubierto el 2026-12-17, y enlaza con la idea de grafo de conocimiento con evidencia que ya tocamos el 2026-10-08 y con MCP, presente desde el 2026-09-21. Aquí el artefacto se fija por digest, se verifica entre agentes y el recibo local separa «la consulta devolvió esto» de «esto es verdad»: da para un artículo entero sobre memoria compartida sin servidor. Letra pequeña: caos de versiones y paquetes (CLI, core, Python y Rust con números distintos) y 936 incidencias abiertas, en su mayoría PR, que el README enumera una a una.",
+        "madurez_senales": "232 estrellas · 208 forks · JavaScript · creado 2025-08-24 · último push 2026-12-17 · Apache-2.0 · 936 abiertas (incidencias y PRs, en su mayoría PR) · topics: `agent-skills`, `ai-agents`, `mcp`, `model-context-protocol`, `multi-agent-systems`, `provenance`, `rag`, `retrieval-engineering`, `verifiable-ai` · rama `main` · 5.642 KB de repositorio · `@knolo/core` 6.2.6 en npm · +7 hoy en Trending (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la guía de KAR y el ejemplo de dos agentes compartiendo conocimiento; antes de adoptarlo, revisar qué licencia cubre cada paquete publicado.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:HiveForensics-AI/knolo-core",
+          "rel": "implements",
+          "dst": "concept:knowledge-graph-with-evidence",
+          "primera_mencion": "2026-10-08"
+        },
+        {
+          "src": "repo:HiveForensics-AI/knolo-core",
+          "rel": "integrates",
+          "dst": "protocol:mcp",
+          "primera_mencion": "2026-09-21"
+        },
+        {
+          "src": "repo:HiveForensics-AI/knolo-core",
+          "rel": "competes_with",
+          "dst": "repo:tencentmusic/modus",
+          "primera_mencion": "2026-12-17"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hiveforensics-ai-knolo-core",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "facebookincubator/origami-oss",
+      "url": "https://github.com/facebookincubator/origami-oss",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "código fuente de Origami Studio, el editor de prototipos interactivos para macOS de Meta: se coloca una interfaz en el lienzo, se conectan gestos, lógica y animación en un editor de parches, y el motor evalúa el grafo en cada fotograma y lo dibuja en vivo. El repositorio incluye el editor de macOS, el renderizador Core Animation, el motor C++ multiplataforma y Origami Viewer, la app de iOS que reproduce prototipos en un iPhone o iPad y los espeja desde Studio. Se compila con `./build.sh --build`, que descarga dependencias fijadas (alrededor de 1 GB), CMake, Ninja y XcodeGen dentro del propio repositorio y tarda unos 15 minutos en un Mac de la serie M; no pide cuenta de desarrollador de Apple y firma de forma ad hoc.",
+        "por_que_importa": "Vale por dos vías: las herramientas de diseño que se versionan y se compilan como cualquier otro software, y el contrapunto a las piezas de «del diseño al código» y sistemas de diseño que tocamos el 2026-12-01 y el 2026-12-03, porque aquí el prototipo se queda en el editor, se evalúa por fotogramas y se puede mirar por dentro. Por pedir, no pide nada raro: sin Homebrew, sin instalar nada a nivel de sistema y con la revisión de cada dependencia listada en `ThirdParty/README.md`. La letra pequeña: pide macOS con Apple silicon y Xcode reciente, no es una pieza de IA y su público natural no es el lector de agentes.",
+        "madurez_senales": "247 estrellas · 20 forks · Objective-C++ · creado 2026-12-16 · último push 2026-12-16 · Apache-2.0 · 0 abiertas · sin topics · rama `main` · 156.716 KB de repositorio · posición 24 en Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**vigilar** — ver si aceptan contribuciones externas en las primeras semanas; para probarlo hace falta un Mac.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:facebookincubator/origami-oss",
+          "rel": "implements",
+          "dst": "concept:node-based-prototyping",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:facebookincubator/origami-oss",
+          "rel": "relevant_to",
+          "dst": "concept:design-to-code",
+          "primera_mencion": "2026-12-01"
+        },
+        {
+          "src": "repo:facebookincubator/origami-oss",
+          "rel": "relevant_to",
+          "dst": "concept:design-systems",
+          "primera_mencion": "2026-12-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "facebookincubator-origami-oss",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "A7s-AI/a7s-builder",
+      "url": "https://github.com/A7s-AI/a7s-builder",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(458 estrellas, último push 2026-12-18, TypeScript) — guía `start.md` y plantilla para levantar un producto sobre Cloudflare Workers, D1 y R2 con el agente que ya usas; los 192 forks sobre 458 estrellas y el tono de lanzamiento piden distancia — señales: https://github.com/A7s-AI/a7s-builder",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/A7s-AI/a7s-builder",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "a7s-ai-a7s-builder",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "mikubaka88/CCFA-Skills",
+      "url": "https://github.com/mikubaka88/CCFA-Skills",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(5.172 estrellas, último push 2026-12-13, TeX) — familia de skills para montar el relato de un artículo de conferencia CCF-A, con chino como idioma principal y versión en inglés: criterio de escritura académica convertido en receta para el agente — señales: https://github.com/mikubaka88/CCFA-Skills",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/mikubaka88/CCFA-Skills",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "mikubaka88-ccfa-skills",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "51bodila/101-percent-of-astra-6.3",
+      "url": "https://github.com/51bodila/101-percent-of-astra-6.3",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(460 estrellas, último push 2026-12-18, PowerShell) — 16 skills, un bloque de reglas para AGENTS.md y un perfil de Codex, con cada regla enlazada a su fuente y el instalador probado en integración continua; el «101 %» del nombre y los emojis delatan la promesa comercial — señales: https://github.com/51bodila/101-percent-of-astra-6.3",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/51bodila/101-percent-of-astra-6.3",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "51bodila-101-percent-of-astra-6-3",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "zlab-princeton-internal/figure-guide",
+      "url": "https://github.com/zlab-princeton-internal/figure-guide",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(929 estrellas, último push 2026-12-16, sin lenguaje detectado) — guía hermana de `writing-guide` (ayer en el radar) sobre figuras y tablas de artículos: Arial para todo el texto, leyendas desarrolladas y revisión del PDF al 100 %; el repositorio no declara licencia — señales: https://github.com/zlab-princeton-internal/figure-guide",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/zlab-princeton-internal/figure-guide",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zlab-princeton-internal-figure-guide",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "FortoGraphy/prism-download-manager",
+      "url": "https://github.com/FortoGraphy/prism-download-manager",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(5.510 estrellas, último push 2026-12-18, Rust) — gestor de descargas escrito con Tauri, alternativa a IDM con hasta 32 conexiones, torrents, extensión de navegador y reanudación tras caída; sin IA ni agentes, pero es el mayor empujón de Rust del día — señales: https://github.com/FortoGraphy/prism-download-manager",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/FortoGraphy/prism-download-manager",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "fortography-prism-download-manager",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "openai/community-plugins",
+      "url": "https://github.com/openai/community-plugins",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(68 estrellas, último push 2026-12-18, JavaScript) — mercado público de plugins de Codex en un repositorio: cada plugin trae manifiesto, guía, pruebas y licencia, y el README aclara que el directorio oficial se revisa aparte; acompaña a `openai/plugins` en la misma jornada — señales: https://github.com/openai/community-plugins",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/openai/community-plugins",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "openai-community-plugins",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "Wan-Video/Wan2.1",
+      "url": "https://github.com/Wan-Video/Wan2.1",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(17.734 estrellas, último push 2026-03-05, Python) — modelo de vídeo que vuelve a Trending sin novedad; su último empuje es de marzo — señales: https://github.com/Wan-Video/Wan2.1",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Wan-Video/Wan2.1",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "wan-video-wan2-1",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "maboloshi/github-chinese",
+      "url": "https://github.com/maboloshi/github-chinese",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(41.303 estrellas, último push 2026-12-17, JavaScript) — extensión de navegador que traduce la interfaz de GitHub al chino, en la rama `gh-pages`; nada que ver con agentes — señales: https://github.com/maboloshi/github-chinese",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/maboloshi/github-chinese",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "maboloshi-github-chinese",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 12,
+    "items_hallazgo_principal": 4,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "12/12 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "4/4 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}

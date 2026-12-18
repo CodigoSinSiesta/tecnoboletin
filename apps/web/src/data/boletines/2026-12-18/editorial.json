@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "date": "2026-12-18",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "AnyDive pone robots y escritorio bajo la misma voz",
+  "posicionamiento": "La pregunta ya no es si el agente controla la máquina, sino quién puede interrumpirlo y qué queda hecho: AnyDive admite parar a mitad de una acción, Agensh reparte la coordinación entre iguales y knolo-core fija el conocimiento en un archivo verificable.",
+  "convergencia_stack_css": "knolo-core es lo más cercano al stack local-first: conocimiento empaquetado en un archivo portable, verificado por digest y consultable sin servidor. Agensh monta la coordinación sobre Gitea y Mattermost en vez de un planificador propio.",
+  "cruzado_grafo": "Se estrenan cinco nodos, todos de Agensh y AnyDive: multi-agent-self-organized, gitea, mattermost, robot-use-agent y node-based-prototyping. Lo demás es reentrada fechada: desktop-computer-use (2026-10-31), knowledge-graph-with-evidence (2026-10-08) y MCP (2026-09-21).",
+  "tendencias_5_boletines": "Tercer día con la misma pregunta: quién aprueba cada paso. El 16 eran los permisos en configuración y la auditoría diaria; el 17, dónde se sienta el agente y el cero asistente integrado de ardia. La interrupción de AnyDive y el enjambre sin jefe de Agensh son esa discusión un piso más abajo.",
+  "alertas": [
+    "AnyDive con proveedor en la nube envía instrucciones, capturas y audio cuando la voz está activa.",
+    "Los 1.024 agentes de Agensh son claim del README: la coordinación y los roles surgen al escalar, no de un diseño previo.",
+    "knolo-core arrastra caos de versiones (CLI, core, Python y Rust con números distintos) y 936 incidencias abiertas, en su mayoría PR.",
+    "Origami Studio pide macOS con Apple silicon y Xcode reciente, y no es una pieza de IA: su público natural no es el lector de agentes."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 2,
+      "razon": "La Knowledge Image verificable por digest y con recibo local es el argumento más reutilizable del día para un artículo sobre memoria compartida sin servidor."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 1,
+      "razon": "El diseño de coordinación sin orquestador central sobre Gitea y Mattermost da material concreto para escribir de orquestación, con paper y guía de reproducción."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 0,
+      "razon": "Cuarto actor del cluster CUA en tres días y primero que mete robots en la conversación; conviene ver tracción real más allá de su puesto 4."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 3,
+      "razon": "Es el contrapunto útil al discurso de diseño-a-código, pero su requisito de macOS con Apple silicon limita cuánto se puede probar en este stack."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}
