@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "date": "2026-12-19",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "Anthropic verifica hasta los bytes del ejecutable con Rattle",
+  "posicionamiento": "La garantía se muda del revisor al compilador: Rattle exige contratos requires/ensures hasta el binario y tla-ts convierte un archivo TypeScript en un modelo comprobable con un comando. El resto del día repite la maniobra en el control del ordenador, donde NOCA y useagent diseñan la aprobación antes que la demo.",
+  "convergencia_stack_css": "El stack local-first entra por dos flancos: anarlog guarda notas y transcripciones en SQLite, transcribe en local y admite Ollama, y la skill de optimización de inferencia vuelve medible el ajuste de un servidor LLM local. AgentTeams suma a Hermes como runtime de trabajador soportado.",
+  "cruzado_grafo": "Estrenan nodo la verificación de sistemas, el laboratorio de computer use seguro, la sala Matrix, el bloc de notas local y el hill-climbing de servidores. Se refuerzan Rust verificado (2026-12-09), TLA+ (2026-11-29), AnyDive y Agensh (2026-12-18) y Hermes como runtime (2026-10-11).",
+  "tendencias_5_boletines": "Encaja con el 2026-12-18: donde AnyDive y Agensh discutían quién interrumpe al agente, NOCA y useagent convierten la aprobación en diseño y producto. La pregunta del 2026-12-17 sobre dónde se sienta el agente se responde hoy con máquina aislada y gateway que custodia las claves.",
+  "alertas": [
+    "tla-ts usa un MIT con cláusula añadida que pide permiso escrito para entrenar modelos y ofrecerlo como servicio; la API declara NOASSERTION.",
+    "useagent es AGPL-3.0: condiciona ofrecerlo como servicio.",
+    "Rattle es vista previa, sin auditoría ni contribuciones, solo x86-64 Linux, y el arranque se fía de AnTT y Rust.",
+    "AgentTeams entra con curl | bash, 298 incidencias abiertas y catálogo de skills de terceros que el README pide revisar.",
+    "Las cifras de la skill de inferencia y de anarlog son del autor y dependen de kernels o hardware propios (Intel, Apple Silicon).",
+    "NOCA es kit de investigación con método de evaluación, no una demo comercial."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "La arquitectura de pruebas de extremo a extremo con base fiable pequeña y la separación de lo demostrado y lo supuesto es material para pieza; Rattle aún no tiene auditoría."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 4,
+      "razon": "Es una skill que encapsula método con arnés de medida (bench.py, ceiling.py), no un recetario; encaja con el stack local-first y la línea de agent skills."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 5,
+      "razon": "GPUI sosteniendo una app real con cifras frente a Tauri, y notas de reunión sin bot con datos locales: decisión de producto y arquitectura en una pieza."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 3,
+      "razon": "Contrapunto directo a Agensh y cita a Hermes como runtime soportado; conviene seguir su tracción antes de darle espacio."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 1,
+      "razon": "El puente TypeScript a TLA+ es útil para agentes, pero la licencia añadida desaconseja adoptarlo como dependencia sin leerla."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

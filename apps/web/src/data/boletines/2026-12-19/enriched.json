@@ -1,0 +1,558 @@
+{
+  "version": 2,
+  "date": "2026-12-19",
+  "boletin_origen": "2026-12-19-trending.md",
+  "resumen_ejecutivo": "- Anthropic abre el día con `anthropics/rattle`, un lenguaje de tipos dependientes que verifica programas hasta los bytes del ejecutable y suma 13.197 estrellas en sus dos primeros días de vida.\n- La verificación formal baja de la teoría a la herramienta diaria con `aidenybai/tla-ts`, mientras NVIDIA entra en el cluster de control del ordenador con `NVIDIA/NOCA`, un laboratorio de computer use aislado y con aprobaciones.\n- `agentscope-ai/AgentTeams` plantea el contrapunto a `microsoft/Agensh` con salas Matrix y un jefe central, y `fastrepl/anarlog` enseña a GPUI funcionando en una app real; el resto del día es infraestructura, vídeo y una colisión de nombres con Skydive.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 70 repositorios únicos), GitHub API (16 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "anthropics/rattle",
+      "url": "https://github.com/anthropics/rattle",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "lenguaje con sintaxis y biblioteca inspiradas en Rust y con tipos dependientes. Las funciones llevan contratos `requires` y `ensures` escritos en AnTT, un asistente de pruebas de teoría de tipos cúbica que vive en el mismo repositorio; el compilador baja del MIR a un ejecutable de x86-64 Linux mediante un backend verificado, que se arranca desde AnTT. El repositorio incluye además un modelo del procesador x86 y de Linux ejecutable en Lean, que arranca Linux desde el reinicio hasta una shell; los ejemplos publicados son un compilador verificado de un lenguaje de expresiones, una zlib verificada y un trazador de rayos. Trae dos skills en formato Agent Skills para trabajar con el lenguaje desde un agente. El propio README lo declara vista previa de investigación, sin auditoría de seguridad, sin mantenimiento y sin aceptar contribuciones, solo para x86-64 Linux, y enumera sus agujeros conocidos y su base de confianza.",
+        "por_que_importa": "Es el argumento más sólido hasta ahora para la tesis de que, cuando los modelos escriben el grueso del código, la garantía tiene que estar en el compilador y no en la revisión. Ya cubrimos la verificación formal de Rust el 2026-12-09 y Lean el 2026-10-07; esto los junta en un lenguaje con contratos requires/ensures y un modelo de x86 y Linux ejecutable en Lean. Lo aprovechable es doble: la arquitectura de pruebas de extremo a extremo con base fiable pequeña, y la honestidad al separar lo demostrado de lo supuesto (el arranque se fía de AnTT y Rust). Letra pequeña: vista previa, sin auditoría ni contribuciones, solo x86-64 Linux.",
+        "madurez_senales": "13.197 estrellas · 771 forks · Rust · creado 2026-12-17 · último push 2026-12-17 · Apache-2.0 · 114 abiertas (incidencias y PRs) · sin topics · rama `main` · 151.161 KB de repositorio · posición 1 en Trendshift · vista previa de investigación sin auditoría de seguridad y sin aceptar contribuciones (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el modelo de amenazas y el README de AnTT antes de repetir lo de «verificado hasta los bytes»: el texto enumera los agujeros y lo que queda fuera de las pruebas.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:anthropics/rattle",
+          "rel": "implements",
+          "dst": "concept:verified-systems-language",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:anthropics/rattle",
+          "rel": "extends",
+          "dst": "concept:rust-formal-verification",
+          "primera_mencion": "2026-12-09"
+        },
+        {
+          "src": "repo:anthropics/rattle",
+          "rel": "uses",
+          "dst": "tool:lean",
+          "primera_mencion": "2026-10-07"
+        },
+        {
+          "src": "repo:anthropics/rattle",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skills",
+          "primera_mencion": "2026-10-22"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "anthropics-rattle",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "aidenybai/tla-ts",
+      "url": "https://github.com/aidenybai/tla-ts",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "transpilador que convierte TypeScript y JavaScript en TLA+ y comprueba el resultado con una reimplementación en TypeScript de TLC y TLAPM que el README cifra en el doble de velocidad. Con `npx tla contador.ts` se transpila el archivo, se ejecuta el comprobador de modelos y se devuelven las violaciones con los pasos que las provocan, como una función exportada que falla tras tres incrementos; también acepta especificaciones TLA+ y módulos con pruebas, con propiedades temporales anotadas. La documentación incluye un `llms.txt` y un prompt listo para que un agente de código haga la verificación y pregunte antes de cambiar nada. Cuidado con la licencia: la API declara NOASSERTION porque el `LICENSE` es MIT con una cláusula añadida que exige permiso escrito para entrenar modelos y para ofrecerlo como servicio gestionado.",
+        "por_que_importa": "Frente a Rattle, que exige un lenguaje nuevo, esto acerca la verificación de modelos al repositorio que ya existe y la vuelve un comando que un agente puede invocar: `npx tla contador.ts` transpila a TLA+, ejecuta el comprobador y devuelve la violación con sus pasos. Ya habíamos cubierto el comprobador nativo de TLA+ el 2026-11-29; aquí la novedad es el puente desde TypeScript. Advertencia práctica: quien lo adopte como dependencia debe leer la licencia, un MIT con cláusula añadida que pide permiso escrito para entrenar modelos y para ofrecerlo como servicio gestionado; la API la declara NOASSERTION.",
+        "madurez_senales": "839 estrellas · 27 forks · TLA · creado 2026-10-26 · último push 2026-12-19 · licencia: MIT con cláusula adicional que exige permiso escrito para entrenamiento de modelos y para servicio gestionado (la API declara NOASSERTION) · 85 abiertas (incidencias y PRs) · topics: `formal-verification`, `tlaplus`, `typescript` · rama `main` · 207.926 KB de repositorio · posición 16 en Trendshift (verificado vía GitHub API; README en `main`; cláusula leída en `LICENSE`).",
+        "accion_sugerida": "**probar** — `npx tla` sobre un contador o un reductor propio da la medida sin instalar el ecosistema; la cláusula extra descarta adoptarlo como dependencia de producción.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:aidenybai/tla-ts",
+          "rel": "implements",
+          "dst": "concept:tla-plus-native-checker",
+          "primera_mencion": "2026-11-29"
+        },
+        {
+          "src": "repo:aidenybai/tla-ts",
+          "rel": "uses",
+          "dst": "tool:tlaplus",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:aidenybai/tla-ts",
+          "rel": "relevant_to",
+          "dst": "repo:anthropics/rattle",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "aidenybai-tla-ts",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "kit experimental para investigar el uso seguro del ordenador por agentes a través de aplicaciones de escritorio, navegador y terminal. El CLI, escrito en Go, crea una VM objetivo (con Multipass o por SSH) y un sandbox OpenShell escrito en Python sobre Pydantic AI para el agente; el agente habla con los servicios HTTPS de la VM para mover ratón, navegador y terminal, y un enrutador del CLI mantiene las credenciales del proveedor fuera del sandbox. Los papeles están separados en planificador, ejecutores y evaluador, con aprobaciones de herramientas e intervención durante la tarea; el ejemplo de portada son ocho VMs, ocho sandboxes y ocho tareas en paralelo desde un terminal. Incluye whitepaper en vista previa, el blog de NVIDIA sobre cinco controles y demos sobre OSWorld 2.1, con trazas de una ejecución real de acceso restringido. No empaqueta pesos de modelo.",
+        "por_que_importa": "NVIDIA entra en el control del ordenador por agentes con la pregunta que casi nadie sistematiza: cómo separar la máquina objetivo del sandbox del agente y dónde quedan las credenciales. Ya cubrimos el control de escritorio el 2026-10-31 y el sandbox de agentes el 2026-09-09; lo aprovechable aquí es el reparto en planificador, ejecutores y evaluador, con las aprobaciones de herramientas como objeto de estudio. El contraste es con AnyDive, cubierto el 2026-12-18: lo publicado es diseño del aislamiento y método de evaluación, no una demo comercial.",
+        "madurez_senales": "292 estrellas · 33 forks · Python · creado 2026-07-21 · último push 2026-12-18 · Apache-2.0 · 11 abiertas (incidencias y PRs) · sin topics · rama `main` · 94.910 KB de repositorio · posición 6 en Trendshift · CLI en Go e imagen del agente en `ghcr.io/nvidia/noca` (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el whitepaper y la sección de aprobaciones antes de compararlo con AnyDive, OpenSky o Freefall: merece la lectura aunque no se ejecute.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:NVIDIA/NOCA",
+          "rel": "implements",
+          "dst": "concept:secure-computer-use-lab",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:NVIDIA/NOCA",
+          "rel": "extends",
+          "dst": "concept:desktop-computer-use",
+          "primera_mencion": "2026-10-31"
+        },
+        {
+          "src": "repo:NVIDIA/NOCA",
+          "rel": "relevant_to",
+          "dst": "concept:agent-sandbox",
+          "primera_mencion": "2026-09-09"
+        },
+        {
+          "src": "repo:NVIDIA/NOCA",
+          "rel": "relevant_to",
+          "dst": "repo:jd-opensource/AnyDive",
+          "primera_mencion": "2026-12-18"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nvidia-noca",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "agentscope-ai/AgentTeams",
+      "url": "https://github.com/agentscope-ai/AgentTeams",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "plataforma de runtime multiagente con arquitectura de jefe y trabajadores: un Manager reparte tareas entre Workers de motores distintos (OpenClaw, QwenPaw, Hermes y un DeepSeek Harness experimental) dentro de la misma sala de Matrix. Usa Tuwunel como servidor y Element como cliente de mensajería, MinIO como sistema de archivos compartido y un gateway Higress que retiene las credenciales reales para que los trabajadores solo manejen tokens de consumidor. La versión 1.3.0 del 2026-12-18 añade la posibilidad de dar instrucciones nuevas a un agente o pararlo mientras los demás siguen trabajando, y de repetir solo el paso afectado y sus dependientes. Se instala con un comando (`curl | bash`) que levanta los servicios locales y un dashboard, y también trae apps nativas en vista previa.",
+        "por_que_importa": "Es el contrapunto directo del enjambre sin jefe de `microsoft/Agensh`, que cubrimos el 2026-12-18: aquí hay manager central, salas de Matrix como interfaz de auditoría y separación explícita de credenciales pensada para empresa, con un gateway que retiene las claves reales. Para Código Sin Siesta el gancho es concreto: Hermes aparece como runtime de trabajador soportado, algo que ya seguimos el 2026-10-11, así que la comparación con Agensh se puede hacer desde dentro de casa. Letra pequeña: instalación por `curl | bash`, 298 incidencias abiertas y un catálogo de skills de terceros que el README pide revisar.",
+        "madurez_senales": "6.362 estrellas · 790 forks · Go · creado 2026-02-21 · último push 2026-12-19 · Apache-2.0 · 298 abiertas (incidencias y PRs) · topics: `agent-teams`, `openclaw` · rama `main` · 35.718 KB de repositorio · release v1.3.0 el 2026-12-18 · +12 hoy en Trending (Go) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — mirar cómo aísla las credenciales y cómo trata al trabajador Hermes: es la alternativa con manager central al enjambre de Agensh.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:agentscope-ai/AgentTeams",
+          "rel": "implements",
+          "dst": "concept:matrix-room-collaboration",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:agentscope-ai/AgentTeams",
+          "rel": "uses",
+          "dst": "tool:matrix",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:agentscope-ai/AgentTeams",
+          "rel": "uses",
+          "dst": "runtime:hermes",
+          "primera_mencion": "2026-10-11"
+        },
+        {
+          "src": "repo:agentscope-ai/AgentTeams",
+          "rel": "competes_with",
+          "dst": "repo:microsoft/Agensh",
+          "primera_mencion": "2026-12-18"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "agentscope-ai-agentteams",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "sybil-solutions/inference-optimisation-skill",
+      "url": "https://github.com/sybil-solutions/inference-optimisation-skill",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "skill de agente en formato SKILL.md, válida para Claude Code y otros, que convierte la optimización de un servidor LLM local en un bucle reproducible: calcular primero el techo teórico con ancho de banda y FLOPs, cambiar una palanca cada vez, medir contra controles intercalados y en mediana, pasar una puerta de recuperación en contexto largo y publicar solo una compilación limpia fijada. Incluye referencias de techos, metodología, palancas y trampas por motor y hardware, y un arnés en Python estándar y bash con `bench.py`, `ceiling.py`, `queue.sh` y `mem.sh`. El repositorio pesa 23 KB porque no trae modelos ni código del servidor: es procedimiento y herramienta de medida. Los resultados que enumera van de un Arc B390 a cuatro H200.",
+        "por_que_importa": "Es la mejor muestra reciente de una skill que encapsula un método de ingeniería con su arnés de medida (`bench.py`, `ceiling.py`), no un recetario de banderas. La disciplina que enseña es transferible: calcular el techo teórico antes de tocar nada, cambiar una palanca cada vez, medir contra controles intercalados y pasar una puerta de recuperación en contexto largo. Enlaza con las agent skills que cubrimos el 2026-09-08 y con los servidores de inferencia del 2026-12-02. Leer la tabla con distancia: los números son del autor y algunos dependen de kernels propios sobre hardware Intel.",
+        "madurez_senales": "3.608 estrellas · 340 forks · Python · creado 2026-11-16 · último push 2026-12-04 · MIT · 40 abiertas (incidencias y PRs) · topics: `agent-skill`, `benchmarking`, `claude-code`, `inference`, `llm`, `speculative-decoding` · rama `main` · 23 KB de repositorio · posición 10 en Trendshift · tabla de resultados con Arc B390, Arc Pro B70, RTX 3090 y 4× H200 (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — ejecutar `ceiling.py` y `bench.py` contra un servidor local compatible con OpenAI: el arnés se replica sin GPU de gama alta.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:sybil-solutions/inference-optimisation-skill",
+          "rel": "implements",
+          "dst": "concept:llm-serving-hill-climbing",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:sybil-solutions/inference-optimisation-skill",
+          "rel": "extends",
+          "dst": "concept:agent-skill",
+          "primera_mencion": "2026-09-08"
+        },
+        {
+          "src": "repo:sybil-solutions/inference-optimisation-skill",
+          "rel": "relevant_to",
+          "dst": "concept:llm-inference-server",
+          "primera_mencion": "2026-12-02"
+        },
+        {
+          "src": "repo:sybil-solutions/inference-optimisation-skill",
+          "rel": "relevant_to",
+          "dst": "problem:cross-hardware-llm-serving",
+          "primera_mencion": "2026-09-11"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sybil-solutions-inference-optimisation-s",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "bloc de notas con IA para reuniones, alternativa abierta a Granola y Otter: escucha el audio del equipo en lugar de meter un bot en la llamada, transcribe en el dispositivo (en vivo en Mac con Apple Silicon o por lotes con Whisper en el resto) y guarda notas, transcripciones y grabaciones en SQLite y archivos locales, con exportación a Markdown. La versión 2.0 reescribió la interfaz con GPUI en lugar de Tauri y el README mide el efecto en macOS: arranque en frío con 5.000 notas de 4.404,8 ms a 248,7 ms y memoria en reposo de 985,1 MiB a 52,2 MiB. Acepta modelo local con Ollama o LM Studio, o clave propia; la nube, la sincronización y el uso compartido son opcionales, de pago y alojados en Estados Unidos.",
+        "por_que_importa": "Es el ejemplo más claro de GPUI saliendo de su propio kit para sostener una app de escritorio real: la v2.0 reescribe la interfaz con GPUI y mide el efecto en macOS, de 4.404,8 ms a 248,7 ms en arranque en frío y de 985,1 MiB a 52,2 MiB en reposo, frente a Tauri. Ya habíamos tocado GPUI el 2026-08-12; aquí hay cifras concretas como argumento arquitectónico. La decisión de producto da para pieza: notas de reunión sin bot en la llamada, datos en local y modelo a elección, con la letra pequeña de que la transcripción en vivo solo está en Apple Silicon y no reclama SOC 2, ISO ni HIPAA.",
+        "madurez_senales": "10.723 estrellas · 890 forks · Rust · creado 2024-12-09 · último push 2026-12-19 · MIT · 28 abiertas (incidencias y PRs) · topics: `ai-notetaker`, `byok`, `gpui`, `local-first`, `mcp`, `meeting-notes`, `notetaking`, `open-source`, `privacy`, `rust`, `sqlite`, `typescript`, `whisper` · rama `main` · 964.003 KB de repositorio · posición 12 en Trendshift · +24 hoy en Trending (portada y Rust) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la sección «Qué corre dónde» y la tabla de arranque y memoria de GPUI son lo aprovechable, incluso sin usar la app.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:fastrepl/anarlog",
+          "rel": "implements",
+          "dst": "concept:local-meeting-notetaker",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:fastrepl/anarlog",
+          "rel": "uses",
+          "dst": "framework:gpui",
+          "primera_mencion": "2026-08-12"
+        },
+        {
+          "src": "repo:fastrepl/anarlog",
+          "rel": "relevant_to",
+          "dst": "concept:local-first-ai",
+          "primera_mencion": "2026-09-03"
+        },
+        {
+          "src": "repo:fastrepl/anarlog",
+          "rel": "relevant_to",
+          "dst": "tool:ollama",
+          "primera_mencion": "2026-10-23"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "fastrepl-anarlog",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "useagenthq/useagent",
+      "url": "https://github.com/useagenthq/useagent",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "alternativa abierta a Devin que se puede autoalojar: cada hilo recibe un ordenador Linux aislado con terminal, navegador y repositorios, el trabajo entra desde la web, Slack, el correo, la API o una rutina programada y devuelve peticiones de cambios. Los pasos con riesgo esperan una tarjeta de aprobación y se pueden rechazar con motivo; también tiene bots con reglas fijas y artefactos (hojas de cálculo, PDF, documentos) guardados junto al hilo que los produjo. Soporta Claude Code, Codex, OpenCode y Pi como motores; en autoalojado, Postgres registra cada paso y un gateway custodia las claves de los proveedores.",
+        "por_que_importa": "Empaqueta el modelo de «compañero con su propio ordenador en la nube» de forma autoalojable y agnóstica de motor, incluido Pi. La comparación en Código Sin Siesta es con `stablyai/orca`, que cubrimos el 2026-07-16, y con los bancos de pruebas tipo NOCA: aquí hay aprobaciones de producto (tarjetas que se pueden rechazar con motivo) y no solo de investigación, con Postgres registrando cada paso y un gateway que custodia las claves. Licencia AGPL-3.0: condiciona ofrecerlo como servicio.",
+        "madurez_senales": "657 estrellas · 92 forks · TypeScript · creado 2026-08-29 · último push 2026-12-18 · AGPL-3.0 · 134 abiertas (incidencias y PRs) · topics: `agents`, `ai-agents`, `ai-coworker`, `ai-teammates`, `claude-code`, `codex`, `coding-agent`, `computer-use`, `devin-alternative`, `mcp`, `opencode`, `sandbox`, `self-hosted`, `slack-bot` · rama `main` · 57.183 KB de repositorio · posición 14 en Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — el despliegue con Docker Compose y la figura del gateway con Postgres son el detalle que lo separa de un envoltorio de CLI.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:useagenthq/useagent",
+          "rel": "implements",
+          "dst": "concept:self-hosted-cloud-computer",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:useagenthq/useagent",
+          "rel": "extends",
+          "dst": "concept:multi-agent-self-hosted",
+          "primera_mencion": "2026-09-15"
+        },
+        {
+          "src": "repo:useagenthq/useagent",
+          "rel": "competes_with",
+          "dst": "repo:stablyai/orca",
+          "primera_mencion": "2026-07-16"
+        },
+        {
+          "src": "repo:useagenthq/useagent",
+          "rel": "uses",
+          "dst": "tool:claude-code",
+          "primera_mencion": "2026-09-15"
+        },
+        {
+          "src": "repo:useagenthq/useagent",
+          "rel": "relevant_to",
+          "dst": "concept:agent-sandbox",
+          "primera_mencion": "2026-09-09"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "useagenthq-useagent",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "openhackai/OpenHack",
+      "url": "https://github.com/openhackai/OpenHack",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.707 estrellas, último push 2026-12-19, TypeScript) — escáner de seguridad local: en código fuente asigna revisiones por foco y somete cada candidato a crítica y a prueba de concepto, y en pentest ejecuta la app web en Docker y hace que un agente aparte reproduzca cada hallazgo; instalador con SHA-256 y panel en `127.0.0.1:6969` — señales: https://github.com/openhackai/OpenHack",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/openhackai/OpenHack",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "openhackai-openhack",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "jonathanmuller/NoModem",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(3.155 estrellas, último push 2026-12-17, C) — convierte la radio Wi-Fi de un ESP32-S3 en módem LTE con pila de srsRAN y SoftSIM, sin chip módem ni tarjeta SIM; el escáner de celdas solo recibe y la transmisión se limita al laboratorio — señales: https://github.com/jonathanmuller/NoModem",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/jonathanmuller/NoModem",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jonathanmuller-nomodem",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "digitalsamba/agent-video-toolkit",
+      "url": "https://github.com/digitalsamba/agent-video-toolkit",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(3.084 estrellas, último push 2026-12-19, Python) — taller de vídeo para agentes de código, antes Claude Code Video Toolkit, con plantillas, skills y herramientas de guion, voz, música, clips y render sobre modelos abiertos en GPU propia — señales: https://github.com/digitalsamba/agent-video-toolkit",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/digitalsamba/agent-video-toolkit",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "digitalsamba-agent-video-toolkit",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "Kilo-Org/kilocode",
+      "url": "https://github.com/Kilo-Org/kilocode",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(28.342 estrellas, último push 2026-12-19, TypeScript) — plataforma de ingeniería agéntica con extensión de VS Code, JetBrains y CLI; vuelve a Trending con más de mil incidencias abiertas y un monorepo enorme — señales: https://github.com/Kilo-Org/kilocode",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Kilo-Org/kilocode",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "kilo-org-kilocode",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "unitycatalog/unitycatalog",
+      "url": "https://github.com/unitycatalog/unitycatalog",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.133 estrellas, último push 2026-12-19, Java) — catálogo abierto multimodal para datos e IA, compatible con Iceberg, Delta Lake y catálogo REST; es el mayor empujón de Java del día en portada — señales: https://github.com/unitycatalog/unitycatalog",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/unitycatalog/unitycatalog",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "unitycatalog-unitycatalog",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "NVIDIA/physicsnemo",
+      "url": "https://github.com/NVIDIA/physicsnemo",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(3.899 estrellas, último push 2026-12-19, Python) — marco de IA física sobre PyTorch y Warp para ecuaciones en derivadas parciales, clima y simulación científica — señales: https://github.com/NVIDIA/physicsnemo",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/NVIDIA/physicsnemo",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nvidia-physicsnemo",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "longbridge/nsh",
+      "url": "https://github.com/longbridge/nsh",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(5.135 estrellas, último push 2026-12-19, Rust) — marco nativo de interfaz en Rust para iOS, Android, macOS, Windows, Linux y web; la API lo declara NOASSERTION y no hay LICENSE en la raíz, así que conviene esperar — señales: https://github.com/longbridge/nsh",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/longbridge/nsh",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "longbridge-nsh",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 14,
+      "titulo": "skydive-project/skydive",
+      "url": "https://github.com/skydive-project/skydive",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(3.111 estrellas, último push 2025-09-19, Go) — analizador de red de 2015 que vuelve a Trending por la coincidencia de nombre con el producto Skydive de OpenAI, sin novedades propias — señales: https://github.com/skydive-project/skydive",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/skydive-project/skydive",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "skydive-project-skydive",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 15,
+    "items_hallazgo_principal": 7,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "15/15 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "7/7 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
