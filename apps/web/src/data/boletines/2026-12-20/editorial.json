@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-20",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "MITNC-1.0 convierte la licencia en arma política contra Anthropic",
+  "posicionamiento": "El texto legal vuelve a ser código: una licencia que excluye a Anthropic por nombre y se declara fuera de la OSI. Debajo corre la otra mitad del día, herramientas que se diseñan para que las use un agente y no una persona.",
+  "convergencia_stack_css": "qmd es la pieza más aplicable: BM25, vectores y reordenado en local con servidor MCP, justo la capa que piden vault y grafo. ds4 y token-monitor siguen la línea local-first, inferencia sin servicio y medición del gasto leyendo registros que ya están en disco.",
+  "cruzado_grafo": "GNM estrena dos nodos sin mención previa, parametric-human-model y digital-human, y token-monitor otro, token-usage-tracking. El resto refuerza aristas ya trazadas: license-non-oss desde 2026-08-24, hybrid-search desde 2026-10-20, per-model-inference-engine desde 2026-11-30 y headless-3d-for-agents desde 2026-12-01.",
+  "tendencias_5_boletines": "Engancha con el 2026-12-19: la cláusula extra de TLA-ts y la de MITNC-1.0 son la misma maniobra, el texto legal como presión. El hilo del control del ordenador se prolonga en herramientas cuyo usuario es un agente, bob y token-monitor, donde el diseño cambia por quién opera.",
+  "alertas": [
+    "MITNC-1.0 es source-available, no open source: la OSI no lo acepta y el propio README lo declara. El marco es político, no técnico.",
+    "qmd arrastra 323 incidencias abiertas y los modelos GGUF se descargan aparte: la promesa de un comando limpio tiene letra pequeña.",
+    "bob nació el 18 de diciembre y ya va por la v0.1.10; el banco de 31 piezas es propio y la tracción todavía es de días.",
+    "GNM son dos piezas (Head y Prediction), no un ecosistema completo; el resto está anunciado, no publicado.",
+    "ds4 concentra DeepSeek y Qwen en un motor en C escrito por agentes: el claim de autoría no tiene auditoría independiente."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 2,
+      "razon": "Comparar sus tres capas (BM25, vectores, reordenado) con el vault y el grafo actuales, y medir cuándo rinde más el árbol de contexto que una base vectorial."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 0,
+      "razon": "Una licencia que excluye a un laboratorio por nombre puede replicarse. Seguir si otros proyectos adoptan MITNC-1.0 y cómo responde la OSI."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 4,
+      "razon": "Su lenguaje cabe en unas mil fichas y los errores traen línea, columna y corrección: buen caso de diseño de herramientas para agentes."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 1,
+      "razon": "Faltan piezas del ecosistema. Volver cuando publiquen el resto y confirmar la licencia Apache-2.0 en todos los componentes."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 5,
+      "razon": "Es la capa de medida que falta cuando hay varias suscripciones y varios agentes; su lista de 57 herramientas es inventario útil para el lector."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

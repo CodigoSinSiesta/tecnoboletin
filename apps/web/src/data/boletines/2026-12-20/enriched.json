@@ -1,0 +1,473 @@
+{
+  "version": 2,
+  "date": "2026-12-20",
+  "boletin_origen": "2026-12-20-trending.md",
+  "resumen_ejecutivo": "- La licencia como posición política: `the-shop/mitnc` estrena MITNC-1.0, un MIT que excluye por nombre a Anthropic tras su anuncio del 18 de diciembre sobre investigación de pretraining, y lidera Trendshift con 4.807 estrellas en su primer día.\n- Google abre su ecosistema de modelos humanos paramétricos con `google/GNM` (GNM Head y GNM Prediction), `tobi/qmd` lleva la búsqueda híbrida local a un CLI con servidor MCP y `antirez/ds4` (DwarfStar) vuelve a Trending como motor de inferencia hecho para unos pocos modelos.\n- El resto del día premia herramientas diseñadas para que las use un agente y no una persona: `Bndrwe/bob` con un binario de 3D de 1,1 MB y `Javis603/token-monitor` midiendo el gasto de 57 herramientas. Descartes: el spam de rankings de pasarelas de API y una extensión de verificación de edad que ya no está en la tienda de Mozilla.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 71 repositorios únicos), GitHub API (17 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "the-shop/mitnc",
+      "url": "https://github.com/the-shop/mitnc",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "plantilla de licencia MITNC-1.0 (MIT + NO CLAUDE) que concede permisos estilo MIT a cualquiera salvo a Anthropic, PBC: quedan fuera la empresa, sus filiales, su personal y los contratistas que actúen en su nombre, así como sus rastreadores, pipelines de entrenamiento, post-entrenamiento, refuerzo, destilación y evaluación, además de sus modelos internos de investigación. El README abre con el motivo: el anuncio de Anthropic del 18 de diciembre de 2026, que según ese texto bloqueará la investigación de pretraining de LLM a los usuarios públicos —datos, tokenizadores, arquitecturas, optimizadores y escalado— a partir de su próximo modelo Opus. Explica cómo aplicarla (LICENSE, metadatos de npm, Cargo y pyproject con el identificador `LicenseRef-MITNC-1.0`, y bloqueo de rastreadores en robots.txt) y avisa de que es source-available y no código abierto según la OSI, porque la definición prohíbe restringir a personas u organizaciones concretas.",
+        "por_que_importa": "Es la primera licencia que responde a la política de investigación de un laboratorio: una cláusula que excluye por nombre a Anthropic, PBC y a quien actúe en su nombre, algo que la OSI no acepta como código abierto (es source-available, y el README lo declara). El concepto de licencia no-OSI ya lo cubrimos el 2026-08-24 y Anthropic el 2026-08-18. El ángulo para Código Sin Siesta: el texto legal de un repositorio como herramienta de presión, enlazado con la cláusula extra que vimos el 2026-12-19 en la licencia de TLA-ts.",
+        "madurez_senales": "4.807 estrellas · 131 forks · sin lenguaje principal · creado 2026-12-19 · último push 2026-12-19 · la API devuelve NOASSERTION (el README describe la licencia MITNC-1.0, source-available y no OSI) · 33 abiertas (incidencias y PRs) · sin topics · rama `main` · 4 KB de repositorio · posición 1 en Trendshift (verificado vía GitHub API; README y LICENSE en `main`).",
+        "accion_sugerida": "**leer** — el README entero y el LICENSE: la lista de exclusiones y el aviso de que no es OSI son la noticia, no la plantilla.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:the-shop/mitnc",
+          "rel": "implements",
+          "dst": "concept:license-non-oss",
+          "primera_mencion": "2026-08-24"
+        },
+        {
+          "src": "repo:the-shop/mitnc",
+          "rel": "relevant_to",
+          "dst": "company:anthropic",
+          "primera_mencion": "2026-08-18"
+        },
+        {
+          "src": "repo:the-shop/mitnc",
+          "rel": "relevant_to",
+          "dst": "repo:aidenybai/tla-ts",
+          "primera_mencion": "2026-12-19"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "the-shop-mitnc",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "google/GNM",
+      "url": "https://github.com/google/GNM",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "ecosistema abierto de modelos estadísticos paramétricos del cuerpo humano, presentado como GNM (se pronuncia como «genome»). Lo publicado hasta ahora son dos piezas: GNM Head, modelo de cabeza y rostro con control desacoplado de identidad, expresión y pose, con anatomía interna controlable (globos oculares, dientes, lengua), muestreo semántico de parámetros y soporte en NumPy, JAX, PyTorch y TensorFlow; y GNM Prediction, del 17 de diciembre, que ajusta mallas de GNM Head a partir de una imagen RGB o de vídeo monocular, con visualización en Mitsuba y salida para avatar OpenXR. El informe técnico de GNM Head está en arXiv (2607.23687) y el repositorio pide Python 3.12 o superior.",
+        "por_que_importa": "Los modelos morfables en 3D sostienen la visión por computador y el vídeo generativo; aquí llegan con licencia Apache-2.0 y backend para NumPy, JAX, PyTorch y TensorFlow. El interés para Código Sin Siesta es la cadena completa: modelo estadístico, ajuste desde una sola imagen RGB o vídeo monocular y exportación a avatar OpenXR, empaquetado como ecosistema y no como demo. Google ya salió el 2026-09-10; esto es material sobre la infraestructura silenciosa que alimenta agentes y avatares.",
+        "madurez_senales": "3.321 estrellas · 314 forks · Python · creado 2026-03-23 · último push 2026-12-20 · Apache-2.0 · 51 abiertas (incidencias y PRs) · topics: `3dmm`, `digital-human`, `gnm`, `parametric-model` · rama `main` · 380.078 KB de repositorio · posición 10 en Trendshift · +351 hoy en Trending (Python) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — probar GNM Prediction con una foto propia y mirar el ajuste de malla: es la puerta de entrada más rápida al paquete.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:google/GNM",
+          "rel": "implements",
+          "dst": "concept:parametric-human-model",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:google/GNM",
+          "rel": "relevant_to",
+          "dst": "concept:digital-human",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:google/GNM",
+          "rel": "relevant_to",
+          "dst": "company:google",
+          "primera_mencion": "2026-09-10"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "google-gnm",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "tobi/qmd",
+      "url": "https://github.com/tobi/qmd",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "motor de búsqueda en el dispositivo para Markdown, transcripciones, documentación y bases de conocimiento. Combina BM25, búsqueda vectorial y reordenado con un LLM, todo en local con node-llama-cpp y modelos GGUF; las consultas admiten expansiones tipadas (`lex` va a BM25, `vec` y `hyde` a vectores), se fusionan con Reciprocal Rank Fusion y se reordenan. Expone un servidor MCP con las herramientas `query`, `get`, `multi_get`, `status` y `metadata`, plugin para Claude Code y salidas `--json` y `--files` pensadas para agentes. La característica que el README destaca es el árbol de contexto: el contexto añadido a una colección se devuelve junto a los subdocumentos que coinciden. La última versión publicada es la v2.9.0, con procesadores de documentos, filtrado por metadatos y soporte de modelos remotos.",
+        "por_que_importa": "Es la misma pieza que tenemos en casa —vault, grafo y búsqueda documental— resuelta con un comando y sin servicio externo. La búsqueda local-first ya la tocamos el 2026-08-23, la híbrida el 2026-10-20 y el local-first-ai el 2026-09-03; ahora se pueden comparar sus tres capas (BM25, vectores, reordenado) y discutir cuándo el árbol de contexto rinde más que una base vectorial. La letra pequeña: 323 incidencias abiertas y los modelos GGUF se descargan aparte.",
+        "madurez_senales": "32.153 estrellas · 2.038 forks · TypeScript · creado 2025-12-08 · último push 2026-12-19 · MIT · 323 abiertas (incidencias y PRs) · sin topics · rama `main` · 9.698 KB de repositorio · release v2.9.0 el 2026-11-18 · +21 hoy en Trending (TypeScript) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — indexar una carpeta de notas con `qmd collection add` y comparar `search` contra `query`: la diferencia entre BM25 y el híbrido con reordenado se ve en la primera consulta.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:tobi/qmd",
+          "rel": "implements",
+          "dst": "concept:local-first-search",
+          "primera_mencion": "2026-08-23"
+        },
+        {
+          "src": "repo:tobi/qmd",
+          "rel": "uses",
+          "dst": "concept:hybrid-search",
+          "primera_mencion": "2026-10-20"
+        },
+        {
+          "src": "repo:tobi/qmd",
+          "rel": "relevant_to",
+          "dst": "concept:local-first-ai",
+          "primera_mencion": "2026-09-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "tobi-qmd",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "antirez/ds4",
+      "url": "https://github.com/antirez/ds4",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "motor de inferencia nativo escrito en C por Salvatore Sanfilippo (antirez), especializado en lugar de genérico —DeepSeek V4 Flash y V4.1 Flash, Mistral 5 Nano y Flash, GLM 5.2, 5.3 y 5.3 Flash, DeepSeek V4 PRO, Qwen3.8 Flash Next y Qwen4-35B-A3B—, con Metal, CUDA y ROCm como destinos. No enlaza contra GGML pero reconoce que existe gracias a llama.cpp y conserva piezas bajo MIT; solo acepta los GGUF que produce el proyecto y suma streaming desde SSD para máquinas con menos RAM. Incluye un servidor HTTP en `127.0.0.1:8000`, un agente de código nativo (`ds4-agent`) que usa el formato de herramientas del modelo y una sección de divulgación que dice abiertamente que el software se desarrolló con ayuda fuerte de agentes de código.",
+        "por_que_importa": "Es el caso más claro de una tesis distinta a la de los runners universales: un motor por familia de modelos, con hardware de consumo como objetivo y cuantización agresiva de expertos enrutados como palanca. El motor por modelo ya lo tratamos el 2026-11-30, llama.cpp el 2026-08-17 y el local-first-ai el 2026-09-03. Para Código Sin Siesta hay tres piezas: el enfoque de ingeniería, la divulgación de que el código lo escribieron agentes y la idea del software como plantilla que cada uno adapta con su agente. Vuelve a Trending desde el 2026-10-05.",
+        "madurez_senales": "24.923 estrellas · 2.451 forks · C · creado 2026-05-06 · último push 2026-12-19 · MIT · 957 abiertas (incidencias y PRs) · sin topics · rama `main` · 62.498 KB de repositorio · sin releases publicadas · +77 hoy en Trending (portada) · vuelve a Trending desde el 2026-10-05 (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — las secciones de motivación, divulgación de IA y estado (beta, muy cambiante) antes de compilar: las guías por hardware están separadas por plataforma.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:antirez/ds4",
+          "rel": "implements",
+          "dst": "concept:per-model-inference-engine",
+          "primera_mencion": "2026-11-30"
+        },
+        {
+          "src": "repo:antirez/ds4",
+          "rel": "relevant_to",
+          "dst": "tool:llama.cpp",
+          "primera_mencion": "2026-08-17"
+        },
+        {
+          "src": "repo:antirez/ds4",
+          "rel": "relevant_to",
+          "dst": "concept:local-first-ai",
+          "primera_mencion": "2026-09-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "antirez-ds4",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "Bndrwe/bob",
+      "url": "https://github.com/Bndrwe/bob",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "motor de modelado 3D, iluminación y trazado de rayos por CPU pensado para que lo maneje un agente: un binario estático de 1.109.488 bytes sin dependencias, un lenguaje cuyo resumen cabe en una pantalla (unas mil fichas, según el README) y comprobaciones por pieza que el agente puede leer (sólido cerrado, huecos, volumen, tamaño, partes que casi se tocan). Los errores dan línea, columna y corrección, y existe `--preview` para validar una escena sin render completo. Exporta GLB, STL y vídeo, se instala como servidor MCP, y el README publica un banco de 31 piezas donde dice ser hasta 407 veces más rápido que Blender y 4,3 veces más rápido que Sculta, con la salvedad de que es su propio banco.",
+        "por_que_importa": "Es diseño de herramientas para agentes llevado al detalle: presupuesto de fichas del lenguaje (unas mil), errores con línea, columna y corrección, y validación estructurada por pieza en vez de interfaz para humanos. El 3D headless para agentes ya salió el 2026-12-01 y el MCP de modelado 3D el 2026-11-06; esto lo aterriza en un binario estático sin dependencias instalable como servidor MCP. Pieza sobre cómo cambia una herramienta cuando el usuario es un modelo, y sobre cuánto descontar de un banco propio de 31 piezas. Nació el 18 de diciembre y ya va por la v0.1.10.",
+        "madurez_senales": "1.692 estrellas · 154 forks · Python · creado 2026-12-18 · último push 2026-12-20 · MIT · 12 abiertas (incidencias y PRs) · topics: `3d`, `agents`, `ai-agents`, `cad`, `llm-tools`, `mcp`, `path-tracing`, `rattle`, `render`, `rendering` · rama `main` · 5.185 KB de repositorio · release v0.1.10 el 2026-12-20 · posición 3 en Trendshift · binario estático de 1.109.488 bytes (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — instalar el binario y pedirle a un agente una escena después de `bob spec`: la calidad de las comprobaciones es lo que se lleva al análisis.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Bndrwe/bob",
+          "rel": "implements",
+          "dst": "concept:headless-3d-for-agents",
+          "primera_mencion": "2026-12-01"
+        },
+        {
+          "src": "repo:Bndrwe/bob",
+          "rel": "relevant_to",
+          "dst": "concept:mcp-3d-modeling",
+          "primera_mencion": "2026-11-06"
+        },
+        {
+          "src": "repo:Bndrwe/bob",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skill-3d",
+          "primera_mencion": "2026-11-06"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "bndrwe-bob",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "Javis603/token-monitor",
+      "url": "https://github.com/Javis603/token-monitor",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "aplicación de escritorio local-first que mide consumo de fichas, coste y límites de plan en 57 herramientas de programación con IA según el README —Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Antigravity, Pi, Oh My Pi, Hermes Agent y OpenClaw entre ellas— y lo reparte por herramienta, dispositivo, modelo, sesión o proyecto. Funciona sin servidor en un solo equipo; la sincronización entre dispositivos es opcional y se apoya en un hub dentro del widget, un hub en Node, un Worker de Cloudflare o iCloud Drive. El detalle por sesión se lee bajo demanda de los registros locales y no se sincroniza; el README insiste en que prompts, respuestas y código no salen de la máquina. Se distribuye como app para macOS, Windows y Linux x64, y como CLI en npm (`token-monitor-cli`).",
+        "por_que_importa": "Con varias suscripciones y varios agentes a la vez, «cuánto queda del plan» no tiene respuesta oficial; esto la da leyendo los registros locales que cada herramienta ya deja en disco, en 57 herramientas y sin servidor. Para Código Sin Siesta es la capa de medida que falta en el stack de agentes, con el debate de fondo sobre qué se sincroniza y qué no (el detalle por sesión no sale de la máquina). Hermes Agent ya salió el 2026-08-03 y DeepSeek Harness el 2026-08-14; verlos en la lista es también un inventario de cuántas herramientas usa un equipo.",
+        "madurez_senales": "4.770 estrellas · 454 forks · JavaScript · creado 2026-05-19 · último push 2026-12-20 · MIT · 168 abiertas (incidencias y PRs) · topics: `claude-code`, `codex`, `cursor`, `deepseek-harness`, `hermes-agent`, `local-first`, `openclaw`, `opencode`, `self-hosted`, `token-usage` · rama `main` · 136.873 KB de repositorio · +79 hoy en Trending (JavaScript) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — instalarlo en un equipo y ver cuántos proveedores detecta solo: la lista de soportados dice más de la integración que la demo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Javis603/token-monitor",
+          "rel": "implements",
+          "dst": "concept:token-usage-tracking",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:Javis603/token-monitor",
+          "rel": "relevant_to",
+          "dst": "repo:NousResearch/hermes-agent",
+          "primera_mencion": "2026-08-03"
+        },
+        {
+          "src": "repo:Javis603/token-monitor",
+          "rel": "relevant_to",
+          "dst": "repo:deepseek-ai/deepseek-harness",
+          "primera_mencion": "2026-08-14"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "javis603-token-monitor",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(5.718 estrellas, último push 2026-12-19, TypeScript) — vuelve a Trending con la v3.0.0 del 16 de diciembre: skill de diseño de movimiento para agentes de código que escribe guion, anima, corta con música y comprueba la exportación, con plugins para Codex y Claude Code y kit Remotion para proyectos existentes — señales: https://github.com/Leonxlnx/cinetic",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Leonxlnx/cinetic",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "leonxlnx-cinetic",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "google-gemini/gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(7.254 estrellas, último push 2026-12-18, Python) — biblioteca oficial de skills de Google para la API y los SDK de Gemini, con evaluaciones propias que cifran en 87% y 96% la generación correcta de código de API según el modelo empleado — señales: https://github.com/google-gemini/gemini-skills",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/google-gemini/gemini-skills",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "google-gemini-gemini-skills",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "HiveForensics-AI/knolo-core",
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(559 estrellas, último push 2026-12-19, JavaScript) — empaqueta conocimiento en imágenes portátiles con raíz SHA-256, recuperación determinista sin base vectorial y recibos de lo consultado; el árbol publica la versión 6.2.6 y arrastra más de mil incidencias abiertas — señales: https://github.com/HiveForensics-AI/knolo-core",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/HiveForensics-AI/knolo-core",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hiveforensics-ai-knolo-core",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "westpoint-io/mimik",
+      "url": "https://github.com/westpoint-io/mimik",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.742 estrellas, último push 2026-12-18, TypeScript) — extensión de navegador y app de escritorio que graba tus clics y los convierte en guías con capturas anotadas, sin cuenta, sin nube y con exportación a varios formatos; la rama por defecto es `dev` — señales: https://github.com/westpoint-io/mimik",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/westpoint-io/mimik",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "westpoint-io-mimik",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "cynicalight/NeoRead",
+      "url": "https://github.com/cynicalight/NeoRead",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.023 estrellas, último push 2026-12-20, TypeScript) — lector local-first de EPUB y PDF con traducción bilingüe por párrafos, OCR local, biblioteca de artículos con DOI y arXiv y grafo de relaciones entre papers; la API no declara licencia — señales: https://github.com/cynicalight/NeoRead",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/cynicalight/NeoRead",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "cynicalight-neoread",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "eugenioenko/ttt",
+      "url": "https://github.com/eugenioenko/ttt",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.419 estrellas, último push 2026-12-20, Go) — editor TUI en un solo binario de Go con LSP, integración con git, búsqueda en el espacio de trabajo y modo diff, presentado como alternativa a VS Code y Zed dentro de la terminal — señales: https://github.com/eugenioenko/ttt",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/eugenioenko/ttt",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "eugenioenko-ttt",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "KrisWuli006/k-graph-saas",
+      "url": "https://github.com/KrisWuli006/k-graph-saas",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(663 estrellas, último push 2026-12-20, Python) — SaaS multinquilino de grafos de conocimiento con extr — señales: https://github.com/KrisWuli006/k-graph-saas",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/KrisWuli006/k-graph-saas",
+        "accion_sugerida": "de entidades y relaciones por LLM, Neo4j y Milvus, y despliegue por Docker Compose; deriva de `xerrors/Yuxi` y su README principal está en chino, con versión en inglés — Acción: **explorar**",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "kriswuli006-k-graph-saas",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "openbq-org/OpenBB",
+      "url": "https://github.com/openbq-org/OpenBB",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(76.624 estrellas, último push 2026-11-29, Python) — la plataforma de datos financieros se presenta ahora como capa de «conectar una vez, consumir en todas partes» con servidores MCP para agentes; rama por defecto `develop` y licencia NOASSERTION en la API — señales: https://github.com/openbq-org/OpenBB",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/openbq-org/OpenBB",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "openbq-org-openbb",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 14,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "14/14 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
