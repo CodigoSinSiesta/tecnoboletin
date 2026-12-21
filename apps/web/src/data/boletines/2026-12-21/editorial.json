@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-21",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "NOCA, muse-inference y reverse-api-engineer instalan el agente en local",
+  "posicionamiento": "La confianza se muda de la promesa al artefacto: un sitio se vuelve cliente tipado desde su propio tráfico capturado, un agente de escritorio se encierra en sandbox con las credenciales fuera y un endpoint se somete a huella de modelo. Las tres maniobras capturan evidencia antes de creerse el contrato.",
+  "convergencia_stack_css": "Dos piezas caen de lleno en el stack local-first: muse-inference levanta servidor sin clave y ya se conecta desde Hermes o Pi, y pretrain-index repite nuestra receta de Markdown como fuente, grafo ligero y servidor MCP. tern apunta a lo mismo con la terminal sin Chromium, y NOCA cita a cua-driver.",
+  "cruzado_grafo": "Entran nodos nuevos: model-fingerprinting, api-proxy-detection, local-inference-engine, agent-first-knowledge-base y lite-graph. Se refuerzan secure-computer-use-lab (2026-12-19), cua-driver (2026-10-31), terminal-for-coding-agents (2026-10-08) y pi (2026-08-08), que ya unía a muse-inference y tern.",
+  "tendencias_5_boletines": "Solo recibimos dos días previos de continuidad, así que una tendencia a cinco boletines no se sostiene. Lo que sí enlaza: el 19 la aprobación se diseñaba antes que la demo y hoy NOCA la mete en sandbox; el 20 la licencia y la herramienta para agentes siguen vigentes con pretrain-index y muse-inference.",
+  "alertas": [
+    "muse-inference: el vínculo con Meta se apoya en el nombre del espacio de Hugging Face y el README, no en un perfil oficial.",
+    "tern publica su benchmark contra Ghostty hecho por el propio proyecto: gana en 6 de 8 flujos de entrada, pero Ghostty gana en CPU total en 6.",
+    "reverse-api-engineer: sitios con detección agresiva bloquean la captura y el cliente generado corre en local, conviene revisarlo antes de ejecutarlo.",
+    "dubias solo ordena los modelos de su biblioteca; ni la puntuación ni la confianza demuestran quién respondió.",
+    "NOCA repite en el puesto 2 de Trendshift sin cambio de historia: es continuidad, no novedad de hoy."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 3,
+      "razon": "muse-inference se usa con pull y serve y ya lista Hermes como cliente; probar Glimmer 1.5 en local sin clave de API."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 4,
+      "razon": "pretrain-index aplica niveles de evidencia T1-T5 y verifica 1.104 fuentes con script: pieza sobre cómo escribir una base de conocimiento para agentes sin inventar citas."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "capturar el tráfico HAR de un sitio propio y revisar el cliente que genera el agente antes de lanzarlo."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "NOCA trae sandbox con credenciales fuera del alcance del agente, pero hoy no muestra cambio de historia en Trendshift."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 1,
+      "razon": "dubias abre la auditoría de endpoints de API con un método barato; conviene ver si amplía su biblioteca de modelos."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

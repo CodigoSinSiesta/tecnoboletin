@@ -1,0 +1,473 @@
+{
+  "version": 2,
+  "date": "2026-12-21",
+  "boletin_origen": "2026-12-21-trending.md",
+  "resumen_ejecutivo": "- Tres formas de bajar el agente a tu máquina: `kalil0321/reverse-api-engineer` convierte un sitio en un cliente tipado a partir del tráfico capturado y suma +277 hoy en Trending, `NVIDIA/NOCA` encierra al agente de uso del ordenador en un sandbox y una VM aparte, y `meta-models/muse-inference` sirve en local los modelos Muse con Hermes o Pi como cliente.\n- La confianza en la API como tema del día: `Ikaleio/dubias` identifica el modelo que responde detrás de un endpoint con unos cientos de enteros, y `Sudhendra/pretrain-index` aplica niveles de evidencia a una base de conocimiento de preentrenamiento con grafo ligero y servidor MCP.\n- Cluster de escritorio en Rust: `stencil-hq/tern` estrena terminal multiplexora sin Chromium, y en Windows suben `DayuanJiang/PecoFence`, `shadijhade/glint` y `aliumutidiz/frame-rust`. Descartes: los tres repos de `getcheap-dev` con rankings de pasarelas de API y los clientes de contenido para adultos.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 74 repositorios únicos), GitHub API (15 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "herramienta de línea de comandos en Python (se instala con `uv tool install reverse-api-engineer`) que convierte un sitio web en un cliente de API tipado: abre un navegador, captura el tráfico de red en un archivo HAR y el modelo configurado escribe el cliente en Python, JavaScript, TypeScript, Go, Java, C#, PHP, Ruby, C o PowerShell. Tiene modo manual (conduces tú el navegador), modo agente (lo conduce un agente con Playwright o Chrome MCP, o con el CLI `agent-browser` de Vercel) y modo `engineer` para regenerar el cliente sobre una captura guardada. Acepta como SDK a Claude Code, OpenCode, Codex, Cursor, Copilot y Hermes, y publica una skill para que esos agentes sepan manejar el CLI.",
+        "por_que_importa": "Es el puente entre dos temas ya cubiertos: si un sitio se deja raspar y con qué (viabilidad de scraping, 2026-09-06), y el agente que escribe código desde evidencia. La ingeniería inversa guiada por agente ya salió el 2026-08-24 y el servidor MCP de navegador el 2026-08-20; aquí la materia prima es el archivo HAR de tráfico real, no el HTML, así que el agente deduce el contrato de las llamadas. Aviso de su README: los sitios con detección agresiva pueden bloquear la captura y el código generado se ejecuta en local, conviene revisarlo antes de lanzarlo.",
+        "madurez_senales": "6.522 estrellas · 671 forks · Python · creado 2025-12-23 · último push 2026-12-21 · MIT · 17 abiertas (incidencias y PRs) · sin topics · rama `main` · 51.138 KB · +277 hoy en Trending (Python) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — capturar la búsqueda de una web conocida y leer el cliente generado antes de ejecutarlo: el HAR es lo que decide si el resultado sirve.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:kalil0321/reverse-api-engineer",
+          "rel": "implements",
+          "dst": "concept:agent-driven-reverse-engineering",
+          "primera_mencion": "2026-08-24"
+        },
+        {
+          "src": "repo:kalil0321/reverse-api-engineer",
+          "rel": "relevant_to",
+          "dst": "concept:web-scraping-viability",
+          "primera_mencion": "2026-09-06"
+        },
+        {
+          "src": "repo:kalil0321/reverse-api-engineer",
+          "rel": "uses",
+          "dst": "concept:browser-mcp-server",
+          "primera_mencion": "2026-08-20"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "kalil0321-reverse-api-engineer",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "Ikaleio/dubias",
+      "url": "https://github.com/Ikaleio/dubias",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "detector de huella de modelos publicado como web (lm.ikale.io), CLI (`lmfpd`, disponible en npm y Bun) y SDK en TypeScript, Rust, Go y Python. Pide al modelo unos 300 enteros entre 1 y 355; cada modelo tiende a repetir ciertos números, rangos y terminaciones, y el detector compara ese patrón con su biblioteca de referencia y ordena las coincidencias. Acepta la API de OpenAI (Responses y Chat Completions) y la de Anthropic por SSE, suma una sonda opcional de tokenizador con unas 12 peticiones cortas, y su biblioteca cubre familias GPT, Claude, Gemini, Grok, Qwen, DeepSeek y otras. El aviso del README es explícito: solo ordena los modelos de su biblioteca y ni la puntuación ni la confianza demuestran quién respondió.",
+        "por_que_importa": "Responde a una pregunta que deja de ser retórica cuando hay pasarelas y revendedores de API: ¿el modelo que me sirve este endpoint es el que dice ser? El método es barato y reproducible: se le piden unos 300 enteros y se compara el patrón con su tabla de referencia, con una advertencia honesta en el README: solo ordena los modelos de su biblioteca y ni la puntuación ni la confianza demuestran quién respondió. Conecta con el enrutado de modelos entre agentes que ya tratamos el 2026-09-19: el contrato de una API también se puede auditar.",
+        "madurez_senales": "5.808 estrellas · 185 forks · TypeScript · creado 2026-09-13 · último push 2026-12-21 · MIT · 9 abiertas (incidencias y PRs) · sin topics · rama `main` · 592.325 KB · posición 11 en Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — lanzar `npx lmfpd` contra un endpoint propio y repetir varias rondas: la variación entre rondas es la parte instructiva.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Ikaleio/dubias",
+          "rel": "implements",
+          "dst": "concept:model-fingerprinting",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:Ikaleio/dubias",
+          "rel": "relevant_to",
+          "dst": "concept:model-router-for-agents",
+          "primera_mencion": "2026-09-19"
+        },
+        {
+          "src": "repo:Ikaleio/dubias",
+          "rel": "relevant_to",
+          "dst": "concept:api-proxy-detection",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ikaleio-dubias",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "kit experimental de NVIDIA para estudiar el uso del ordenador por agentes con aislamiento. Un CLI en Go aprovisiona una máquina objetivo (Multipass o SSH), crea un sandbox OpenShell con el agente y enruta las peticiones al modelo sin que las credenciales entren en el sandbox. El agente es un paquete Python sobre Pydantic AI con roles de planificador, ejecutor y evaluador, herramientas de ordenador, navegador y terminal, aprobaciones configurables y trazas de cada acción; la imagen se publica en ghcr.io/nvidia/noca. Incluye un whitepaper en vista previa, un blog de NVIDIA sobre controles de alcance y ejecuciones de ejemplo sobre OSWorld 2.1.",
+        "por_que_importa": "Es la versión de laboratorio de lo que aquí resolvemos con el driver de uso del ordenador (cua-driver, citado el 2026-10-31): separar el sandbox del agente de la máquina que controla y dejar rastro de aprobaciones y acciones. La idea de un laboratorio de uso del ordenador seguro ya salió el 2026-12-19 y el sandbox OpenShell el 2026-08-07; el reparto en tres roles (planificador, ejecutor, evaluador) y el router de credenciales dan material para una pieza sobre cómo se acota un agente con ratón y teclado. Es el único hallazgo de hoy que repite en Trendshift sin cambio de historia: sigue en el puesto 2.",
+        "madurez_senales": "4.010 estrellas · 401 forks · Python · creado 2026-07-21 · último push 2026-12-21 · Apache-2.0 · 31 abiertas (incidencias y PRs) · sin topics · rama `main` · 95.739 KB · posición 2 en Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el whitepaper en vista previa y la sección de arquitectura antes de levantar VMs: el valor está en el reparto de confianza, no en la demo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:NVIDIA/NOCA",
+          "rel": "implements",
+          "dst": "concept:secure-computer-use-lab",
+          "primera_mencion": "2026-12-19"
+        },
+        {
+          "src": "repo:NVIDIA/NOCA",
+          "rel": "uses",
+          "dst": "repo:NVIDIA/OpenShell",
+          "primera_mencion": "2026-08-07"
+        },
+        {
+          "src": "repo:NVIDIA/NOCA",
+          "rel": "relevant_to",
+          "dst": "tool:cua-driver",
+          "primera_mencion": "2026-10-31"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nvidia-noca",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "meta-models/muse-inference",
+      "url": "https://github.com/meta-models/muse-inference",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "motor de inferencia independiente en Python para ejecutar en local los modelos Muse, empezando por Glimmer 1.5 de 30B. Pide macOS 26.2 o superior en Apple silicon, o Linux con GPU NVIDIA (CUDA 13.2) o AMD con ROCm 10.0; se usa con `muse-inference pull glimmer_1_5` y `muse-inference serve`, ofrece variantes de texto y visión con cuantización int4 y nvfp4, y expone una API compatible con chat completions en 127.0.0.1:8000 más un cliente de Python. Trae lanzadores para Pi, Oh My Pi, Hermes Agent y OpenCode (`muse-inference serve hermes`), y para Open WebUI.",
+        "por_que_importa": "Es la pieza que faltaba en la línea local-first (concepto que seguimos desde el 2026-09-03) para una familia de modelos concreta: dos comandos (pull y serve) levantan un servidor local sin clave de API. Los lanzadores ya incluyen Hermes Agent, OpenCode y Pi (este último ya apareció el 2026-08-08), así que el agente se conecta sin integración propia. Cautela: el perfil de la organización meta-models no declara nombre, web ni biografía; el vínculo con Meta se sostiene en el nombre del espacio de Hugging Face y el README, no en un enlace oficial.",
+        "madurez_senales": "555 estrellas · 49 forks · Python · creado 2026-12-08 · último push 2026-12-21 · Apache-2.0 · 42 abiertas (incidencias y PRs) · sin topics · rama `main` · 83.648 KB · posición 19 en Trendshift · el perfil de la organización no declara nombre, web ni biografía (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la matriz de variantes y requisitos de GPU antes de descargar: el README separa Apple silicon, CUDA y ROCm con criterios distintos.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:meta-models/muse-inference",
+          "rel": "implements",
+          "dst": "concept:local-inference-engine",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:meta-models/muse-inference",
+          "rel": "integrates",
+          "dst": "repo:earendil-works/pi",
+          "primera_mencion": "2026-08-08"
+        },
+        {
+          "src": "repo:meta-models/muse-inference",
+          "rel": "relevant_to",
+          "dst": "concept:local-first-ai",
+          "primera_mencion": "2026-09-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "meta-models-muse-inference",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "Sudhendra/pretrain-index",
+      "url": "https://github.com/Sudhendra/pretrain-index",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "base de conocimiento sobre técnicas de preentrenamiento, escrita en Markdown con frontmatter y esquema validado: 354 fichas de técnicas, 1.450 aristas tipadas (`synergizes_with`, `evolved_from`, `requires`, `conflicts_with`), 24 carpetas de laboratorios, 39 recetas compuestas y 1.104 fuentes primarias verificadas con un script. Compila a SQLite FTS5 y a un `graph.json`, y publica API REST, documentación OpenAPI, `/llms.txt`, `/AGENTS.md` y un servidor MCP con 13 herramientas de solo lectura; además hay CLI local con `npm run cli` para búsqueda, diagnóstico de síntomas, comprobación de pila y linaje.",
+        "por_que_importa": "Es casi el mismo patrón que usamos aquí (Markdown como fuente, grafo ligero encima, MCP y CLI para que lo lea un agente) aplicado a un dominio duro, y conecta con el grafo de conocimiento con evidencia que tratamos el 2026-10-08. Tiene una idea que vale copiar: los niveles epistémicos T1 a T5 separan experimentos replicados (quitar un componente y medir) de la experiencia de quien lo usa a diario, y las 1.104 fuentes se verifican con un script. Para Código Sin Siesta da una pieza sobre cómo se escribe una base de conocimiento para agentes sin inventar citas.",
+        "madurez_senales": "1.306 estrellas · 367 forks · TypeScript · creado 2026-12-19 · último push 2026-12-21 · la API devuelve NOASSERTION (el LICENSE del repositorio es CC0 1.0 Universal) · 2 abiertas (incidencias y PRs) · topics: `ai-agents`, `cloudflare-pages`, `foundation-models`, `knowledge-base`, `llm`, `machine-learning`, `mcp`, `mcp-server`, `multimodal`, `pretraining` · rama `main` · 3.277 KB · posición 6 en Trendshift (verificado vía GitHub API; README y LICENSE en `main`).",
+        "accion_sugerida": "**explorar** — conectar su MCP y preguntar por una técnica concreta: la respuesta dirá si el grafo aporta algo sobre la búsqueda en Markdown.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Sudhendra/pretrain-index",
+          "rel": "implements",
+          "dst": "concept:agent-first-knowledge-base",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:Sudhendra/pretrain-index",
+          "rel": "implements",
+          "dst": "concept:lite-graph",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:Sudhendra/pretrain-index",
+          "rel": "relevant_to",
+          "dst": "concept:knowledge-graph-with-evidence",
+          "primera_mencion": "2026-10-08"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sudhendra-pretrain-index",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "stencil-hq/tern",
+      "url": "https://github.com/stencil-hq/tern",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "terminal multiplexora sobre pila nativa propia en Rust (DOM retenido, motor CSS, composición de texto y render por GPU en Metal, Direct3D 11, Vulkan, OpenGL y WebGPU), sin webview ni Chromium incrustado. Las sesiones viven en un demonio por usuario que sobrevive al cierre de la ventana y al reinicio, se comparten entre escritorio, móvil y navegador por QUIC, y admiten bloques nativos: cliente git, navegador, cuadernos de Jupyter, SQLite, tablero kanban sobre `TODO.md` y chats de agentes (omp, Claude Code, Codex, Copilot, Antigravity o cualquiera compatible con ACP). Incluye SDK en Rust, Python, Go y TypeScript, plugins en Luau y 73 lentes de comandos. El proyecto es de Stencil Labs, el mismo equipo de omp.",
+        "por_que_importa": "La terminal vuelve a ser el sitio donde vive el agente, idea que cubrimos el 2026-10-08, y aquí la apuesta es de motor: interfaz nativa sin webview ni Chromium, sesiones persistentes en un demonio por usuario y un protocolo propio, ACP, para que un programa dibuje su interfaz dentro. Ojo con el banco que publica el README contra Ghostty: es del propio proyecto; gana en 6 de 8 flujos de entrada y en memoria pico en los 8, pero Ghostty gana en CPU total en 6. Para Código Sin Siesta da material sobre lo que cuesta cargar un Chromium para dibujar una terminal.",
+        "madurez_senales": "2.046 estrellas · 176 forks · Rust · creado 2026-12-08 · último push 2026-12-21 · MIT · 127 abiertas (incidencias y PRs) · topics: `ai-agents`, `cross-platform`, `developer-tools`, `gpu-rendering`, `remote-terminal`, `rust`, `terminal`, `terminal-emulator`, `terminal-multiplexer` · rama `main` · 128.991 KB · posición 8 en Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — abrir una sesión, cerrar la ventana y reabrirla: la persistencia del demonio es la función que más cambia el uso diario.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:stencil-hq/tern",
+          "rel": "implements",
+          "dst": "concept:terminal-for-coding-agents",
+          "primera_mencion": "2026-10-08"
+        },
+        {
+          "src": "repo:stencil-hq/tern",
+          "rel": "relevant_to",
+          "dst": "concept:local-first-agent-workspace",
+          "primera_mencion": "2026-08-10"
+        },
+        {
+          "src": "repo:stencil-hq/tern",
+          "rel": "relevant_to",
+          "dst": "repo:earendil-works/pi",
+          "primera_mencion": "2026-08-08"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "stencil-hq-tern",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "mistralai/mistral-vibe",
+      "url": "https://github.com/mistralai/mistral-vibe",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(5.690 estrellas, último push 2026-12-18, Python) — agente de código de Mistral para la terminal, con licencia Apache-2.0, instalador propio, telemetría desactivable en `config.toml` y 440 incidencias abiertas; hoy solo suma +10 en Trending — señales: https://github.com/mistralai/mistral-vibe",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/mistralai/mistral-vibe",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "mistralai-mistral-vibe",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "flowsint/flowsint",
+      "url": "https://github.com/flowsint/flowsint",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(10.418 estrellas, último push 2026-12-12, TypeScript) — plataforma de investigación OSINT sobre grafo con Neo4j, PostgreSQL, Redis y enrichers de dominio, IP, ASN, correo y criptomoneda; se levanta con Docker Compose y guarda todo en la máquina — señales: https://github.com/flowsint/flowsint",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/flowsint/flowsint",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "flowsint-flowsint",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "DayuanJiang/PecoFence",
+      "url": "https://github.com/DayuanJiang/PecoFence",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.728 estrellas, último push 2026-12-09, Rust) — alternativa libre a Stardock Fences para Windows 10 y 11, con Direct2D y 11 idiomas; +103 hoy en Trending (Rust) — señales: https://github.com/DayuanJiang/PecoFence",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/DayuanJiang/PecoFence",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "dayuanjiang-pecofence",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "shadijhade/glint",
+      "url": "https://github.com/shadijhade/glint",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(438 estrellas, último push 2026-12-21, Rust) — explorador de archivos nativo para Windows sobre GPUI, con búsqueda instantánea por MFT, tamaño de carpeta y archivado; rama `master` y +74 hoy en Trending (Rust) — señales: https://github.com/shadijhade/glint",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/shadijhade/glint",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "shadijhade-glint",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+      "url": "https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.593 estrellas, último push 2026-12-21, C++) — imágenes de arranque y guías para instalar macOS 27.3 nativo en una tableta OPPO de 8,8 pulgadas; la API no declara licencia y el repositorio ocupa 382.798 KB — señales: https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "guangyiding-oppo-pad-mini-macos-release",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "Silo-Server/silo-server",
+      "url": "https://github.com/Silo-Server/silo-server",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.495 estrellas, último push 2026-12-21, Go) — servidor de streaming de medios autoalojado con backend en Go, interfaz React y API compatible con Jellyfin; 657 incidencias abiertas — señales: https://github.com/Silo-Server/silo-server",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Silo-Server/silo-server",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "silo-server-silo-server",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "aliumutidiz/frame-rust",
+      "url": "https://github.com/aliumutidiz/frame-rust",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(965 estrellas, último push 2026-12-21, Rust) — motor de fondos animados para Windows con escenas de Wallpaper Engine y Live2D; la API no declara licencia — señales: https://github.com/aliumutidiz/frame-rust",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/aliumutidiz/frame-rust",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "aliumutidiz-frame-rust",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "SelmiAbderrahim/pulsy.org",
+      "url": "https://github.com/SelmiAbderrahim/pulsy.org",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(558 estrellas, último push 2026-11-03, TypeScript) — monitor de disponibilidad autoalojado con alertas y estado público; rama `master` y sin incidencias abiertas — señales: https://github.com/SelmiAbderrahim/pulsy.org",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/SelmiAbderrahim/pulsy.org",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "selmiabderrahim-pulsy-org",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 14,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "14/14 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
