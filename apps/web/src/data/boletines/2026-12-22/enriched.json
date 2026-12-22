@@ -1,0 +1,430 @@
+{
+  "version": 2,
+  "date": "2026-12-22",
+  "boletin_origen": "2026-12-22-trending.md",
+  "resumen_ejecutivo": "- La seguridad del agente se muda de la capa del prompt a la capa del código: `NVIDIA/garak` entra como escáner de vulnerabilidades de LLM con +678 hoy en Trending y `microsoft/agent-governance-toolkit` reaparece tras cuatro meses con +123 hoy para interceptar cada llamada a herramienta antes de que salga a la red.\n- `openai/jillclimb` propone ejecutar JavaScript y WebAssembly que no te fías dentro de tu propio proceso: runtime en Rust, sin `unsafe`, con presupuesto separado de ejecución y de memoria y con instantáneas del estado.\n- Infraestructura y excepción: `deepseek-ai/3FS` saca la caché KV de la memoria y la lleva al sistema de ficheros con erasure coding en su rama por defecto, y `whstudio123/ChipCell` mete una estación base LTE entera en un ESP32-S31. Se repite en la portada `NVIDIA/NOCA`, que ayer tuvo ficha: hoy suma +3.282 en Trending y pasa de 4.010 a 6.827 estrellas.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 49 repositorios únicos), GitHub API (15 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "NVIDIA/garak",
+      "url": "https://github.com/NVIDIA/garak",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Escáner de vulnerabilidades de LLM (Generative AI Red-teaming & Assessment Kit) que comprueba si una aplicación con modelo detrás se puede hacer fallar (alucinación, fuga de datos, inyección de prompt, desinformación, generación de toxicidad y jailbreaks), con más de 190 sondas y una mezcla de sondas estáticas, dinámicas y adaptativas. Se organiza en plugins: generadores que conectan con el sistema apuntado, sondas que envían el prompt, detectores que miran la respuesta, `buffs` que reescriben el prompt antes de enviarlo (codificación, paráfrasis, traducción), arneses que combinan sondas y detectores y evaluadores que puntúan. Habla con modelos locales (Hugging Face, Ollama, gguf por llama.cpp), con APIs (OpenAI y compatibles, Anthropic, Bedrock, Cohere, Groq, Mistral, NIM), con frameworks (LiteLLM, LangChain, NeMo Guardrails) y con aplicaciones por REST o WebSocket. Se instala con `python -m pip install -U garak`, se lanza con `--spec` (por ejemplo `probes.encoding` o `probes.dan.Dan_11_0`) y tiene paper propio en https://arxiv.org/abs/2406.11036.",
+        "por_que_importa": "La seguridad de prompts se ha contado aquí como consejo; esto es un escáner con forma de escáner de puertos que se mete en una rutina y compara versiones del modelo. Conecta con dos hilos que ya tocamos: el descubrimiento de vulnerabilidades a escala (2026-09-15) y la evaluación de LLM (2026-10-24), y sirve para explicar la diferencia entre evaluar y hacer red teaming. Enseña además a leer un informe de sondas sin confundir el porcentaje de fallos con una garantía; el catálogo de sondas da material sobrado para una pieza práctica.",
+        "madurez_senales": "12.144 estrellas · 1.849 forks · Python · creado 2023-05-10 · último push 2026-12-22 · Apache-2.0 · 730 abiertas (incidencias y PRs) · topics: `ai`, `llm-evaluation`, `llm-security`, `security-scanners`, `vulnerability-assessment` · rama `main` · +678 hoy en Trending (Python) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — lanzar una sola sonda contra un modelo local de Ollama y leer el informe: la salida por defecto y los detectores son lo que luego se enseña.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:NVIDIA/garak",
+          "rel": "implements",
+          "dst": "concept:llm-red-teaming",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:NVIDIA/garak",
+          "rel": "relevant_to",
+          "dst": "problem:vulnerability-discovery-at-scale",
+          "primera_mencion": "2026-09-15"
+        },
+        {
+          "src": "repo:NVIDIA/garak",
+          "rel": "uses",
+          "dst": "concept:llm-evaluation",
+          "primera_mencion": "2026-10-24"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nvidia-garak",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "microsoft/agent-governance-toolkit",
+      "url": "https://github.com/microsoft/agent-governance-toolkit",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Kit de gobernanza para agentes: aplicación de políticas, identidad zero-trust, sandbox de ejecución y fiabilidad. Intercepta, en código de aplicación determinista, cada llamada a herramienta, mensaje y delegación antes de que la intención del modelo salga a la red, y arranca de tres preguntas: si la acción está permitida, qué agente la hizo y si se puede probar lo ocurrido con registros a prueba de manipulación. Se instala con `pip install \"agent-governance-toolkit[full]\"`; el motor de políticas se publica aparte como `agent-control-spec`, el contrato de intercepción como `agent-hooks`, y hay SDK en Python, npm y NuGet además de un plugin instalable en Claude Code desde el propio repositorio. El README declara cubrir el OWASP Agentic Top 10 (siete puntos completos y tres parciales según su insignia).",
+        "por_que_importa": "Es la pareja de garak: si aquel cuenta lo que falla, este intenta que lo denegado pase de improbable a imposible desde el código. La frase del README que mejor lo resume es que pedirle al modelo que se porte bien no es una superficie de control; la intercepción determinista de cada llamada a herramienta es la que sí lo es. Ya cubrimos la gobernanza de políticas de agentes el 2026-08-09 y la seguridad de agentes el 2026-08-03; el salto a 6.834 estrellas explica por qué vuelve hoy a portada. La insignia OWASP es declaración del README (siete puntos completos, tres parciales), no auditoría independiente.",
+        "madurez_senales": "6.834 estrellas · 1.108 forks · Python · creado 2026-03-02 · último push 2026-12-21 · MIT · 210 abiertas (incidencias y PRs) · topics: `agent-framework`, `ai-agents`, `ai-safety`, `compliance`, `governance`, `microsoft`, `owasp`, `policy-engine`, `python`, `security`, `trust`, `zero-trust` · rama `main` · +123 hoy en Trending (Python) · no aparecía desde 2026-08-09 (5.511 estrellas entonces) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el apartado de problemas (las tres preguntas) y la sección del plugin para Claude Code antes de instalar; el modelo de denegación es lo que se reutiliza.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:microsoft/agent-governance-toolkit",
+          "rel": "implements",
+          "dst": "concept:agent-policy-governance",
+          "primera_mencion": "2026-08-09"
+        },
+        {
+          "src": "repo:microsoft/agent-governance-toolkit",
+          "rel": "enables",
+          "dst": "concept:agent-security",
+          "primera_mencion": "2026-08-03"
+        },
+        {
+          "src": "repo:microsoft/agent-governance-toolkit",
+          "rel": "complements",
+          "dst": "repo:NVIDIA/garak",
+          "primera_mencion": "2026-08-09"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "microsoft-agent-governance-toolkit",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "openai/jillclimb",
+      "url": "https://github.com/openai/jillclimb",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Runtime en Rust para ejecutar JavaScript y WebAssembly de los que no te fías dentro de tu propio proceso. El build impone `#![forbid(unsafe_code)]`, las bibliotecas son `no_std` y dependen solo de `core` y de crates propios, y comprobaciones de enlazado verifican que los intérpretes optimizados se enlazan sin manejador de pánico de Rust. El anfitrión aporta el almacenamiento y controla el acceso a entradas y salidas, reloj y aleatoriedad, y puede fijar presupuestos distintos para el «combustible» de ejecución y para la memoria viva. La ejecución usa futuros que se pausan por entrada y salida, combustible o memoria y se reanudan sin repetir las llamadas ya completadas; incluye instantáneas versionadas de ámbitos de JavaScript y de almacenes de WebAssembly que conservan el estado y el combustible gastado. Hay dos intérpretes, `jillclimb` para JavaScript y `willclimb` para WebAssembly, con un puente entre ambos y una demostración en navegador. El README avisa de que es experimental, de que se comparte tal cual y de que las vulnerabilidades que solo le afectan quedan fuera de su programa de recompensas.",
+        "por_que_importa": "Es la pieza que faltaba en la discusión de sandbox: no un contenedor alrededor del proceso, sino un intérprete que no puede salirse de su presupuesto y sabe parar, guardar estado y continuar. Ya tocamos el sandbox para código no confiable el 2026-10-09, el sandbox Wasm el 2026-10-30 y el intérprete Rust embebido el 2026-09-25; esto los reúne en un runtime para código de terceros o de una skill. Para Código Sin Siesta da el argumento técnico de por qué «ejecutar el código del agente» puede ser decisión de diseño y no acto de fe; con la salvedad de que el README lo declara experimental y deja fuera de recompensas las vulnerabilidades que solo le afectan.",
+        "madurez_senales": "636 estrellas · 44 forks · Rust · creado 2026-12-16 · último push 2026-12-21 · Apache-2.0 · 16 abiertas (incidencias y PRs) · sin topics · rama `main` · 31.300 KB · posición 17 en Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el README es corto y enlaza los ejemplos de combustible, memoria e instantáneas: son las tres cosas que conviene copiar.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:openai/jillclimb",
+          "rel": "implements",
+          "dst": "concept:sandbox-for-untrusted-code",
+          "primera_mencion": "2026-10-09"
+        },
+        {
+          "src": "repo:openai/jillclimb",
+          "rel": "relevant_to",
+          "dst": "tool:wasm-sandbox",
+          "primera_mencion": "2026-10-30"
+        },
+        {
+          "src": "repo:openai/jillclimb",
+          "rel": "relevant_to",
+          "dst": "concept:rust-interpreter-embedded",
+          "primera_mencion": "2026-09-25"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "openai-jillclimb",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "deepseek-ai/3FS",
+      "url": "https://github.com/deepseek-ai/3FS",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Sistema de ficheros distribuido (Fire-Flyer File System) para entrenamiento e inferencia, con arquitectura desagregada sobre SSD y RDMA, consistencia fuerte por replicación en cadena con consultas repartidas, metadatos sobre un almacén clave-valor transaccional como FoundationDB e interfaces FUSE, USRBIO (entrada y salida en anillo en espacio de usuario) y clientes nativos de fichero y de blobs. La rama por defecto es `vnext` y no `main`: añade erasure coding y un cliente de KVCache que accede directamente al servicio de almacenamiento por su API de chunks en vez de tratar la caché como ficheros normales. El README documenta cargas de preparación de datos, carga de datos de entrenamiento, puntos de control y caché KV de inferencia, con el paper del proyecto en `docs/3fs_paper.pdf` y cifras de una instalación de producción propia.",
+        "por_que_importa": "El coste de servir un modelo depende cada vez más de dónde guardas y reutilizas la caché KV que de la tarjeta gráfica. Conecta con la reutilización de caché KV en agentes (2026-08-23) y con la caché KV por niveles para inferencia (2026-08-17), y da la escala real del problema; también con el marco de entrenamiento distribuido que vimos el 2026-09-11. Recordatorio de forma: la rama por defecto aquí es `vnext`, ni `main` ni `master`, y leer la API antes de pedir el README evita un 404 que parece un fichero vacío.",
+        "madurez_senales": "11.833 estrellas · 1.274 forks · C++ · creado 2025-02-27 · último push 2026-12-21 · MIT · 232 abiertas (incidencias y PRs) · topics: `ai-infra`, `distributed-file-system`, `erasure-coding`, `kvcache`, `rdma` · rama `vnext` · 16.471 KB · +396 hoy en Trending (C++) (verificado vía GitHub API; README en `vnext`).",
+        "accion_sugerida": "**leer** — el paper y el README del cliente de KVCache antes que la guía de despliegue: el diseño de chunks es lo reutilizable a otra escala.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:deepseek-ai/3FS",
+          "rel": "enables",
+          "dst": "concept:agentic-kv-cache-reuse",
+          "primera_mencion": "2026-08-23"
+        },
+        {
+          "src": "repo:deepseek-ai/3FS",
+          "rel": "relevant_to",
+          "dst": "concept:tiered-kv-cache-inference",
+          "primera_mencion": "2026-08-17"
+        },
+        {
+          "src": "repo:deepseek-ai/3FS",
+          "rel": "relevant_to",
+          "dst": "concept:distributed-training-framework",
+          "primera_mencion": "2026-09-11"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "deepseek-ai-3fs",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "whstudio123/ChipCell",
+      "url": "https://github.com/whstudio123/ChipCell",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "Estación base LTE metida en un chip: el mismo ESP32-S31 genera la señal, autentica la SIM de prueba y sirve una página web a un teléfono comercial, sin SDR externo ni red troncal. Probado con un iPhone 16 y un vivo S17t en banda 41 a 2500 MHz dentro de un recinto apantallado. La idea de fondo es que el trazado de la célula es fijo y solo hay un abonado, así que buena parte de la onda se prepara de antemano: páginas de forma de onda reutilizables para sincronía, pilotos e información del sistema, 1024 variantes del canal de difusión y una respuesta de acceso aleatorio que se arma con una línea base y once máscaras. Incluye ingeniería inversa del filtro RC de transmisión del chip que gobierna el ancho de banda, con el mapa de registros y las medidas. El README trae un aviso serio: solo en laboratorio autorizado y apantallado, porque la placa puede emitir sin abonado registrado.",
+        "por_que_importa": "Es la pieza rara del día y sirve para salir de la burbuja de agentes: un protocolo LTE completo resuelto con presupuesto de microcontrolador, tablas de ondas precalculadas y dos núcleos compitiendo por los plazos. Ya tocamos la radio definida por software el 2026-12-19; aquí el SDR desaparece y queda un solo chip. Da material sobre cuánto se puede recortar un protocolo cuando el caso de uso es uno y muy estrecho, y el aviso del README (solo laboratorio autorizado y apantallado, porque la placa emite sin abonado registrado) es en sí mismo una lección de ética y regulación de radio.",
+        "madurez_senales": "773 estrellas · 151 forks · C · creado 2026-12-21 · último push 2026-12-22 · GPL-3.0 · 1 abierta (incidencias y PRs) · sin topics · rama `main` · 9.550 KB · posición 12 en Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — la explicación de cómo preparan la onda y la tabla de variantes del canal de difusión es la parte que se puede contar.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:whstudio123/ChipCell",
+          "rel": "implements",
+          "dst": "concept:single-chip-lte-base-station",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:whstudio123/ChipCell",
+          "rel": "relevant_to",
+          "dst": "concept:software-defined-radio",
+          "primera_mencion": "2026-12-19"
+        },
+        {
+          "src": "repo:whstudio123/ChipCell",
+          "rel": "relevant_to",
+          "dst": "concept:hardware-engineering-agents",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "whstudio123-chipcell",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "apple/container",
+      "url": "https://github.com/apple/container",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(52.653 estrellas, último push 2026-12-21, Swift) — contenedores Linux como máquinas virtuales ligeras en un Mac con Apple silicon, con imágenes OCI estándar y la biblioteca Containerization por debajo; exige macOS 26 o superior — señales: https://github.com/apple/container",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/apple/container",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "apple-container",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "SillyTavern/SillyTavern",
+      "url": "https://github.com/SillyTavern/SillyTavern",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(37.039 estrellas, último push 2026-12-22, JavaScript) — frontend de chat para modelos locales o por API pensado en usuarios avanzados, con `release` como rama activa y +55 hoy en Trending (JavaScript) — señales: https://github.com/SillyTavern/SillyTavern",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/SillyTavern/SillyTavern",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sillytavern-sillytavern",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "JimLiu/baoyu-skills",
+      "url": "https://github.com/JimLiu/baoyu-skills",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(28.618 estrellas, último push 2026-11-20, TypeScript) — veintena de skills para agentes de código que se instalan de una en una; el propio README avisa de no instalarlas todas para no cargar el contexto en cada ejecución — señales: https://github.com/JimLiu/baoyu-skills",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/JimLiu/baoyu-skills",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jimliu-baoyu-skills",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "benbjohnson/litestream",
+      "url": "https://github.com/benbjohnson/litestream",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(14.838 estrellas, último push 2026-12-21, Go) — respaldo y réplica en streaming de SQLite siguiendo el registro de escritura, en fase beta y con una tabla interna que crea en la base origen — señales: https://github.com/benbjohnson/litestream",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/benbjohnson/litestream",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "benbjohnson-litestream",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "MengTo/Skills",
+      "url": "https://github.com/MengTo/Skills",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(12.733 estrellas, último push 2026-12-21, HTML) — skills de diseño web que el autor de DesignCode abre desde sus páginas y juegos; vuelve tras cinco meses (3.158 estrellas el 26 de julio) y hoy suma +505 en Trending — señales: https://github.com/MengTo/Skills",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/MengTo/Skills",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "mengto-skills",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "jo-duchan/tapflow",
+      "url": "https://github.com/jo-duchan/tapflow",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.593 estrellas, último push 2026-12-22, TypeScript) — streaming autoalojado de simuladores iOS y emuladores Android al navegador, con servidor MCP y sin subir builds a la nube; versión 0.x — señales: https://github.com/jo-duchan/tapflow",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/jo-duchan/tapflow",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jo-duchan-tapflow",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "21ar/open-ui",
+      "url": "https://github.com/21ar/open-ui",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(703 estrellas, último push 2026-12-22, Swift) — galería de más de 2.500 inter — señales: https://github.com/21ar/open-ui",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/21ar/open-ui",
+        "accion_sugerida": "es de interfaz grabadas de apps reales con su guía `DESIGN — md` para que el agente adapte el patrón; la API no declara licencia y el repositorio ocupa unos 5 GB. Acción: **vigilar**",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "21ar-open-ui",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "henjicc/say-it",
+      "url": "https://github.com/henjicc/say-it",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(577 estrellas, último push 2026-12-22, Rust) — dictado y reescritura por voz en escritorio con reconocimiento local (FunASR, SenseVoice, Qwen) y el chino como idioma principal; +68 hoy en Trending (Rust) — señales: https://github.com/henjicc/say-it",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/henjicc/say-it",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "henjicc-say-it",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 13,
+    "items_hallazgo_principal": 5,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "13/13 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "5/5 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}

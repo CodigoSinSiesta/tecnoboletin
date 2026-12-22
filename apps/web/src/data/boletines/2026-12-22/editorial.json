@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-22",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "garak y agent-governance-toolkit llevan la seguridad del agente al código",
+  "posicionamiento": "La seguridad del agente deja el prompt y se vuelve código que intercepta y verifica: garak escanea lo que falla, agent-governance-toolkit bloquea lo que no debe salir y jillclimb aísla lo que no es de fiar. La otra mitad reduce protocolos a casos estrechos: 3FS saca la caché KV al sistema de ficheros y ChipCell mete una LTE en un ESP32.",
+  "convergencia_stack_css": "El hilo de sandbox sigue vivo: jillclimb reúne el sandbox Wasm del 2026-10-30, el intérprete Rust embebido del 2026-09-25 y el sandbox para código no confiable del 2026-10-09, el caso de ejecutar código de terceros o de una skill. El stack local-first no aparece directo; lo más cercano es 3FS, que ataca el coste de servir modelos.",
+  "cruzado_grafo": "Nodos nuevos sin primera_mencion: llm-red-teaming, single-chip-lte-base-station y hardware-engineering-agents. Se refuerzan llm-evaluation (2026-10-24), vulnerability-discovery-at-scale (2026-09-15), agent-policy-governance y agent-security (agosto) y software-defined-radio (2026-12-19). El complements garak ↔ agent-governance-toolkit ya estaba.",
+  "tendencias_5_boletines": "El contexto recibido solo cubre dos días: el 2026-12-21 la confianza pasaba de la promesa al artefacto y el 2026-12-20 el texto legal se volvía código. Hoy esa línea se aprieta: la seguridad deja el prompt y se vuelve código determinista. Con dos días de contexto hablamos de continuidad, no de tendencia sostenida.",
+  "alertas": [
+    "agent-governance-toolkit: la insignia OWASP (siete puntos completos, tres parciales) es declaración del README, no auditoría independiente.",
+    "jillclimb: el README lo declara experimental y deja fuera de recompensas las vulnerabilidades que solo le afectan.",
+    "garak: el porcentaje de fallos de las sondas no es una garantía; el propio material lo avisa.",
+    "ChipCell emite sin abonado registrado y su README lo limita a laboratorio autorizado y apantallado.",
+    "El +3.282 de NOCA en Trending y el salto de estrellas miden atención, no tracción."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "El catálogo de 190 sondas da para una pieza práctica que separe evaluar de hacer red teaming."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 1,
+      "razon": "Vale seguir la intercepción determinista de llamadas, pero la insignia OWASP es auto-declarada; esperar auditoría."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 2,
+      "razon": "Es el argumento técnico para ejecutar código del agente con presupuesto y sin unsafe, pese a ser experimental."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 3,
+      "razon": "La caché KV en 3FS conecta con piezas previas sobre reutilización de caché en inferencia."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 4,
+      "razon": "Salir de la burbuja de agentes: cómo recortar un protocolo LTE a un chip y el aviso regulatorio del README."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}
