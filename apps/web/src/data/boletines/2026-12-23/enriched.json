@@ -1,0 +1,516 @@
+{
+  "version": 2,
+  "date": "2026-12-23",
+  "boletin_origen": "2026-12-23-trending.md",
+  "resumen_ejecutivo": "- Anthropic publica 223 notas de investigación en criptografía y complejidad, numeradas como carpetas, y cada una trae sus propias comprobaciones: Lean con dos verificadores alternativos, traducción de Rust a Lean con Aeneas, pruebas de mutación y detección de fugas por tiempo constante. Es la pieza con más fondo del día y la que se aparta del formato «lanzamos una herramienta».\n- `stablyai/orca` vuelve a la portada con +2.960 hoy en Trending y pasa de 170.792 a 206.178 estrellas en cuatro días: el enjambre de agentes que corre con tu propia suscripción sigue siendo el termómetro del sector.\n- Tema transversal: el contexto y la ejecución salen del entorno del agente. Monty mete Python en un intérprete en Rust con presupuesto y snapshots, usb-rea convierte una captura USB en un driver con informe, SpannerCG mueve el grafo de código a un servicio compartido, EffectCraft reescribe el compositor de vídeo sin FFmpeg y NVIDIA saca un runtime de servicio en Rust para sus GPU compactas.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 58 repositorios únicos, 77 únicos entre ambas fuentes), GitHub API (16 repos verificados, README descargado desde la rama por defecto de cada uno). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "anthropics/crypto-notes",
+      "url": "https://github.com/anthropics/crypto-notes",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "notas de trabajo de investigación en criptografía y complejidad, repartidas en 223 carpetas numeradas que van de `000000-readme` a `000222-security-games-against-vcvio`: «threshold ML-DSA», «fast P-521 y P-384», «verified ML-DSA», «pq-voprf», «Impagliazzo-Rudich con un solo participante cuántico», «P necesita circuitos superlineales». El README principal tiene cinco líneas; lo interesante está en `tools/`, la batería de comprobaciones que cada nota llama desde su `check.sh`: `check` (resultados guardados atados a los ficheros de los que salen, con sanitizers, fuzzing y Miri, el intérprete que encuentra comportamiento indefinido en Rust), `lean` (de qué axiomas y definiciones dependen los teoremas, si cambió el enunciado, si dos comprobadores alternativos, con-leche y nanoda, los aceptan y si se notaría una definición equivocada), `aeneas` (traduce Rust a Lean y compara las definiciones antes y después), `mutate` (pruebas de mutación sobre Rust, C, C++, ensamblador y Python, con excusa escrita para cada cambio que las pruebas no detectan) y `ct` (si el código compilado filtra secretos por tiempo, ramas, direcciones o lo que deja una llamada). Cada carpeta de `tools/` se autoprueba con `selftest.sh`: planta fallos y falla si la herramienta no los rechaza. El README advierte de que son ideas sin pulir, se comparten tal cual y no se aceptan ni contribuciones ni incidencias.",
+        "por_que_importa": "Cambia qué significa publicar un resultado: en vez de un PDF, una nota con sus afirmaciones, sus ficheros y comprobaciones que cualquiera puede ejecutar. Ya tocamos Lean y la formalización de matemáticas el 2026-10-07, y el 2026-11-24 cubrimos `anthropics/formal-math`; aquí el mismo enfoque se aplica a criptografía y complejidad, con `tools/` reutilizable en cualquier repositorio de notas. Aviso del README: son ideas sin pulir y no se aceptan contribuciones.",
+        "madurez_senales": "1.272 estrellas · 323 forks · Lean · creado 2026-12-03 · último push 2026-12-22 · CC0-1.0 según la API (el README declara doble licencia MIT o CC0) · 0 abiertas (incidencias y PRs) · sin topics · rama `main` · 708.591 KB · 223 carpetas en `notes/` y 5 herramientas en `tools/` · posición 2 en Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el README de `tools/` y el `check.sh` de una sola nota; el resto son matemáticas y el patrón de verificación es lo que se reutiliza.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:anthropics/crypto-notes",
+          "rel": "uses",
+          "dst": "tool:lean",
+          "primera_mencion": "2026-10-07"
+        },
+        {
+          "src": "repo:anthropics/crypto-notes",
+          "rel": "relevant_to",
+          "dst": "concept:ai-formal-mathematics",
+          "primera_mencion": "2026-10-07"
+        },
+        {
+          "src": "repo:anthropics/crypto-notes",
+          "rel": "complements",
+          "dst": "repo:anthropics/formal-math",
+          "primera_mencion": "2026-11-24"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "anthropics-crypto-notes",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "entorno de desarrollo para agentes con escritorio, móvil y runtime remoto, con el lema «bots dentro de tu IDE de agentes». Se le pide a un bot en Slack, Linear o GitHub que arregle un fallo y devuelve una petición de cambios probada, corriendo sobre la suscripción propia de Claude Code, Codex o Grok; el coordinador reparte una tarea grande entre agentes trabajadores en espacios de trabajo propios y devuelve los resultados. Permite alternar la misma conversación entre interfaz de chat y CLI sin perder contexto, y ejecutar en un servidor remoto, por SSH o en una máquina virtual por espacio de trabajo para que los agentes sigan vivos con el portátil dormido. Es la «ADE» que el boletín viene siguiendo desde julio.",
+        "por_que_importa": "Vuelve a portada tras cuatro días de ficha y con +2.960 estrellas hoy, señal de que el interés no fue un pico de una tarde. Ya lo situamos el 2026-07-16 en la orquestación de agentes en paralelo, junto a `earendil-works/pi` y al problema del coste de coordinar varios agentes, y ahí sigue compitiendo con media docena de orquestadores. Para un lector de Código Sin Siesta la pregunta es cuánto hay de protocolo nuevo y cuánto de worktrees de git con una interfaz que ya entiende al agente.",
+        "madurez_senales": "206.178 estrellas · 13.391 forks · TypeScript · creado 2026-03-17 · último push 2026-12-23 · MIT · 16.010 abiertas (incidencias y PRs) · topics: `ade`, `agent-ide`, `ai-agents`, `claude-code`, `codex`, `hermes-agent`, `openclaw`, `orchestration`, `worktrees`, `runtime` · rama `main` · 5.804.600 KB · +2.960 hoy en Trending (portada y TypeScript) · el 2026-12-19 contaba 170.792 estrellas (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**vigilar** — ya tiene 5 apariciones en `seen_items` y un nodo con 20 aristas; lo nuevo es el ritmo, no el producto.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:stablyai/orca",
+          "rel": "implements",
+          "dst": "concept:parallel-agent-orchestration",
+          "primera_mencion": "2026-07-16"
+        },
+        {
+          "src": "repo:stablyai/orca",
+          "rel": "complements",
+          "dst": "repo:earendil-works/pi",
+          "primera_mencion": "2026-07-16"
+        },
+        {
+          "src": "repo:stablyai/orca",
+          "rel": "relevant_to",
+          "dst": "problem:multi-agent-orchestration-overhead",
+          "primera_mencion": "2026-07-16"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "stablyai-orca",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "pydantic/monty",
+      "url": "https://github.com/pydantic/monty",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "sandbox de Python 3.15 escrito en Rust para código que escribe un modelo. Dentro no hay sistema de ficheros, ni variables de entorno, ni red: solo se toca el anfitrión por las funciones y los montajes que se le pasan. Se instala como `pydantic-monty` en Python, `@pydantic/monty` en JavaScript y `monty` en Rust; la API abre un pool y hace `checkout` de una sesión para `feed_run` con entradas y funciones externas, que corren en el anfitrión mientras el sandbox solo ve lo que devuelven. Documenta límites de recursos, snapshots y el subconjunto de Python que soporta, y el README mide el arranque desde un pool ya caliente frente al coste de un servicio de sandbox por contenedor. Es la pieza que ejecuta «Code Mode» dentro de Pydantic AI y viene con un servicio alojado con trazas en Logfire; hay bindings de la comunidad en Go y Dart.",
+        "por_que_importa": "Ya cubrimos el problema del sandbox para código no confiable y el patrón de sandbox en Rust el 2026-09-25; ahora vuelve tras no aparecer desde el 2026-11-06. Su pareja natural es el runtime de ayer (`openai/jillclimb`, con el que ya se relacionó el 2026-09-25): uno ejecuta JavaScript y WebAssembly ajenos, este ejecuta Python ajeno con las funciones del anfitrión como única puerta. El patrón común —presupuesto, parada, instantánea y reanudación— es lo que hay que explicar antes de dejar que un agente ejecute código en tu máquina, y aquí se ve con una API mínima de pool y `feed_run`.",
+        "madurez_senales": "9.562 estrellas · 562 forks · Rust · creado 2023-05-28 · último push 2026-12-22 · MIT · 308 abiertas (incidencias y PRs) · topics: `python`, `rust`, `sandbox`, `sandboxing` · rama `main` · 32.308 KB · posición 19 en Trendshift · no aparecía desde 2026-11-06 (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — `pip install pydantic-monty` y correr el ejemplo del README con una función del anfitrión; después abrir un snapshot y comparar.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:pydantic/monty",
+          "rel": "solves",
+          "dst": "concept:sandbox-for-untrusted-code",
+          "primera_mencion": "2026-09-25"
+        },
+        {
+          "src": "repo:pydantic/monty",
+          "rel": "implements",
+          "dst": "concept:python-sandbox-rust",
+          "primera_mencion": "2026-09-25"
+        },
+        {
+          "src": "repo:pydantic/monty",
+          "rel": "complements",
+          "dst": "repo:openai/jillclimb",
+          "primera_mencion": "2026-09-25"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "pydantic-monty",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "emirmrkaljevic/usb-rea",
+      "url": "https://github.com/emirmrkaljevic/usb-rea",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "herramienta que lee una captura USB en formato pcap o pcapng (de usbmon en Linux o USBPcap en Windows) y hace el paso siguiente a Wireshark: infiere la estructura de comandos y del protocolo a partir de acciones etiquetadas en la aplicación del fabricante, escribe un informe en Markdown con cada afirmación ligada a un número de fotograma y genera un driver pyusb autónomo. Se instala con `pip install usb-rea`; incluye CLI y servidor MCP con nombre en el registro (`io.github.emirmrkaljevic/usb-rea`). Los ajustes lineales tienen que sobrevivir a una comprobación de dejar uno fuera; si no, la herramienta cae a una tabla de búsqueda y lo dice. Validada sobre dispositivos sintéticos, sobre protocolos ya documentados por liquidctl, rivalcfg, turing-smart-screen-python, linux-thermalright-lcd-control y HeadsetControl, sobre capturas públicas de Wireshark y sobre una captura real de un adaptador de refrigeración líquida compartida por un usuario. Incluye una ruta de demostración sin hardware (`usb-rea demo --device fan`) y una variante `--try` que carga el driver recién escrito contra un ventilador simulado que sigue el protocolo real.",
+        "por_que_importa": "Aquí la ingeniería inversa se ordena como investigación con evidencia verificable: acciones etiquetadas, ajuste con comprobación de dejar uno fuera, informe con cada afirmación ligada a un fotograma y un driver que se prueba solo contra un ventilador simulado. Ya cubrimos la ingeniería inversa guiada por agentes el 2026-08-24, y el 2026-12-21 ampliamos `kalil0321/reverse-api-engineer`; esto añade la tercera vía, hardware USB (frente a webs y binarios). Además discute la base legal de la interoperabilidad (Directiva 2009/24/CE art. 6 y DMCA §1201(f)), sección que las guías suelen saltarse.",
+        "madurez_senales": "856 estrellas · 77 forks · Python · creado 2026-10-13 · último push 2026-12-20 · MIT · 1 abierta (incidencias y PRs) · topics: `cli`, `drivers`, `libusb`, `linux`, `mcp`, `mcp-server`, `python`, `pyusb`, `reverse-engineering`, `usb`, `usbmon`, `wireshark` · rama `main` · 2.747 KB · posición 16 en Trendshift · alfa con versión v0.7.26 declarada en el README (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — `usb-rea demo --device fan --try` no necesita capturar nada ni tocar hardware.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:emirmrkaljevic/usb-rea",
+          "rel": "implements",
+          "dst": "concept:agent-driven-reverse-engineering",
+          "primera_mencion": "2026-08-24"
+        },
+        {
+          "src": "repo:emirmrkaljevic/usb-rea",
+          "rel": "extends",
+          "dst": "repo:kalil0321/reverse-api-engineer",
+          "primera_mencion": "2026-12-21"
+        },
+        {
+          "src": "repo:emirmrkaljevic/usb-rea",
+          "rel": "relevant_to",
+          "dst": "concept:mcp-server",
+          "primera_mencion": "2026-08-24"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "emirmrkaljevic-usb-rea",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "cloudspannerecosystem/spannercg",
+      "url": "https://github.com/cloudspannerecosystem/spannercg",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "grafo de código compartido que se sirve desde Google Cloud Spanner. El equipo de plataforma indexa cada repositorio una vez (`census`, después `index` y `sync` para mantenerlo fresco) y lo publica en una instancia común; cada ingeniero instala el plugin en Antigravity, Claude Code o Codex, o ejecuta `npx @google-cloud/spannercg connect` una vez, y su agente lee ese mismo grafo: código fuente exacto, rutas de llamada y alcance de impacto en una consulta, para repositorios clonados y para repositorios que nunca clonó. El indexado puede apoyarse en un artefacto SCIP para referencias verificadas por el compilador. Lo que se commitea en cada repositorio es un `spannercg.json` con el identificador y los patrones a excluir, nunca coordenadas de nube; pide Node.js 22.16 o superior y tiene modo local con Spanner Omni.",
+        "por_que_importa": "Confronta las dos arquitecturas del grafo que venimos registrando: el grafo local de cada máquina (`colbymchenry/codegraph`, ya en el grafo el 2026-10-01; `DeusData/codebase-memory-mcp`, el 2026-09-24) frente al que se indexa una vez y se comparte, con permisos de lectura por rol. La pregunta que deja: ¿dónde se paga el contexto del agente, en electricidad de cada portátil o en un servicio con factura mensual? Documenta además con claridad qué va en git (`spannercg.json` con el identificador y los patrones a excluir, nunca coordenadas de nube), que es lo que suele estropearse en estos diseños.",
+        "madurez_senales": "2.653 estrellas · 125 forks · TypeScript · creado 2026-11-30 · último push 2026-12-22 · MIT · 36 abiertas (incidencias y PRs) · topics: `code-graph`, `code-graphs`, `spanner-graph` · rama `main` · 12.237 KB · posición 10 en Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el apartado «los dos papeles» y la sección de qué se commitea; el diseño de permisos es lo que se copia si algún día se monta un grafo compartido.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:cloudspannerecosystem/spannercg",
+          "rel": "implements",
+          "dst": "concept:code-graph-for-agents",
+          "primera_mencion": "2026-10-01"
+        },
+        {
+          "src": "repo:cloudspannerecosystem/spannercg",
+          "rel": "competes_with",
+          "dst": "repo:colbymchenry/codegraph",
+          "primera_mencion": "2026-10-01"
+        },
+        {
+          "src": "repo:cloudspannerecosystem/spannercg",
+          "rel": "relevant_to",
+          "dst": "repo:DeusData/codebase-memory-mcp",
+          "primera_mencion": "2026-09-24"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "cloudspannerecosystem-spannercg",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "storytold/effectcraft",
+      "url": "https://github.com/storytold/effectcraft",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "estudio de efectos de movimiento y composición escrito desde cero en Rust con interfaz egui: capas de sólido, forma, texto, metraje, composición anidada, cámaras y luces 3D; máscaras; fotogramas clave con editor de curvas; 308 efectos integrados; estilos de capa; expresiones en JavaScript con el modelo habitual de animación; cola de render. Importa y exporta Lottie en los dos sentidos, guarda los proyectos como JSON versionado (`.ecproj`) para que se pueda comparar en git, y presume de no llevar FFmpeg dentro: decodificación y codificación propias de H.264, ProRes, HEVC, VP9, AV1 y Opus. Todo está expuesto como comandos por CLI, canal de control JSON y servidor MCP (`effectcraft-cli mcp`) con `.mcp.json` incluido y una skill de OpenCode; el repositorio se autodeclara limpio de código de terceros y sin telemetría.",
+        "por_que_importa": "Es un paquete de escritorio completo reescrito en Rust en menos de tres meses, y el README mide en público su distancia a la producción (91% de paridad de funciones, ~45% del camino de madurez) en vez de colgar una insignia de «estable». Ya seguimos el editor de movimiento el 2026-10-11 junto a `remotion-dev/remotion`, y el editor de vídeo para agentes el 2026-08-29. Lo que aporta: proyecto en JSON versionado (`.ecproj`) comparable en git, y un producto que nace para agentes con MCP y canal de control antes que con plugins.",
+        "madurez_senales": "10.108 estrellas · 4.899 forks · Rust · creado 2026-10-01 · último push 2026-12-23 · Apache-2.0 según la API (el README declara doble licencia MIT o Apache-2.0) · 1.836 abiertas (incidencias y PRs) · topics: `art`, `compositing`, `compositing-software`, `motion-graphics`, `rust` · rama `main` · 70.575 KB · +44 hoy en Trending (Rust) · versión v0.26.0 y primer commit del 2026-10-01 (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — `docs/agents.md` y el protocolo de control, y el apartado de estado del README para saber qué no está todavía.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:storytold/effectcraft",
+          "rel": "relevant_to",
+          "dst": "concept:motion-editor",
+          "primera_mencion": "2026-10-11"
+        },
+        {
+          "src": "repo:storytold/effectcraft",
+          "rel": "relevant_to",
+          "dst": "concept:agent-video-editor",
+          "primera_mencion": "2026-08-29"
+        },
+        {
+          "src": "repo:storytold/effectcraft",
+          "rel": "relevant_to",
+          "dst": "repo:remotion-dev/remotion",
+          "primera_mencion": "2026-10-11"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "storytold-effectcraft",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "NVIDIA/hyperflare-inference",
+      "url": "https://github.com/NVIDIA/hyperflare-inference",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "servidor de inferencia local para GPU SM103, SM120 y SM121, pensado para conversaciones largas, agentes de código y uso repetido de herramientas en estaciones de trabajo y equipos compactos como DGX Spark. El principio de diseño es partir el trabajo: el paso de preparación (Ignition) usa PyTorch, Transformers y FlashInfer o b12x para cargar el modelo, ajustar kernels, compilar el pase y capturar grafos CUDA; el servicio lo pone Helios, un runtime en Rust sin Python. Los buffers y las capacidades de ejecución se planifican de antemano, y el estado de la conversación —incluido el estado recurrente junto a las cachés de clave y valor— se trata como un todo para que reutilizar, ramificar y reanudar lo conserven. El README se compara con vLLM y asume que su contrato es más estrecho a cambio de cubrir menos hardware y menos modelos; las recetas viven en `local-inference-lab/hyperflare-recipes`. Tiene una nota dirigida a agentes de código que pide leer `AGENTS.md` en lugar del README.",
+        "por_que_importa": "Completa la línea local-first con una pieza de NVIDIA: ya cubrimos servidores de inferencia el 2026-12-02 y el motor de inferencia local el 2026-12-21; ahora compite con vLLM, que apareció el 2026-09-08, con un contrato más estrecho a cambio de cubrir menos hardware y menos modelos. La apuesta concreta: compilar con el ecosistema de Python (PyTorch, Transformers, FlashInfer) y servir sin él con un runtime en Rust. Para Código Sin Siesta enlaza con la caché de clave y valor de `deepseek-ai/3FS` de ayer: el mismo problema, uno en sistema de ficheros distribuido y otro en memoria de GPU.",
+        "madurez_senales": "1.079 estrellas · 213 forks · Rust · creado 2026-10-20 · último push 2026-12-23 · Apache-2.0 · 253 abiertas (incidencias y PRs) · sin topics · rama `main` · 57.893 KB · +16 hoy en Trending (Rust) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — `docs/runtime-core-design.md` y `docs/gpu-prefix-cache.md` antes que la guía de servicio; el límite entre compilar y servir es la idea reutilizable.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:NVIDIA/hyperflare-inference",
+          "rel": "implements",
+          "dst": "concept:llm-inference-server",
+          "primera_mencion": "2026-12-02"
+        },
+        {
+          "src": "repo:NVIDIA/hyperflare-inference",
+          "rel": "relevant_to",
+          "dst": "concept:local-inference-engine",
+          "primera_mencion": "2026-12-21"
+        },
+        {
+          "src": "repo:NVIDIA/hyperflare-inference",
+          "rel": "competes_with",
+          "dst": "tool:vllm",
+          "primera_mencion": "2026-09-08"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nvidia-hyperflare-inference",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "HuhDept/WinRust",
+      "url": "https://github.com/HuhDept/WinRust",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(9.445 estrellas, último push 2026-12-23, Rust) — barra de tareas, explorador, búsqueda sobre NTFS y administrador de tareas en Rust con un solo instalador; el README avisa de que no está firmado, apaga la búsqueda de Windows y puede retirar Explorer como shell — señales: https://github.com/HuhDept/WinRust",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/HuhDept/WinRust",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "huhdept-winrust",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "Jakubantalik/transitions.dev",
+      "url": "https://github.com/Jakubantalik/transitions.dev",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(7.635 estrellas, último push 2026-12-22, HTML) — 18 transiciones CSS portables y una skill instalable con `npx skills add`, generada a partir de la propia página de muestra; la API no permite reconocer la licencia y el README prohíbe redistribuir el conjunto como biblioteca rival — señales: https://github.com/Jakubantalik/transitions.dev",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Jakubantalik/transitions.dev",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jakubantalik-transitions-dev",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "QwenLM/Qwen3-TTS",
+      "url": "https://github.com/QwenLM/Qwen3-TTS",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(15.400 estrellas, último push 2026-03-17, Python) — serie de modelos de voz a texto abiertos de 0,6 y 1,7 mil millones de parámetros, con streaming y diseño de voz, diez idiomas entre ellos el español; el repositorio no recibe cambios desde marzo — señales: https://github.com/QwenLM/Qwen3-TTS",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/QwenLM/Qwen3-TTS",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "qwenlm-qwen3-tts",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "sansan0/TrendRadar",
+      "url": "https://github.com/sansan0/TrendRadar",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(64.677 estrellas, último push 2026-12-18, TypeScript) — agregador de temas candentes con RSS, búsqueda, análisis con modelo, servidor MCP y avisos por Telegram, correo o webhook; documentación en chino y rama `master` — señales: https://github.com/sansan0/TrendRadar",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/sansan0/TrendRadar",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sansan0-trendradar",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "starixs/StarDive",
+      "url": "https://github.com/starixs/StarDive",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(437 estrellas, último push 2026-12-23, Python) — control por voz en mandarín para Mac y Windows con cuatro modos de permiso (apuntar, ensayar, segundo plano y primer plano), servidor MCP con 11 herramientas y licencia PolyForm Noncommercial en lo añadido — señales: https://github.com/starixs/StarDive",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/starixs/StarDive",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "starixs-stardive",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "Taichu-AI/ZDTaichu5.1-4B",
+      "url": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(756 estrellas, último push 2026-12-20, Python) — modelo multimodal de 4 mil millones de parámetros para comprensión del mundo físico — señales: https://github.com/Taichu-AI/ZDTaichu5.1-4B",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Taichu-AI/ZDTaichu5.1-4B",
+        "accion_sugerida": "encarnada de largo alcance, con dos forks y 111 MB de repositorio — Acción: **explorar**",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "taichu-ai-zdtaichu5-1-4b",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "huami1314/GestaltX",
+      "url": "https://github.com/huami1314/GestaltX",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(10.796 estrellas, último push 2026-12-22, Swift) — editor de MobileGestalt para iOS 27 con cambios de código de región, configuraciones guardadas por dispositivo y copias de seguridad, GPL-3.0 — señales: https://github.com/huami1314/GestaltX",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/huami1314/GestaltX",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "huami1314-gestaltx",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 14,
+      "titulo": "hacksider/Deep-Live-Cam",
+      "url": "https://github.com/hacksider/Deep-Live-Cam",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(100.998 estrellas, último push 2026-12-20, Python) — cambio de cara en tiempo real y videofalso con una sola imagen, AGPL-3.0; es la referencia conocida del género y no trae novedad técnica para el ángulo del boletín — señales: https://github.com/hacksider/Deep-Live-Cam",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/hacksider/Deep-Live-Cam",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hacksider-deep-live-cam",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 15,
+    "items_hallazgo_principal": 7,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "15/15 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "7/7 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}

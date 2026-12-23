@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "date": "2026-12-23",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "Anthropic publica 223 notas de criptografía con comprobaciones ejecutables",
+  "posicionamiento": "La evidencia ejecutable sustituye a la promesa: Anthropic publica 223 notas con Lean y Aeneas listos para ejecutar, y el contexto o la ejecución salen del entorno del agente (Monty y hyperflare en Rust, usb-rea con informe por fotograma, spannercg como servicio compartido, EffectCraft con paridad declarada). El hilo es comprobar antes de creer.",
+  "convergencia_stack_css": "Lo local-first se juega en tres piezas: hyperflare-inference sirve el modelo en GPU compactas tras compilar con PyTorch y servir sin él en Rust, y spannercg confronta el grafo local de cada máquina (codegraph, codebase-memory-mcp) con un servicio compartido de pago. Monty aporta el sandbox local para código ajeno.",
+  "cruzado_grafo": "Los nodos ya tenían fecha; los enlaces se estrenan hoy: hyperflare-inference rivaliza con vllm (2026-09-08) y spannercg con codegraph (2026-10-01). crypto-notes se ancla a Lean y formal-math (2026-10-07, 2026-11-24), monty reedita su pareja con jillclimb (2026-09-25) y usb-rea extiende reverse-api-engineer (2026-12-21).",
+  "tendencias_5_boletines": "La continuidad de ayer y anteayer movió la confianza al artefacto verificable: capturas antes del contrato y seguridad que intercepta. Ahora ese gesto se amplía a la publicación (notas con comprobaciones), al informe (fotograma por afirmación) y al runtime en Rust; no es un tema nuevo, es la misma tesis con más superficie.",
+  "alertas": [
+    "crypto-notes es un cuaderno sin pulir y su README no acepta contribuciones; no es un producto.",
+    "Las estrellas de orca miden interés, no un protocolo nuevo frente a worktrees con interfaz.",
+    "EffectCraft declara 91% de paridad y ~45% de madurez: son cifras del propio autor.",
+    "hyperflare-inference se limita a GPU SM103, SM120 y SM121 y compite con vLLM en ese nicho."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 0,
+      "razon": "Es la pieza con más fondo y encaja con la línea de matemáticas formales ya cubierta; el modelo de notas con comprobaciones propias merece compartirse."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 3,
+      "razon": "Vale leer el informe con cada afirmación ligada a un fotograma y la sección legal; es la vía hardware frente a webs y binarios."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 1,
+      "razon": "El interés sostenido no prueba protocolo nuevo; conviene vigilar si orca aporta algo más que worktrees de git con interfaz de agente."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 6,
+      "razon": "Alineado con local-first, pero el soporte de hardware y modelos es estrecho; seguir su evolución antes de recomendarlo."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 2,
+      "razon": "Es la pareja de openai/jillclimb para ejecutar código ajeno; su API de pool y feed_run se entienden rápido."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}
