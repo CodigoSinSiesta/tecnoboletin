@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-24",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "zerolang y skyfall llevan la garantía del agente al binario y al Mac",
+  "posicionamiento": "La garantía del agente se firma en el hardware: zerolang entrega el binario con un verificador que falla cerrado, skyfall pide permiso por aplicación, y unifi-mcp, lusor y openworkspace pelean quién controla el canal en casa, el móvil y la oficina.",
+  "convergencia_stack_css": "El stack local-first asoma en tres costuras: skyfall deja fotogramas y transcripciones en el Mac, openworkspace se autoaloja con su grafo de conocimiento y unifi-mcp pone el relay en la cuenta propia. Lo más cercano a pgvector: openworkspace liga cada hecho a su fuente.",
+  "cruzado_grafo": "Dos nodos aparecen por primera vez: agent-written-machine-code, con zerolang, y biosignal-policy-input, con el organoide de BioSignal. El resto repite aristas ya trazadas: proof-backed-agent-code (2026-09-18), desktop-computer-use (2026-10-31), home-automation-mcp (2026-11-10) y mobile-agent (2026-10-20).",
+  "tendencias_5_boletines": "Tercera entrega del mismo arco: el 22 la seguridad era código que intercepta, el 23 la evidencia ejecutable y hoy el verificador es el que se niega a arrancar. El desplazamiento nuevo está en el destino: del entorno del agente al hardware físico y al móvil.",
+  "alertas": [
+    "zerolang se apoya en dos decodificadores y en auditoría de otros agentes: la cadena de confianza no queda demostrada, solo acotada.",
+    "El banco de lusor puntúa distinto según el verificador (Mobilerun o Google); la cifra de 48,2 s no es comparable sin ese dato.",
+    "skyfall reconoce que su comparativa no es en igualdad de condiciones.",
+    "BioSignal declara que el efecto no replica en el segundo cultivo y publica desviaciones del registro.",
+    "openworkspace promete siete editores, chat, correo y calendario: alcance enorme para un solo repo sin verificación independiente."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "Leer zero verify y el flujo de intent.md para entender qué garantiza de verdad un binario escrito por agentes y qué no."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "El relay en cuenta propia y el plugin que arrastra servidor y skills son patrón replicable; vigilar si otros MCP lo copian."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 1,
+      "razon": "La cascada de permisos (reglas primero, modelo después) es diseño reutilizable para computer use local."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 3,
+      "razon": "Separar guion determinista de decisión del agente en móvil fija una frontera que conviene seguir en el resto del sector."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 5,
+      "razon": "Es un caso limpio de cómo reportar sin hype: control emparejado, intervalos publicados y efecto que no replica."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

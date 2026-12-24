@@ -1,0 +1,467 @@
+{
+  "version": 2,
+  "date": "2026-12-24",
+  "boletin_origen": "2026-12-24-trending.md",
+  "resumen_ejecutivo": "- Vercel Labs abre la puerta a que el agente escriba el binario: `zerolang` toma `intent.md` como fuente, acepta código máquina en hexadecimal escrito por agentes y lo hace pasar por un verificador que falla cerrado antes de ejecutar.\n- En macOS, `skyfall` enseña el mismo giro por el otro lado: agente de computer use que lee la pantalla y planea en el Neural Engine, sin mandar fotogramas a ningún servicio y pidiendo permiso por aplicación.\n- Tema transversal: el contrato del agente baja al hardware y al móvil. `unifi-mcp` expone cámaras, puertas y NAS por MCP con relay en la cuenta propia; `lusor` alquila teléfonos reales; `openworkspace` junta Office, chat y correo en un espacio autoalojado donde personas y agentes comparten permisos.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 111 repositorios únicos, 132 únicos entre ambas fuentes), GitHub API (18 consultas, 15 repos verificados, 11 README descargados desde la rama por defecto de cada repositorio). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "vercel-labs/zerolang",
+      "url": "https://github.com/vercel-labs/zerolang",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "apuesta de Vercel Labs en la que el proyecto ya no es código fuente sino `intent.md`, esquemas opcionales, `tests/public.json` y una especificación; el programa se entrega como bytes hexadecimales de x86-64, AArch64 o WebAssembly escritos por agentes y auditados por otros agentes contra ese `intent.md`. Antes de ejecutar nada, `zero verify` mira el binario con dos decodificadores independientes y un verificador estático que falla cerrado ante desacuerdos, bucles sin cota, accesos a memoria ilegales o llamadas al sistema no aprobadas; con `--experimental=prove` pasa además un resolutor SMT por rutinas puras y deja un recibo de demostración. Los ejemplos son un ejecutable Linux estático de 352 bytes, un simulador de olas en WebAssembly de 5.970 bytes y un servidor HTTP/1.1 de 6.349 bytes con los sitios de llamada al sistema contados; el README afirma que ninguna herramienta del repositorio ensambla, sintetiza, reubica ni reescribe instrucciones. Trae emulador de AArch64, intérprete de WebAssembly, LSP y modo MCP (`zero mcp`), y reparte un binario por plataforma.",
+        "por_que_importa": "Es la respuesta radical a la pregunta que el boletín persigue: si el agente escribe el código, ¿dónde queda la garantía? El 2026-09-18 ya cubrimos el código respaldado por pruebas y el 2026-09-25 lo relacionamos con Monty; aquí la confianza no se aísla en un sandbox, se traslada a un verificador que se niega a arrancar y a un `intent.md` que el revisor lee primero. Con `zero mcp` y `zero lsp` se lee también como pieza del stack de agentes: la intención como entrada y el verificador como revisión de código.",
+        "madurez_senales": "6.025 estrellas · 379 forks · TypeScript · creado 2026-05-15 · último push 2026-12-24 · Apache-2.0 · 25 abiertas (incidencias y PRs) · sin topics · rama `main` · 91.887 KB · marcado como experimento de Vercel Labs, con binarios en cada release y `CHECKSUMS.txt` · +16 hoy en Trending (rejilla de TypeScript) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — `zero new demo`, `zero verify` y `zero receipt` sobre una hoja escrita a mano; no hace falta GPU ni claves y el recibo se lee en un minuto.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:vercel-labs/zerolang",
+          "rel": "implements",
+          "dst": "concept:agent-written-machine-code",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:vercel-labs/zerolang",
+          "rel": "relevant_to",
+          "dst": "concept:proof-backed-agent-code",
+          "primera_mencion": "2026-09-18"
+        },
+        {
+          "src": "repo:vercel-labs/zerolang",
+          "rel": "complements",
+          "dst": "repo:pydantic/monty",
+          "primera_mencion": "2026-09-25"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "vercel-labs-zerolang",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "PycKamil/skyfall",
+      "url": "https://github.com/PycKamil/skyfall",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "agente de computer use para macOS que vive en la barra de menús: eliges una ventana, pides en texto o voz y revisas la acción propuesta antes de que toque nada. La planificación y la comprensión de pantalla corren en el Neural Engine con LiteRT-LM, Gemma 4 E2B y Apple Core AI; la voz usa Parakeet TDT con Silero VAD o el analizador de la propia Apple. La decisión va en cascada: primero reglas instantáneas, después el modelo clasifica el paso, luego elige el elemento y, solo si hace falta, mira la captura. Los permisos son por aplicación (permitir una vez, permitir siempre o solo mostrar), las acciones irreversibles preguntan siempre y hay atajo global de parada. Se declara alfa sobre versiones nocturnas de LiteRT-LM y publica un banco que compara su tiempo hasta la primera acción con el banco publicado de un agente en la nube, advirtiendo de que la comparación no es en igualdad de condiciones.",
+        "por_que_importa": "Es el revés de la propuesta en la nube: mismos verbos de mirar, planear y actuar, pero con fotogramas, transcripciones y registros en el Mac. No es terreno nuevo: el 2026-10-31 cubrimos computer use de escritorio, el 2026-08-12 el agente en local y el 2026-10-05 la privacidad en macOS. Sirve para explicar cómo se pide permiso sin convertirlo en interrogatorio (permiso por aplicación, parada global, cascada donde las reglas resuelven lo fácil antes de gastar modelo) y para leer con reservas una comparativa que admite no ser en igualdad de condiciones.",
+        "madurez_senales": "2.265 estrellas · 130 forks · Swift · creado 2026-12-19 · último push 2026-12-24 · MIT · 46 abiertas (incidencias y PRs) · sin topics · rama `main` · 23.051 KB · alfa, Apple silicon y macOS 27 o posterior, con descarga de un modelo de 3,2 GB durante la instalación · posición 16 en Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la cascada de decisión y la tabla de permisos; el banco de medidas se mira después, no antes.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:PycKamil/skyfall",
+          "rel": "implements",
+          "dst": "concept:desktop-computer-use",
+          "primera_mencion": "2026-10-31"
+        },
+        {
+          "src": "repo:PycKamil/skyfall",
+          "rel": "relevant_to",
+          "dst": "concept:on-device-agent",
+          "primera_mencion": "2026-08-12"
+        },
+        {
+          "src": "repo:PycKamil/skyfall",
+          "rel": "relevant_to",
+          "dst": "concept:macos-privacy",
+          "primera_mencion": "2026-10-05"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "pyckamil-skyfall",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "sirkirby/unifi-mcp",
+      "url": "https://github.com/sirkirby/unifi-mcp",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "servidores MCP y acceso a la API de grafo de la familia UniFi, con un plugin por producto: red, Protect, Access, Drive, InnerSpace, Site Manager e Intelligence, que cruza red y cámaras en investigaciones. Se monta de dos formas: en local, con `claude plugin marketplace add sirkirby/unifi-mcp` o el marketplace de Codex (el plugin trae servidor, skills y guía de instalación), o en remoto para un bot siempre encendido con `npx unifi-mcp-worker connect`, que levanta un relay privado en la cuenta propia de Cloudflare y deja el servidor en un dispositivo de casa con Docker; no se abre ningún puerto y el bot solo mira hasta que se le da permiso de escritura. Pide Python 3.13 o superior y `uv` en local, y Node 22 o superior para el relay.",
+        "por_que_importa": "Es la pieza de hoy del hilo MCP, y no un servidor generalista: la infraestructura física de una casa o sede detrás de un contrato de herramientas con permisos. Tocamos MCP el 2026-08-24 y el 2026-11-10 abrimos el capítulo del hogar con `homeassistant-ai/ha-mcp`; esto añade la otra mitad del segmento. Dos ideas que se copian: el relay en la cuenta propia (Cloudflare) en vez de en servidores del fabricante, y la distribución como plugin que arrastra servidor y skills. Queda abierta la pregunta de quién controla el canal.",
+        "madurez_senales": "1.492 estrellas · 204 forks · Python · creado 2025-04-21 · último push 2026-12-24 · MIT · 21 abiertas (incidencias y PRs) · topics: `mcp-server`, `unifi`, `unifi-network`, `unifi-protect`, `unifi-access`, `home-automation`, `agentic-ai` · rama `main` · 22.675 KB · +34 hoy en Trending (rejilla de Python) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la guía de conexión del bot y el empaquetado como plugin; el patrón de distribución es lo que se reutiliza.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:sirkirby/unifi-mcp",
+          "rel": "implements",
+          "dst": "concept:home-automation-mcp",
+          "primera_mencion": "2026-11-10"
+        },
+        {
+          "src": "repo:sirkirby/unifi-mcp",
+          "rel": "relevant_to",
+          "dst": "concept:mcp-server",
+          "primera_mencion": "2026-08-24"
+        },
+        {
+          "src": "repo:sirkirby/unifi-mcp",
+          "rel": "competes_with",
+          "dst": "repo:homeassistant-ai/ha-mcp",
+          "primera_mencion": "2026-11-10"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sirkirby-unifi-mcp",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "lusor-ai/lusor",
+      "url": "https://github.com/lusor-ai/lusor",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "infraestructura para que un agente maneje apps reales de iOS y Android: la CLI `npx lusor-ai` conecta un Android por Wi-Fi o USB sin necesidad de Mac, un iPhone en local con Xcode y el corredor de WebDriverAgent, o teléfonos alojados en la nube a tarifa mensual por teléfono. Se puede escribir un guion determinista de estilo Playwright con `page.*`, recurrir al agente cuando la pantalla cambia y enchufar Playwright a Chrome en Android por CDP; publica además un servidor MCP remoto y un paquete de skills para agentes. Su banco en AndroidWorld puntúa alto con el verificador de Mobilerun y algo más bajo con el de Google, con mediana de 48,2 segundos por tarea y un coste total de modelo de 2,95 dólares.",
+        "por_que_importa": "Los agentes ya supieron manejar navegadores y escritorios; el teléfono era el eslabón suelto. El 2026-10-20 cubrimos `mobile-agent` y el test E2E móvil, y el 2026-08-31 vimos `mobile-mcp`; aquí se separa el guion determinista de estilo Playwright de la decisión del agente cuando la pantalla cambia. Añade teléfonos reales alquilados y una API con nombres de Playwright. Para leer el mercado: el banco en AndroidWorld puntúa distinto según el verificador (Mobilerun o Google), con 48,2 s de mediana y 2,95 dólares de coste de modelo total.",
+        "madurez_senales": "667 estrellas · 140 forks · TypeScript · creado 2026-10-01 · último push 2026-12-23 · MIT · 16 abiertas (incidencias y PRs) · topics: `android`, `android-automation`, `ios-automation`, `iphone`, `phone-agent`, `phone-use`, `mobile-automation` · rama `main` · 11.505 KB · posición 23 en Trendshift · el README cita el banco del 2026-11-09 con 116 de 116 en el verificador de Mobilerun y 114 de 116 en el de Google (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "*leer** — el contrato de `page.*` y la tabla de local frente a nube; probarlo pide un Android o un Mac.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:lusor-ai/lusor",
+          "rel": "implements",
+          "dst": "concept:mobile-agent",
+          "primera_mencion": "2026-10-20"
+        },
+        {
+          "src": "repo:lusor-ai/lusor",
+          "rel": "competes_with",
+          "dst": "repo:mobile-next/mobile-mcp",
+          "primera_mencion": "2026-08-31"
+        },
+        {
+          "src": "repo:lusor-ai/lusor",
+          "rel": "relevant_to",
+          "dst": "problem:mobile-e2e-testing",
+          "primera_mencion": "2026-10-20"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "lusor-ai-lusor",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "dream-num/openworkspace",
+      "url": "https://github.com/dream-num/openworkspace",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "espacio de trabajo de equipo que reúne en una sola identidad y un solo modelo de permisos siete editores de Office sobre Univer, Drive, chat, correo, calendario, reuniones, proyectos y aprobaciones. Cada organización define su ontología y su grafo de conocimiento, y cada hecho queda ligado a su fuente; un agente puede detectar una aprobación atrasada, encontrar la conversación que la justifica y preparar el borrador dentro de sus permisos. Arranca con `npx openworkspace.io start`, habla MCP, A2A y AG-UI, guarda en SQLite o PostgreSQL, pide Node 24.7 o superior y se puede usar sin IA.",
+        "por_que_importa": "Intento de responder a Google Workspace y a los copilotos de oficina desde la otra orilla: mismo paquete de aplicaciones, autoalojado, modelos aparte y un grafo de conocimiento que crece con el trabajo del equipo. El 2026-08-29 tocamos el espacio de trabajo humano-agente, y el 2026-09-24 vimos `univer-workspace` y el copiloto de Microsoft 365; la evolución se lee sola: del documento aislado al espacio completo. Lo que importa es el modelo de permisos compartido entre persona y agente, ahí está la distancia real frente a añadir un chat dentro de otro chat.",
+        "madurez_senales": "791 estrellas · 83 forks · TypeScript · creado 2026-11-20 · último push 2026-12-24 · Apache-2.0 · 84 abiertas (incidencias y PRs) · topics: `office`, `office-365`, `googleworkspace`, `microsoft365`, `chat`, `mail`, `meet`, `univer`, `workspace` · rama `main` · 146.439 KB · posición 11 en Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — `npx openworkspace.io start` en local, montar un proyecto y mirar qué permisos hereda un agente dentro.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:dream-num/openworkspace",
+          "rel": "extends",
+          "dst": "repo:dream-num/univer-workspace",
+          "primera_mencion": "2026-09-24"
+        },
+        {
+          "src": "repo:dream-num/openworkspace",
+          "rel": "implements",
+          "dst": "concept:human-agent-workspace",
+          "primera_mencion": "2026-08-29"
+        },
+        {
+          "src": "repo:dream-num/openworkspace",
+          "rel": "competes_with",
+          "dst": "concept:microsoft-365-copilot",
+          "primera_mencion": "2026-09-24"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "dream-num-openworkspace",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+      "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "preprint en bioRxiv con código, datos y recibos: un agente sobre Qwen3.5-0.8B juega un juego de supervivencia en Godot y recibe, en su prompt y en su red de valor, cuatro medidas leídas de un organoide en una matriz de microelectrodos (disparos por canal, fracción de canales activos, concentración temporal y entropía). El estudio es pareado por semilla y mapa con grupos intacto, sin estimular y todo a cero, y compara lo que explora el agente por número de decisiones y por tiempo de juego. Lo que publica es sobre todo negativo: la ventaja de exploración del primer cultivo tiene un intervalo que no incluye cero, la mediana de la diferencia es cero, al igualar el tiempo transcurrido los intervalos cruzan cero y el efecto no replica en el segundo cultivo. El repositorio reconoce además desviaciones del registro, como identificadores de diseño actualizados después de la evaluación y un hash de verificación de escenario distinto del registrado.",
+        "por_que_importa": "Lo valioso no es que un organoide juegue, es cómo se reporta: control emparejado por semilla y mapa, dos relojes de exploración, intervalos que se publican aunque crucen cero, un efecto que no replica en el segundo cultivo y una lista de desviaciones del registro en el propio README. El 2026-12-15 cubrimos la auditoría de reproducciones no oficiales; esto es lo mismo en papel biológico. Sirve para explicar cómo se lee un preprint sin hype y la diferencia entre una métrica que sube y una decisión mejor.",
+        "madurez_senales": "1.762 estrellas · 177 forks · Python · creado 2026-11-24 · último push 2026-12-22 · MIT para el código y CC BY 4.0 para el preprint · 2 abiertas (incidencias y PRs) · topics: `biorxiv`, `organoid`, `electrophysiology`, `llm-agents`, `reinforcement-learning`, `godot`, `preprint` · rama `main` · 20.212 KB · preprint del 2026-11-30, DOI 10.64898/2026.11.26.769443, con acción de CI que reproduce el análisis · posición 7 en Trendshift (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la tabla de qué contraste responde a qué pregunta y la lista de desviaciones; esa parte es la reutilizable.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+          "rel": "implements",
+          "dst": "concept:biosignal-policy-input",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+          "rel": "relevant_to",
+          "dst": "concept:unofficial-reproduction-audit",
+          "primera_mencion": "2026-12-15"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "brainintelli-biosignal-guided-llm-reinfo",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "Cosmo/pectin",
+      "url": "https://github.com/Cosmo/pectin",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(825 estrellas, último push 2026-12-23, C) — macOS 27.2.1 sobre Raspberry Pi 5, Compute Module 5 y Pi 500+ con Metal acelerado por GPU, sin máquina virtual y con vuelta atrás desenchufando el disco; experimental y con la lista de lo que no funciona a la vista — señales: https://github.com/Cosmo/pectin",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Cosmo/pectin",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "cosmo-pectin",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "localtonet/elio",
+      "url": "https://github.com/localtonet/elio",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.127 estrellas, último push 2026-12-23, C#) — terminal, SSH y escritorio remoto nativo (sin Electron, motor libghostty-vt dibujado con Skia) y servidor MCP propio con `elio --mcp` para listar servidores y correr comandos — señales: https://github.com/localtonet/elio",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/localtonet/elio",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "localtonet-elio",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "D-Robotics/moss",
+      "url": "https://github.com/D-Robotics/moss",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.110 estrellas, último push 2026-12-04, TypeScript) — arnés de agente codificador documentado en chino, con 52 herramientas, 14 de dispositivo por SSH y un comando de aceptación externo que decide el PASS en vez del modelo; repositorio de 78 MB — señales: https://github.com/D-Robotics/moss",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/D-Robotics/moss",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "d-robotics-moss",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(60.567 estrellas, último push 2026-12-24, Go) — vuelve a portada con +414 hoy: revisión de código con pipelines deterministas más agente y reglas ajustadas para NPE, concurrencia, XSS e inyección SQL — señales: https://github.com/alibaba/open-code-review",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/alibaba/open-code-review",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "alibaba-open-code-review",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "NVIDIA/NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(11.522 estrellas, último push 2026-12-23, Python) — repite como el más visto de la portada con +2.957 hoy: agente de computer use de NVIDIA para equipos aislados; ya lo cubrió el boletín del 2026-12-19 — señales: https://github.com/NVIDIA/NOCA",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/NVIDIA/NOCA",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nvidia-noca",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "Ray-lea/Argus",
+      "url": "https://github.com/Ray-lea/Argus",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(35.252 estrellas, último push 2026-12-24, Rust) — segundo más visto con +1.659 hoy: gestor de tareas para Windows escrito en Rust con GPUI, AGPL-3.0; fuera del ángulo IA/dev — señales: https://github.com/Ray-lea/Argus",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Ray-lea/Argus",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ray-lea-argus",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(168.959 estrellas, último push 2026-12-24, Python) — sigue subiendo con +1.249 hoy: skill de diseño UI/UX para agentes, ya cubierta ayer; lo nuevo es solo el volumen — señales: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nextlevelbuilder-ui-ux-pro-max-skill",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "hawerjamon/vodka",
+      "url": "https://github.com/hawerjamon/vodka",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(468 estrellas, último push 2026-12-23, Python) — capa de compatibilidad D3D12 de Xbox Series con lanzador para Windows; la API no reconoce su licencia aunque el fichero dice MIT y Trendshift le atribuye otra descripción, señal de ficha descuidada — señales: https://github.com/hawerjamon/vodka",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/hawerjamon/vodka",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hawerjamon-vodka",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 14,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "14/14 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
