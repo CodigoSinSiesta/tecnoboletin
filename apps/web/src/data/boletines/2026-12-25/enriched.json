@@ -1,0 +1,473 @@
+{
+  "version": 2,
+  "date": "2026-12-25",
+  "boletin_origen": "2026-12-25-trending.md",
+  "resumen_ejecutivo": "- El día va de superficies de control: `yetone/alma` (posición 1 en Trendshift, creado ayer) convierte los agentes en una bandeja de chats y `jazzenchen/agent-hud-open` pone cuotas, tokens y botones de aprobar en el notch, en el móvil y en el reloj.\n- La otra mitad es la factura y la garantía: `NVlabs/nanolize` publica lo que cuesta cada película hecha por agentes y `wanshuiyin/Auto-claude-code-research-in-sleep` convierte la revisión por un modelo de otra familia en skills versionadas.\n- En el borde, `tu95/Skypro` enseña la cara incómoda del computer use: esconder los clics sintéticos de la app que los recibe, sin hooks y con el SIP activado.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 82 repositorios únicos, 100 únicos entre ambas fuentes), GitHub API (21 repos verificados, 20 README descargados desde la rama por defecto de cada repositorio). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "yetone/alma",
+      "url": "https://github.com/yetone/alma",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "arnés de agente y cliente gráfico para herdr en macOS, Windows, Linux, iPhone y Android: muestra cada agente de Claude Code, Codex y pi como un chat, señala cuál te necesita y deja contestar desde el escritorio o el móvil. Trae además su propio agente con los principales proveedores, skills, MCP, navegador integrado y memoria local. El reparto es explícito: app de escritorio en Go con Mygo y ventanas nativas, un servidor Node (`alma-server`) como sidecar con REST, WebSocket, SQLite con Drizzle, proveedores del AI SDK, canales, relay y push, un port en Go (`server-go`) que arranca el Node como hijo para lo que aún no está portado, apps iOS en Swift 6 y Android en Kotlin, y un relay cifrado de extremo a extremo para conectar los móviles con el escritorio.",
+        "por_que_importa": "El cuello de botella ya no es lanzar agentes, sino saber cuál te espera y contestar en un clic sin volver al portátil. Se apoya en herdr, que ya cubrimos el 2026-08-10, y compite con orca, que ya salió el 2026-07-16. El detalle de ingeniería es la migración en marcha: un backend Node que se reescribe en Go mientras Go envuelve al Node para lo que falta, sin congelar el producto. Es un caso de manual para contar cómo se porta un servidor en caliente.",
+        "madurez_senales": "2.944 estrellas · 484 forks · Go · creado 2026-12-24 · último push 2026-12-25 · MIT · 70 abiertas (incidencias y PRs) · sin topics · rama `main` · 407.204 KB · posición 1 en Trendshift · autor con 12.218 seguidores y 645 repositorios públicos (perfil verificado vía API) (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el reparto de carpetas y el `server-go` que envuelve al Node; esa parte es la que se reutiliza.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:yetone/alma",
+          "rel": "integrates",
+          "dst": "repo:herdrdev/herdr",
+          "primera_mencion": "2026-08-10"
+        },
+        {
+          "src": "repo:yetone/alma",
+          "rel": "implements",
+          "dst": "concept:agent-chat-inbox",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:yetone/alma",
+          "rel": "competes_with",
+          "dst": "repo:stablyai/orca",
+          "primera_mencion": "2026-07-16"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "yetone-alma",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "jazzenchen/agent-hud-open",
+      "url": "https://github.com/jazzenchen/agent-hud-open",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "HUD para Claude Code, Codex y otros 25 agentes de código. Reúne las sesiones agrupadas por proyecto, dice quién trabaja y quién espera, y deja aprobar o denegar una llamada a herramienta, responder o abrir una sesión nueva desde el propio panel. La página la sirve tu ordenador y se abre desde el móvil o desde otra máquina de la red; en pantalla vive en el notch del MacBook o en el borde, con un brillo por agente según su cuota más gastada (verde, amarillo desde el 70 %, rojo desde el 90 %). En iPhone y Apple Watch se contesta y se dicta una nota que se convierte en sesión en el Mac. Trae servidor MCP propio para que un agente pida a otro una revisión y reciba la respuesta.",
+        "por_que_importa": "Convierte la cuota y el gasto en una señal visual (un brillo por agente según su cuota más gastada: verde, amarillo desde el 70 %, rojo desde el 90 %) y la aprobación en un botón. Ahí está lo concreto: orca, que ya salió el 2026-07-16, compite en el mismo hueco de vigilar y aprobar agentes. El README además documenta que Antigravity de Google no permite llamar a su servidor de lenguaje local, recomienda su CLI agy y enlaza la incidencia y el aviso de posible suspensión: material para explicar cómo se lee una integración no oficial.",
+        "madurez_senales": "1.916 estrellas · 200 forks · Rust · creado 2026-10-22 · último push 2026-12-25 · Apache-2.0 · 22 abiertas (incidencias y PRs) · topics: `ai-agents`, `claude-code`, `codex`, `hud`, `mcp`, `rust`, `tauri`, `token-usage`, `remote-control` · rama `main` · 35.556 KB · +153 hoy en Trending · cubre Claude Code, Codex y otros 25 agentes según el README (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — `npx @agenthud/install` y mirar la página que sirve tu propia máquina; el panel se entiende en un minuto.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:jazzenchen/agent-hud-open",
+          "rel": "implements",
+          "dst": "concept:agent-quota-hud",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:jazzenchen/agent-hud-open",
+          "rel": "relevant_to",
+          "dst": "concept:agent-approval-bottleneck",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:jazzenchen/agent-hud-open",
+          "rel": "competes_with",
+          "dst": "repo:stablyai/orca",
+          "primera_mencion": "2026-07-16"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jazzenchen-agent-hud-open",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "tu95/Skypro",
+      "url": "https://github.com/tu95/Skypro",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "utilidad de macOS que impide que las aplicaciones detecten los clics de un agente de computer use. En vez de inyectar código o enganchar procesos hace dos cosas: escanea las ventanas con `sharingType = none` y pinta un espejo de solo lectura justo debajo, capturando píxeles por SkyLight, y reenvía los eventos sintéticos al kernel por un HID virtual de DriverKit, con el driver público Karabiner-DriverKit-VirtualHIDDevice v9.0.0 que la app instala y verifica por SHA-256 y Team ID. El SIP sigue activado, no hay hooks ni inyección, y el README lo declara en la primera línea. Los sockets locales usan un UUID aleatorio por instalación, permisos 0600 y comprobación de UID; el panel tiene tres estados y un interruptor general de pausa.",
+        "por_que_importa": "Es la otra mitad del hilo de computer use: el 2026-12-24 cubrimos skyfall, un agente que planea dentro del Mac, y Skypro es la pieza que hace invisible el clic para la app que lo recibe. El método importa más que el objetivo: sin inyectar código ni desactivar el SIP, todo en el límite del sistema, con un espejo de solo lectura de las ventanas y un HID virtual de kernel. Caso limpio de carrera entre detección y evasión, con la advertencia legal que el propio README pone por delante.",
+        "madurez_senales": "787 estrellas · 194 forks · Swift · creado 2026-12-16 · último push 2026-12-25 · MIT · 6 abiertas (incidencias y PRs) · sin topics · rama `main` · 52.193 KB · posición 24 en Trendshift · requiere macOS 13 o posterior y Apple Silicon · README principal en chino con versión en inglés · 32 pruebas de extremo a extremo declaradas en el Makefile (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la sección de arquitectura (espejo de ventana y HID de kernel) y la lista de lo que no toca; el resto es instalación.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:tu95/Skypro",
+          "rel": "implements",
+          "dst": "concept:computer-use-detection-evasion",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:tu95/Skypro",
+          "rel": "uses",
+          "dst": "concept:kernel-virtual-hid",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:tu95/Skypro",
+          "rel": "complements",
+          "dst": "repo:PycKamil/skyfall",
+          "primera_mencion": "2026-12-24"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "tu95-skypro",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "NVlabs/nanolize",
+      "url": "https://github.com/NVlabs/nanolize",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "paquete de NVIDIA Labs con tres piezas alrededor de la misma idea («empieza nano, sigue nano»): un skill de código general (`nano-coding`) para que el agente escriba corto desde el primer intento; `nanolize`, un CLI y plugin que reescribe un repositorio en un worktree aislado y verifica los comportamientos que elijas conservar, con un modo `product=video` que compara el vídeo y el audio renderizados; y Nano Code2Video, un arnés que coordina agentes sobre un clúster Slurm con Blender para convertir un guion en una película. El README publica la factura de cada producción: agentes, millones de tokens, coste de modelo y horas de GPU.",
+        "por_que_importa": "Pocos repos de este tipo publican la factura al lado del resultado, y menos aún avisan de que son cifras por producción, con tarifas históricas y sin contar la GPU. Eso engancha con el coste de agentes que ya tocamos el 2026-09-12, y el arnés de vídeo con agentes que tocamos el 2026-09-09. La otra mitad es igual de aprovechable: simplificar un repositorio verificando lo que se conserva es el inverso exacto de generar código. Para el lector: cuánto cuesta de verdad una pieza hecha por agentes y cómo se comprueba que sigue haciendo lo mismo.",
+        "madurez_senales": "2.732 estrellas · 193 forks · Python · creado 2026-12-04 · último push 2026-12-25 · Apache-2.0 · 15 abiertas (incidencias y PRs) · topics: `ai-agents`, `claude-code`, `codex`, `coding-agents`, `llm`, `mcp`, `token-efficiency` · rama `main` · 131.757 KB · posición 23 en Trendshift · factura publicada de Apollo 11 (232 segundos): 14.271 agentes, 23.381 millones de tokens, 14.660,39 dólares y 500,43 horas de GPU · informe técnico en arXiv 2612.10354 (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la tabla de coste por película y el modo `product=video`; el arnés pide cuatro GPU y sesiones de pago, así que conviene leerlo antes de probarlo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:NVlabs/nanolize",
+          "rel": "implements",
+          "dst": "concept:repo-simplification-rewrite",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:NVlabs/nanolize",
+          "rel": "relevant_to",
+          "dst": "concept:agent-video-pipeline",
+          "primera_mencion": "2026-09-09"
+        },
+        {
+          "src": "repo:NVlabs/nanolize",
+          "rel": "relevant_to",
+          "dst": "concept:agent-cost-efficiency",
+          "primera_mencion": "2026-09-12"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nvlabs-nanolize",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "wanshuiyin/Auto-claude-code-research-in-sleep",
+      "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "metodología de investigación automática empaquetada como skills de Markdown (82 en el último recuento del README) para Claude Code, Codex, Cursor, Antigravity, Copilot CLI, OpenClaw y DeepSeek Harness. La regla es que el ejecutor conduce y un modelo independiente revisa, por defecto Codex por MCP: bucles de revisión entre familias, descubrimiento de ideas y automatización de experimentos. Trae CLI propio en Rust, plugins para Claude Code y Codex, y un informe técnico en arXiv. El README cuenta que una versión de codex-cli retiró `codex mcp-server`, que era el punto de entrada de cada revisión, y que lo sustituyeron por un puente propio sobre `codex exec` sin tocar las skills.",
+        "por_que_importa": "El patrón de revisión cruzada entre familias de modelos ya salió el 2026-12-14; aquí está convertido en 82 skills versionadas y con un paper en arXiv, y la distribución de skills como formato ya la vimos el 2026-11-09. La anécdota del subcomando retirado (codex mcp-server) es la lección de infraestructura: una dependencia de CLI puede tumbar toda una pipeline de revisión de un día para otro, y la respuesta sensata fue un puente propio sobre codex exec sin tocar las skills. Material para hablar de acoplamiento con herramientas de terceros.",
+        "madurez_senales": "21.307 estrellas · 1.687 forks · Python · creado 2026-03-10 · último push 2026-12-24 · MIT · 107 abiertas (incidencias y PRs) · topics: `ai-research`, `claude-code-skills`, `mcp`, `ml-research`, `paper-review`, `research-automation` · rama `main` · 34.975 KB · +40 hoy en Trending · 82 skills en el último recuento del README · informe técnico arXiv 2605.03042, destacado como primer paper del día en Hugging Face (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — el bucle de revisión y la nota sobre el puente de `codex exec`; instalar las skills es un segundo paso.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:wanshuiyin/Auto-claude-code-research-in-sleep",
+          "rel": "implements",
+          "dst": "concept:agent-research-automation",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:wanshuiyin/Auto-claude-code-research-in-sleep",
+          "rel": "implements",
+          "dst": "concept:cross-family-agent-review",
+          "primera_mencion": "2026-12-14"
+        },
+        {
+          "src": "repo:wanshuiyin/Auto-claude-code-research-in-sleep",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skill-distribution",
+          "primera_mencion": "2026-11-09"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "wanshuiyin-auto-claude-code-research-in-",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "radar de noticias propio que genera boletines diarios en inglés y chino. Reúne diez fuentes (Hacker News, RSS y Atom, Reddit, Telegram, X vía Apify, eventos y releases de GitHub, OpenBB, GDELT y Google News), las puntúa con rúbricas de 0 a 10 definidas por perfiles, filtra por umbral, deduplica por tema y reparte cupos por categoría; después enriquece cada pieza con contexto de boletines anteriores, búsqueda web y discusión de la comunidad. Los perfiles son carpetas de Markdown (noticias de tecnología, blogs de ingeniería, finanzas, material para creadores de IA, simulación de vuelo) que se copian y editan sin tocar Python. Entrega en Markdown, GitHub Pages, correo, WeChat y webhooks, y expone las etapas por MCP. La versión 2.0.0 añade los perfiles de procesamiento personalizados.",
+        "por_que_importa": "Es el mismo problema que resuelve este boletín, resuelto como producto: fuentes, rúbrica de 0 a 10 por perfil, umbral, cupo y formato de salida separados en piezas editables. Ya lo cubrimos el 2026-10-16 y vuelve a portada con la v2.0.0; lo aprovechable es la idea de perfil como carpeta de Markdown con su rúbrica, una forma limpia de cambiar el criterio editorial sin tocar código. Para quien monta un radar propio, diez fuentes y entrega por Markdown, correo, WeChat y webhooks ya resueltas.",
+        "madurez_senales": "17.303 estrellas · 2.495 forks · Python · creado 2026-02-20 · último push 2026-12-25 · MIT · 5 abiertas (incidencias y PRs) · topics: `aggregator`, `llm`, `mcp`, `news`, `personal-assistant`, `webhook` · rama `main` · 18.432 KB · +361 hoy en Trending y posición 4 en Trendshift · diez fuentes declaradas en el README · reentrada: ya apareció el 2026-10-16 (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — `uv run horizon-wizard` y un perfil propio copiado; el pipeline se lee en una tarde.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Thysrael/Horizon",
+          "rel": "implements",
+          "dst": "concept:editorial-profile-pipeline",
+          "primera_mencion": "2026-10-16"
+        },
+        {
+          "src": "repo:Thysrael/Horizon",
+          "rel": "solves",
+          "dst": "concept:agent_news_radar",
+          "primera_mencion": "2026-10-16"
+        },
+        {
+          "src": "repo:Thysrael/Horizon",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skill-distribution",
+          "primera_mencion": "2026-10-16"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "thysrael-horizon",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "future-agi/omega",
+      "url": "https://github.com/future-agi/omega",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.964 estrellas, último push 2026-12-25, TypeScript) — framework de equipos de agentes que viven horas o semanas: flujos durables, arriendos por inquilino, memoria que consolida mientras el agente duerme, 30 almacenes de memoria y 400 conectores tras un router MCP virtual; el README sustituye una de sus cifras por un marcador de secreto redactado — señales: https://github.com/future-agi/omega",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/future-agi/omega",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "future-agi-omega",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(212.031 estrellas, último push 2026-12-25, TypeScript) — vuelve a lo más alto de la portada con +3.035 hoy: flota de bots con tu propia suscripción en escritorio, móvil y runtime remoto; ya lo cubrió el boletín del 2026-12-23 — señales: https://github.com/stablyai/orca",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/stablyai/orca",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "stablyai-orca",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "deeplethe/sandstorm",
+      "url": "https://github.com/deeplethe/sandstorm",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(5.533 estrellas, último push 2026-12-21, Rust) — miles de sandboxes por máquina con cuatro niveles (caliente, congelado, instantánea, separado) y dos motores, gVisor y Firecracker; reentrada del 2026-12-17 — señales: https://github.com/deeplethe/sandstorm",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/deeplethe/sandstorm",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "deeplethe-sandstorm",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "tigerless-labs/agent-memory",
+      "url": "https://github.com/tigerless-labs/agent-memory",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.987 estrellas, último push 2026-12-16, Python) — memoria de largo plazo con Markdown como fuente de verdad y un índice SQLite que se puede borrar, escrituras en el borde de la conversación y una pasada de consolidación en tiempo de sueño, sin claves de API — señales: https://github.com/tigerless-labs/agent-memory",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/tigerless-labs/agent-memory",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "tigerless-labs-agent-memory",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "tigerless-labs/cost-xray",
+      "url": "https://github.com/tigerless-labs/cost-xray",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.169 estrellas, último push 2026-12-16, Python) — captura el tráfico local de Claude Code y Codex con mitmproxy y atribuye tokens y dólares a cada fuente de la petición, hasta cada servidor MCP — señales: https://github.com/tigerless-labs/cost-xray",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/tigerless-labs/cost-xray",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "tigerless-labs-cost-xray",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "ZSeven-W/op-studio",
+      "url": "https://github.com/ZSeven-W/op-studio",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(8.027 estrellas, último push 2026-12-25, Rust) — el antiguo OpenPencil: editor nativo de diseño vectorial, prototipos y escenas 3D editables por piezas, con servidor MCP y exportación GLB — señales: https://github.com/ZSeven-W/op-studio",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/ZSeven-W/op-studio",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zseven-w-op-studio",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "f/prompts.chat",
+      "url": "https://github.com/f/prompts.chat",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(181.380 estrellas, último push 2026-12-24, MDX) — la biblioteca de prompts más grande del sitio cambia de nombre y de dominio (antes Awesome ChatGPT Prompts) y se ofrece para autoalojar; la API no reconoce su licencia — señales: https://github.com/f/prompts.chat",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/f/prompts.chat",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "f-prompts-chat",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "opengeos/RustGIS",
+      "url": "https://github.com/opengeos/RustGIS",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(3.660 estrellas, último push 2026-12-25, Rust) — SIG completo en Rust puro, el mismo motor en escritorio, navegador y móvil, con los datos sin salir de la máquina; fuera del ángulo IA/dev — señales: https://github.com/opengeos/RustGIS",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/opengeos/RustGIS",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "opengeos-rustgis",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 14,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "14/14 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
