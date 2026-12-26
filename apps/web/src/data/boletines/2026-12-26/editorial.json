@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-26",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "Blood deja de ser un anuncio y estrena ecosistema",
+  "posicionamiento": "Un lenguaje pasa de promesa a plataforma y arrastra al resto: si Blood compila de verdad, la memoria del agente se vuelve formato legible y el arnés se reparte entre máquina dedicada y oficina de agentes. La verificabilidad barata gana peso frente a la demo.",
+  "convergencia_stack_css": "knowledge-compiler es lo más cerca que hoy se pone del stack local-first: Markdown en disco, grafo, sin backend de nube y con Hermes Agent listado entre los agentes que instalan sus skills. offdesk es la otra cara, un hub en Rust con SQLite que compite con alma.",
+  "cruzado_grafo": "Ningún nodo estrena fecha hoy: todo refuerza hilos ya anotados. knowledge-compiler engancha tres conocidos (2026-08-24, 2026-09-25 y 2026-10-27) y blood-browser cierra el triángulo entre Blood (2026-12-13), el navegador para agentes (2026-10-02) y el raspado libre (2026-09-11).",
+  "tendencias_5_boletines": "El 24 la garantía se firmaba en el binario y el 25 el humano ganaba botones de aprobar; hoy el sustrato sube un piso con un lenguaje propio y un disco entero dedicado al agente. offdesk hereda la pelea con alma que se abrió ayer.",
+  "alertas": [
+    "Blood sigue en prealfa y el 25-27 % menos que Rust lo publica el propio proyecto.",
+    "t3os: el instalador borra el disco, el disco no va cifrado y deja sudo sin contraseña.",
+    "offdesk cifra el canal sin auditoría independiente y reserva una nube de pago cerrada.",
+    "openai-live-esp32 se etiqueta experimental, sin soporte ni garantía de estabilidad.",
+    "blood-browser no está auditado y los sitios anti-bot lo bloquearán igual."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 2,
+      "razon": "Markdown en disco con grafo y procedencia: es el formato del vault que ya usamos y trae diez skills instalables incluida Hermes Agent."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 1,
+      "razon": "26 MB, CDP y MCP con script de comparativa publicado: candidato serio para raspado local sin Chromium."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 0,
+      "razon": "Pasar de anuncio a código con ecosistema propio; falta auditoría de criptografía y las cifras son autoinformadas."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 4,
+      "razon": "MIT en el cliente y nube cerrada de pago; además compite directo con alma, cubierto ayer."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 3,
+      "razon": "Su README pone la advertencia antes que la promesa y separa lo firmado del autor de lo escrito por sus modelos: buen ejemplo de formato."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

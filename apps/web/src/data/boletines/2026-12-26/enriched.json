@@ -1,0 +1,473 @@
+{
+  "version": 2,
+  "date": "2026-12-26",
+  "boletin_origen": "2026-12-26-trending.md",
+  "resumen_ejecutivo": "- El día lo parte un lenguaje: `anomalyco/blood` pasa de anuncio sin código (1.247 estrellas el 13 de diciembre) a 12.282 con compilador que se compila a sí mismo y, sobre todo, con dos proyectos construidos encima que también están en portada: un navegador sin Chromium y un estudio de cine en código.\n- La memoria del agente se vuelve formato: `GoogleCloudPlatform/knowledge-compiler` compila presentaciones, PDF y notas a una wiki de Markdown en OKF v0.3, con grafo en WebGL y visor propio.\n- Y el arnés se vuelve máquina o se vuelve oficina: `pingdotgg/t3os` entrega un PC entero a los agentes y `zalify/offdesk` monta un equipo con traspasos y condiciones de aceptación. En el borde, OpenAI publica el SDK de la API Live para placas ESP32-S3.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 96 candidatos únicos entre ambas fuentes), GitHub API (16 repos verificados, 15 README descargados desde la rama por defecto de cada repositorio; el de `Revealer-team/Terminus` devolvió 404). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "anomalyco/blood",
+      "url": "https://github.com/anomalyco/blood",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "lenguaje de sistemas que compila a código nativo y a WebAssembly, con un compilador que se compila a sí mismo. Comprueba de forma incremental: `blood check` reutiliza resultados anteriores y `blood test` salta las pruebas que no pueden haber cambiado; cambiar una línea de una función del compilador en sus 3,6 millones de líneas tardó unos 0,2 segundos. Las funciones declaran los servicios que usan, como el sistema de archivos o el reloj, y el compilador resuelve esas llamadas en compilación para poder sustituirlas en una prueba; añade pruebas basadas en propiedades que reducen el caso que falla y comprobación de modelos sobre los estados alcanzables de un modelo finito. Memoria comprobada en compilación sin recolector y sin parámetros de vida, concurrencia estructurada y `@derive` para generar JSON, línea de comandos y HTTP. Trae bibliotecas propias de interfaz nativa, SQL con SQLite escrito en el propio lenguaje, HTTP, formatos y compresión, y un badge de WebAssembly que anuncia un tamaño entre un 25 % y un 27 % menor que la versión en Rust tras gzip. El README avisa de que es prealfa, sin compatibilidad hacia atrás antes de 1.0, con huecos conocidos en el comprobador de propiedad, criptografía y TLS sin auditar, y no acepta pull requests de fuera.",
+        "por_que_importa": "Ya lo cubrimos el 2026-12-13 como caso de anuncio sin fuente que auditar, y el 2026-12-12 anotamos el riesgo de sus cifras autoinformadas; hoy hay código, y el argumento no es la memoria segura sino hacer barato lo comprobable: cambiar una línea del compilador de 3,6 millones de líneas tarda 0,2 segundos. Sigue en prealfa, sin auditoría de criptografía ni TLS, y el badge de WebAssembly que promete 25-27 % menos que Rust es una cifra que publica el propio proyecto. El README se presenta en clave de agente, con un skill en el árbol y dos proyectos nuevos escritos en el lenguaje; en Trendshift sube a la posición 11.",
+        "madurez_senales": "12.282 estrellas · 452 forks · C · creado 2026-12-12 · último push 2026-12-26 · MIT · 2.515 abiertas (incidencias y PRs) · topics: `blood`, `cli`, `compiler`, `programming-language`, `refinement-types`, `systems-programming` · rama `dev` · 167.460 KB · posición 11 en Trendshift · reentrada: el 2026-12-13 tenía 1.247 estrellas y solo README, licencia y política de seguridad (verificado vía GitHub API; README en `dev`).",
+        "accion_sugerida": "**leer** — la guía del flujo de compilación incremental y el mecanismo de servicios; el propio README avisa de que es prealfa sin compatibilidad antes de 1.0.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:anomalyco/blood",
+          "rel": "implements",
+          "dst": "concept:typed-effects-language",
+          "primera_mencion": "2026-12-13"
+        },
+        {
+          "src": "repo:anomalyco/blood",
+          "rel": "risk",
+          "dst": "problem:self-reported-benchmark",
+          "primera_mencion": "2026-12-12"
+        },
+        {
+          "src": "repo:anomalyco/blood",
+          "rel": "enables",
+          "dst": "concept:blood-language-ecosystem",
+          "primera_mencion": "2026-12-13"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "anomalyco-blood",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "context-dot-dev/blood-browser",
+      "url": "https://github.com/context-dot-dev/blood-browser",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "navegador sin interfaz escrito desde cero en Blood, de la empresa Context.dev, que cabe en un binario de 26 MB. Ejecuta el JavaScript de la página y devuelve el HTML terminado, Markdown, enlaces, JSON extraído por especificación, capturas o PDF; expone CDP y WebDriver (para reutilizar scripts de Playwright, Puppeteer o Selenium), un servidor HTTP y un servidor MCP para Claude Code, Codex o Cursor. Su banco de pruebas público: rastrear 933 páginas gasta 29 MB frente a 1.011 MB de Chromium sin interfaz, tarda 3,8 segundos frente a 14,5 y consume 16 veces menos tiempo de CPU, y lanzar y sacar una captura de una página pequeña lleva 20 milisegundos.",
+        "por_que_importa": "El grafo ya tenía las tres piezas: el navegador como herramienta de agente desde el 2026-10-02, el raspado libre desde el 2026-09-11, y Blood, en el que está escrito, lo cubrimos el 2026-12-13. Aquí se juntan: 933 páginas en 29 MB frente a 1.011 MB de Chromium sin interfaz, 3,8 segundos frente a 14,5. Creado el 2026-12-25, su README dice lo que casi nadie dice: los sitios que bloquean bots lo bloquearán también, no se esconde, vídeo y audio no funcionan, y no está auditado; además publica el script con el que se reproduce la comparativa.",
+        "madurez_senales": "793 estrellas · 40 forks · JavaScript · creado 2026-12-25 · último push 2026-12-26 · MIT · 30 abiertas (incidencias y PRs) · topics: `automation`, `blood`, `browser`, `cdp`, `headless-browser`, `mcp`, `playwright`, `puppeteer`, `selenium`, `web-scraping` · rama `main` · 12.005 KB · posición 2 en Trendshift · 7,6 veces más rápido en 100 pasadas de un script de Puppeteer según el README (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — un comando con `npx`, sin Chrome que descargar ni driver que instalar.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:context-dot-dev/blood-browser",
+          "rel": "uses",
+          "dst": "repo:anomalyco/blood",
+          "primera_mencion": "2026-12-13"
+        },
+        {
+          "src": "repo:context-dot-dev/blood-browser",
+          "rel": "implements",
+          "dst": "concept:headless-browser-for-ai",
+          "primera_mencion": "2026-10-02"
+        },
+        {
+          "src": "repo:context-dot-dev/blood-browser",
+          "rel": "relevant_to",
+          "dst": "concept:web-scraping-oss",
+          "primera_mencion": "2026-09-11"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "context-dot-dev-blood-browser",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "GoogleCloudPlatform/knowledge-compiler",
+      "url": "https://github.com/GoogleCloudPlatform/knowledge-compiler",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "compilador de conocimiento de Google Cloud: convierte presentaciones, PDF, documentos de Office, páginas web y notas de una sesión de trabajo en una wiki local de Markdown enlazado sobre el formato abierto OKF v0.3, con un visor de grafo 3D en WebGL a 60 fotogramas por segundo y sin backend de nube. Trae diez skills que se instalan en Antigravity, Gemini CLI, Claude Code, Cursor, Copilot, Codex, OpenCode, Hermes Agent y OpenClaw; la wiki se lee en Obsidian; e incluye utilidades de línea de comandos (`vault-lint`, `vault-query`, `vault-correct`, `vault-extract`, `vault-graph`) y un servidor MCP opcional. La consulta usa Okapi BM25 con un índice raíz de unos 500 tokens y saltos de uno o dos enlaces en lugar de meter el contexto entero en la ventana; cada nota guarda su fecha de verificación y las notas obsoletas se marcan con su sustituta.",
+        "por_que_importa": "Es el mismo problema que resuelve este boletín y el vault donde vive: memoria local en Markdown, con grafo y procedencia. Lo aprovechable es que la verdad actual se corrija sin borrar lo que se dijo aquel día: cada nota guarda su fecha de verificación y las obsoletas se marcan con su sustituta. El grafo ya seguía este hilo: el 2026-08-24 anotó la memoria de agente apoyada en ontología, el 2026-09-25 el compilador como contexto de agente y el 2026-10-27 el complemento con Obsidian. Y que el README nombre a Hermes Agent entre los agentes que instalan sus skills recuerda que repartir por SKILL.md ya es un canal de primera clase.",
+        "madurez_senales": "715 estrellas · 41 forks · Python · creado 2026-11-04 · último push 2026-12-24 · Apache-2.0 · 2 abiertas (incidencias y PRs) · topics: `agent-memory`, `agent-skills`, `knowledge-graph`, `llm-wiki`, `obsidian`, `okf`, `open-knowledge-format`, `markdown` · rama `main` · 2.333 KB · versión 1.4.6 · posición 20 en Trendshift · vault de ejemplo con 21 notas, 32 archivos Markdown, 434 enlaces relativos y 10 diagramas Mermaid · pide Python 3.10 o posterior (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**probar** — instalar las skills en un vault de prueba y pasar `vault-lint --strict` para ver si el formato aguanta.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:GoogleCloudPlatform/knowledge-compiler",
+          "rel": "implements",
+          "dst": "concept:knowledge-compiler-agent-context",
+          "primera_mencion": "2026-09-25"
+        },
+        {
+          "src": "repo:GoogleCloudPlatform/knowledge-compiler",
+          "rel": "implements",
+          "dst": "concept:ontology-grounded-agent-memory",
+          "primera_mencion": "2026-08-24"
+        },
+        {
+          "src": "repo:GoogleCloudPlatform/knowledge-compiler",
+          "rel": "complements",
+          "dst": "concept:obsidian-agent-memory",
+          "primera_mencion": "2026-10-27"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "googlecloudplatform-knowledge-compiler",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "pingdotgg/t3os",
+      "url": "https://github.com/pingdotgg/t3os",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "imagen sobre Ubuntu 26.04 Server, con los parches puestos para que un agente de código no choque con permisos: instala Claude Code, Codex y T3 Code, deja `sudo` sin contraseña, se mantiene despierto, se reinicia tras un fallo y solo admite SSH con tu clave. El README lo dice sin rodeos: no es una distribución nueva, es un montón de parches; el instalador borra el disco; el disco no va cifrado; y el ordenador manda un aviso anónimo de instalación que se puede apagar. La primera parte del documento la firma su autor, theo, y avisa de que todo lo que viene debajo lo escribieron sus modelos.",
+        "por_que_importa": "Plantea el arnés al revés de lo habitual: en vez de ir abriendo permisos en tu máquina, dedica una máquina entera y entrega el control. El grafo ya venía anotando el agente sin sandbox el 2026-12-03 y el concepto de sistema operativo para agentes el 2026-08-14, y es aquí donde el riesgo se nombra sin adornos: instalador que borra el disco, disco sin cifrar, sudo sin contraseña y un aviso anónimo de instalación. Para el lector el interés no está en la imagen sino en el formato del documento: la advertencia antes que la promesa y una línea visible que separa lo que firma su autor de lo que escribieron sus modelos.",
+        "madurez_senales": "940 estrellas · 57 forks · Python · creado 2026-12-21 · último push 2026-12-26 · MIT · 39 abiertas (incidencias y PRs) · topics: `ai-agents`, `autoinstall`, `claude-code`, `codex`, `computer-use`, `homelab`, `mini-pc`, `self-hosted`, `ubuntu` · rama `main` · 691 KB · posición 6 en Trendshift · pide un PC con 8 GB de memoria y 128 GB de disco, 256 GB recomendado · el propio README calcula entre 30 y 60 minutos de instalación (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — la sección de seguridad y la línea que separa lo escrito por el autor de lo escrito por sus modelos; instalarlo pide un PC que se pueda borrar.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:pingdotgg/t3os",
+          "rel": "implements",
+          "dst": "concept:agent-os",
+          "primera_mencion": "2026-08-14"
+        },
+        {
+          "src": "repo:pingdotgg/t3os",
+          "rel": "complements",
+          "dst": "repo:pingdotgg/t3code",
+          "primera_mencion": "2026-08-09"
+        },
+        {
+          "src": "repo:pingdotgg/t3os",
+          "rel": "risk",
+          "dst": "concept:unsandboxed-agent-execution",
+          "primera_mencion": "2026-12-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "pingdotgg-t3os",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "zalify/offdesk",
+      "url": "https://github.com/zalify/offdesk",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "sistema para montar un equipo de agentes en tus propias máquinas. Un Hub en Rust con SQLite guarda agentes, roles, reglas, memoria y encargos; un nodo por máquina abre sesiones reales de Claude Code, Codex o Antigravity en tmux (o en un PTY propio en Windows) y teclea las instrucciones en la terminal. La conversación no se copia: el nodo lee el archivo de sesión del motor cada 250 milisegundos y el estado llega por hooks; un traspaso entre agentes crea un encargo con condición de aceptación y el receptor devuelve evidencia. La escritura en una terminal viva pasa comprobaciones previas (máquina accesible, motor corriendo, nadie tecleando, ningún diálogo de confirmación en pantalla), con cada mensaje escrito como mucho una vez. El canal entre la app y el Hub va cifrado con Noise IK, X25519 y ChaCha20-Poly1305, y el README avisa de que no está auditado de forma independiente.",
+        "por_que_importa": "El grafo ya anotó el equipo de agentes autoalojado el 2026-09-15, el plano de control del arnés el 2026-11-03 y la competencia con alma el 2026-12-25. Lo aprovechable son sus ocho decisiones de diseño, cada una con lo que cuesta y dónde se para: no reimplementar el bucle del motor para no copiar el arranque de sesión, y no tomar nunca el silencio por trabajo terminado. Ese formato, con el precio al lado de cada elección, sirve para enseñar a justificar decisiones. El canal va cifrado con Noise IK, X25519 y ChaCha20-Poly1305, sin auditoría independiente según el propio README; y el negocio se declara: todo MIT y una nube de pago, cerrada, para tareas compartidas.",
+        "madurez_senales": "306 estrellas · 84 forks · Rust · creado 2026-03-15 · último push 2026-12-26 · MIT · 9 abiertas (incidencias y PRs) · sin topics · rama `main` · 77.092 KB · +71 hoy en Trending · Hub, nodo, CLI, cifrado y renderizador de terminal en Rust, interfaz en React y Tauri 2 · el servicio de nube opcional es invitado y cerrado (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**leer** — las ocho decisiones de diseño con su coste y el protocolo de traspaso con condición de aceptación.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:zalify/offdesk",
+          "rel": "implements",
+          "dst": "concept:multi-agent-self-hosted",
+          "primera_mencion": "2026-09-15"
+        },
+        {
+          "src": "repo:zalify/offdesk",
+          "rel": "implements",
+          "dst": "concept:agent-harness-control-plane",
+          "primera_mencion": "2026-11-03"
+        },
+        {
+          "src": "repo:zalify/offdesk",
+          "rel": "competes_with",
+          "dst": "repo:yetone/alma",
+          "primera_mencion": "2026-12-25"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zalify-offdesk",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "openai/openai-live-esp32",
+      "url": "https://github.com/openai/openai-live-esp32",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "SDK experimental de la API Live de OpenAI para placas ESP32-S3: una biblioteca C portátil de protocolo más un adaptador WebRTC y Opus para ESP-IDF, y ejemplos para Waveshare AMOLED en 1,8 y 1,75 pulgadas, M5Stack CoreS3 LITE, StackChan con cámara y servos, ESP-Mosaico y un auricular sin pantalla Sonatino. La sesión usa el protocolo JSON de oferta y respuesta de la API Live sobre WebRTC, con audio Opus y vídeo H.264 opcional; por defecto el modelo de delante es `gpt-live-1.2` y el trabajo delegado va a `gpt-6-luna`. El README lo etiqueta en la primera línea: proyecto experimental, sin soporte oficial de OpenAI y sin garantía de estabilidad.",
+        "por_que_importa": "Un proveedor de modelos publicando código a nivel de dispositivo, con placa, altavoz y micrófono concretos, es la señal más clara de que la voz deja de ser una función del navegador y pasa al hardware: el grafo ya seguía la voz en tiempo real desde el 2026-08-31, y WebRTC y el arnés abierto de hardware, ambos desde el 2026-09-19. Y sirve como caso de cómo se lee una muestra así: el README la etiqueta en la primera línea como proyecto experimental, sin soporte oficial ni garantía de estabilidad, y esa etiqueta evita confundir un experimento con una oferta.",
+        "madurez_senales": "485 estrellas · 57 forks · C · creado 2026-10-05 · último push 2026-12-26 · Apache-2.0 · 1 abierta (incidencias y PRs) · sin topics · rama `main` · 1.131 KB · posición 7 en Trendshift · audio PCM mono de 24 kHz en 16 bits con signo, Opus sobre SRTP · seis ejemplos de dispositivo y un ejemplo de firmware de prueba para QEMU (verificado vía GitHub API; README en `main`).",
+        "accion_sugerida": "**explorar** — el adaptador de ESP-IDF y el ejemplo de M5Stack; para probarlo hace falta placa y clave del Live API.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:openai/openai-live-esp32",
+          "rel": "implements",
+          "dst": "concept:realtime-voice-agent",
+          "primera_mencion": "2026-08-31"
+        },
+        {
+          "src": "repo:openai/openai-live-esp32",
+          "rel": "uses",
+          "dst": "protocol:webrtc",
+          "primera_mencion": "2026-09-19"
+        },
+        {
+          "src": "repo:openai/openai-live-esp32",
+          "rel": "relevant_to",
+          "dst": "concept:open-hardware-agent-harness",
+          "primera_mencion": "2026-09-19"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "openai-openai-live-esp32",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "anomalyco/bloodshot",
+      "url": "https://github.com/anomalyco/bloodshot",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(984 estrellas, último push 2026-12-26, C) — otro proyecto de anomalyco escrito en Blood: modelado 3D, trazado de caminos, simulación, compositor 2D y mezcla de sonido en un binario de unos 5 MB, con fotogramas deterministas que se pueden repartir entre máquinas — señales: https://github.com/anomalyco/bloodshot",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/anomalyco/bloodshot",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "anomalyco-bloodshot",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "yushui2022/Moltskin-Browser",
+      "url": "https://github.com/yushui2022/Moltskin-Browser",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(571 estrellas, último push 2026-12-26, Python) — navegador anti-detección de huella con Chromium 159 parcheado en C++, perfiles aislados, proxies y 71 herramientas MCP declaradas para agentes — señales: https://github.com/yushui2022/Moltskin-Browser",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/yushui2022/Moltskin-Browser",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "yushui2022-moltskin-browser",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "elvisc06/antigravity-context-viewer",
+      "url": "https://github.com/elvisc06/antigravity-context-viewer",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.035 estrellas, último push 2026-12-26, JavaScript) — inspector de la ventana de contexto y de las cuotas de 5 horas y 7 días para Antigravity, con cambio automático de cuenta y +213 estrellas hoy — señales: https://github.com/elvisc06/antigravity-context-viewer",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/elvisc06/antigravity-context-viewer",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "elvisc06-antigravity-context-viewer",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "apple-aiml-research/ml-sharp",
+      "url": "https://github.com/apple-aiml-research/ml-sharp",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(9.880 estrellas, último push 2026-09-11, Python) — una sola fotografía convertida en una escena de gaussianas 3D en menos de un segundo, con +220 estrellas hoy — señales: https://github.com/apple-aiml-research/ml-sharp",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/apple-aiml-research/ml-sharp",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "apple-aiml-research-ml-sharp",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "nv-tlabs/kimodo",
+      "url": "https://github.com/nv-tlabs/kimodo",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.828 estrellas, último push 2026-10-15, Python) — modelo de difusión de movimiento para humanoides y robots, controlable con texto, poses y trayectorias, con +28 estrellas hoy — señales: https://github.com/nv-tlabs/kimodo",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/nv-tlabs/kimodo",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nv-tlabs-kimodo",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "thisnick/agent-wechat",
+      "url": "https://github.com/thisnick/agent-wechat",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(759 estrellas, último push 2026-12-26, Rust) — cliente de WeChat alternativo escrito en Rust con aplicación de escritorio, CLI, API HTTP y complemento para agentes, sin el cliente oficial ni automatización de interfaz — señales: https://github.com/thisnick/agent-wechat",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/thisnick/agent-wechat",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "thisnick-agent-wechat",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "sergebulaev/linkedin-skills",
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(6.862 estrellas, último push 2026-12-23, Python) — doce skills para escribir, comentar y publicar en LinkedIn con aprobación previa, y paquetes hermanos para otras seis redes: la verticalización de las skills como producto — señales: https://github.com/sergebulaev/linkedin-skills",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/sergebulaev/linkedin-skills",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sergebulaev-linkedin-skills",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "Revealer-team/Terminus",
+      "url": "https://github.com/Revealer-team/Terminus",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(391 estrellas, último push 2026-12-26, Objective-C) — puesto 18 del día en Trendshift, sin descripción en la API y sin README accesible en su rama principal — señales: https://github.com/Revealer-team/Terminus",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Revealer-team/Terminus",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "revealer-team-terminus",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 14,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "14/14 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
