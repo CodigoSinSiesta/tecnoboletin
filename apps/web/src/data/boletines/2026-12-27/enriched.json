@@ -1,0 +1,461 @@
+{
+  "version": 2,
+  "date": "2026-12-27",
+  "boletin_origen": "2026-12-27-trending.md",
+  "resumen_ejecutivo": "- El día lo sostiene la verificación, no la novedad: un marco de evaluaciones mantenido por el instituto de seguridad del Reino Unido, un bucle de investigación que gradúa cada paso de la prueba en genealogía y un compilador con dos días de vida que pide confianza en su propio banco de pruebas.\n- Trendshift sirvió hoy una portada contaminada: once de sus veinticinco fichas son de relleno, nueve con descripciones que repiten palabras clave y dos sin descripción; en dos comprobadas por la API, las cuentas se crearon el mismo día (2026-06-10) y tienen cero y un fork. Se descartaron del análisis y quedan registradas como caso.\n- En GitHub Trending casi todo es reentrada de esta semana; los hallazgos con más recorrido son herramientas de larga vida que vuelven a portada (OR-Tools, Reactive Resume, gptme, EdgarTools).\n- Fuentes consultadas: Trendshift daily (25 items, 11 descartados por relleno o spam de palabras clave), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 96 candidatos únicos entre ambas fuentes), GitHub API (17 repos verificados, 14 README descargados desde la rama por defecto de cada repositorio). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "rysana-os/ftlc",
+      "url": "https://github.com/rysana-os/ftlc",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "compilador de C23 y C++23 con runtime y biblioteca propios, distribuido como binarios estáticos para Linux x86-64 y arm64, macOS, Windows y WebAssembly, que se instala con una línea de `curl` a un script. Sin dependencias, optimiza por defecto, compila en todos los núcleos y va directo a código máquina; sus plugins se enlazan dentro del compilador y pueden leer archivos, comprobar tipos y generar código. El README afirma que se ha probado contra GCC y Clang en decenas de millones de programas y proyectos reales, y ofrece diagnósticos con arreglo automático, lints y salida en JSON. Licencia MIT con excepción de runtime, más rutinas matemáticas de LLVM y Arm bajo Apache 2.0; la marca registrada obliga a renombrar una versión modificada.",
+        "por_que_importa": "Es el segundo compilador nuevo que asoma este mes con afirmaciones fuertes. Sobre el riesgo de fondo ya avisamos el 2026-12-12: es un problema recurrente cuando el rendimiento lo declara el propio autor y no hay banco de pruebas público, y aquí el README tampoco lo publica. Lo verificable hoy es la presentación (plugins dentro del compilador, binarios estáticos, excepción de runtime) frente a 308 incidencias abiertas y una API que devuelve NOASSERTION para la licencia. Buena excusa para enseñar a leer una promesa de rendimiento sin medición independiente.",
+        "madurez_senales": "1.151 estrellas · 79 forks · C++ · creado 2026-12-25 · último push 2026-12-27 · licencia MIT con excepción de runtime (la API devuelve `NOASSERTION`; leído en `LICENSE`) · 308 abiertas (incidencias y PRs) · sin topics · rama `master` · 2.194 KB · posición 17 en Trendshift · el README está en `readme.md`, en minúsculas, y el de mayúsculas devuelve 404 (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — el README y la nota de licencia; probarlo pide descargar un binario sin auditar mediante `curl`.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:rysana-os/ftlc",
+          "rel": "relevant_to",
+          "dst": "concept:new-compiler-wave",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:rysana-os/ftlc",
+          "rel": "risk",
+          "dst": "problem:self-reported-benchmark",
+          "primera_mencion": "2026-12-12"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "rysana-os-ftlc",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "UKGovernmentBEIS/inspect_ai",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "marco de evaluación de modelos creado por el Instituto de Seguridad de la IA del Reino Unido: componentes incorporados de ingeniería de prompts, uso de herramientas, diálogo de varios turnos y evaluaciones calificadas por modelo, ampliables con paquetes de Python, más una colección de más de 200 evaluaciones listas para ejecutar sobre cualquier modelo. La documentación se publica también como `llms.txt`, `llms-guide.txt` y `llms-full.txt` pensados para agentes de código, y cada página se sirve en Markdown añadiendo `.md` a la ruta. El desarrollo usa `uv` y pide Python 3.11.5 o posterior; la interfaz web vive en un subproyecto TypeScript aparte.",
+        "por_que_importa": "Un organismo público manteniendo el arnés es la versión institucional de una idea que ya cubrimos: la evaluación como infraestructura el 2026-10-24 y el desarrollo guiado por evaluaciones el 2026-08-14. Que el propio repositorio sirva la documentación en llms.txt y en Markdown (añadiendo .md a la ruta) dice dónde se ha movido la expectativa de quien escribe código. Para quien monta su primer bucle de evaluaciones, el catálogo de más de 200 pruebas listas es más barato que diseñarlas de cero. A tener en cuenta antes de clonar: 592 incidencias abiertas y 523.982 KB de repositorio.",
+        "madurez_senales": "3.679 estrellas · 1.202 forks · Python · creado 2023-11-14 · último push 2026-12-27 · MIT · 592 abiertas (incidencias y PRs) · sin topics · rama `main` · 523.982 KB · más de 200 evaluaciones preconstruidas · +18 hoy en Trending, posición 10 de la rebanada de Python (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — lanzar una de las evaluaciones preconstruidas contra un modelo propio y comparar el resultado con un bucle de comprobaciones casero.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:UKGovernmentBEIS/inspect_ai",
+          "rel": "implements",
+          "dst": "concept:llm-evaluation",
+          "primera_mencion": "2026-10-24"
+        },
+        {
+          "src": "repo:UKGovernmentBEIS/inspect_ai",
+          "rel": "relevant_to",
+          "dst": "concept:eval-driven-development",
+          "primera_mencion": "2026-08-14"
+        },
+        {
+          "src": "repo:UKGovernmentBEIS/inspect_ai",
+          "rel": "enables",
+          "dst": "concept:public-sector-ai-evals",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ukgovernmentbeis-inspect-ai",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "google/or-tools",
+      "url": "https://github.com/google/or-tools",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "suite de optimización combinatoria de Google: dos solucionadores de programación por restricciones (CP y CP-SAT), dos de programación lineal (Glop y PDLP), envoltorios sobre solucionadores comerciales y libres mediante MPSolver y MathOpt, algoritmos de empaquetado, cobertura de conjuntos y mochila, problemas del viajante y de rutas de vehículos, y algoritmos de grafos como caminos mínimos y flujo de coste mínimo. Está escrito en C++, con envoltorios en Python, C# y Java, y se compila con Bazel o CMake.",
+        "por_que_importa": "En una portada copada de arneses y skills, el cuarto puesto es la biblioteca que resuelve justo lo que un modelo hace peor: asignaciones, horarios y rutas con restricciones. Lleva desde 2015 y cubre programación por restricciones, programación lineal, empaquetado y flujo en red, así que no es una promesa nueva. La frontera interesante: el modelo puede escribir el modelo de optimización, pero no resolverlo, y comprobar si una respuesta es óptima sigue siendo trabajo de un solucionador. Los nombres raros del catálogo (CP-SAT, Glop, PDLP) son los solucionadores incluidos, no conceptos que haya que dominar para usar el envoltorio de Python.",
+        "madurez_senales": "15.533 estrellas · 2.703 forks · C++ · creado 2015-02-21 · último push 2026-12-24 · Apache-2.0 · 141 abiertas (incidencias y PRs) · topics: `combinatorial-optimization`, `linear-programming`, `operations-research`, `optimization`, `or-tools` · rama `main` · 1.321.377 KB · posición 25 en Trendshift · +207 hoy en Trending, posición 4 de la portada (verificado vía GitHub API).",
+        "accion_sugerida": "**explorar** — los ejemplos de CP-SAT en Python; un problema de asignación real se modela en decenas de líneas.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:google/or-tools",
+          "rel": "implements",
+          "dst": "concept:combinatorial-optimization",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:google/or-tools",
+          "rel": "implements",
+          "dst": "concept:constraint-programming",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "google-or-tools",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "mattprusak/autoresearch-genealogy",
+      "url": "https://github.com/mattprusak/autoresearch-genealogy",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "conjunto de instrucciones, plantillas y guías para investigar antepasados con un agente (Claude Code, Codex, Gemini, Cursor o el propio ChatGPT): veinte prompts de autoresearch, cada uno con objetivo, algo que medir, una comprobación y límites; veinticinco guías de archivo por país, once flujos de trabajo, catorce documentos de método y una plantilla de bóveda de veinte notas para Obsidian. Tres scripts que funcionan sin red y sin modelo leen un archivo GEDCOM y no lo modifican: `check` dice cuánto del árbol está probado y cuál es el paso débil que sostiene a más antepasados, `questions` redacta preguntas para los familiares y `page` genera una página web para la familia. Cada paso se clasifica como `strong_signal`, `moderate_signal`, `speculative` o `unsourced`, y la guía de privacidad pide quitar a las personas vivas antes de pasar nada a un modelo. El método sale de una investigación real en la que un árbol pasó de 64 a más de 400 antepasados directos en tres días con varios ayudantes.",
+        "por_que_importa": "La genealogía no tiene compilador, dice el README, así que las comprobaciones son otros registros, un lector nuevo y tres scripts que leen un GEDCOM sin modificarlo. Es el traslado más limpio del bucle de verificación que ya seguimos el 2026-11-06 a un dominio donde la máquina no puede decir si el resultado está bien; las skills por dominio también tienen recorrido, las cubrimos el 2026-08-30. Lo copiable es la parte incómoda: clasificar la evidencia en cuatro niveles (fuerte, moderada, especulativa, sin fuente) y decir cuántos antepasados dependen de cada paso flojo.",
+        "madurez_senales": "1.704 estrellas · 182 forks · Python · creado 2026-03-18 · último push 2026-12-25 · MIT · 5 abiertas (incidencias y PRs) · sin topics · rama `main` · 728 KB · +51 hoy en Trending · 20 prompts, 25 guías de archivo, 11 flujos de trabajo, 14 documentos de método y una bóveda de ejemplo de 20 notas · los scripts piden Python 3.9 o posterior (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — el documento de lecciones del campo y la tabla de grados de prueba; los tres scripts se pueden ejecutar sobre el árbol inventado del repositorio.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:mattprusak/autoresearch-genealogy",
+          "rel": "implements",
+          "dst": "concept:evidence-graded-research",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:mattprusak/autoresearch-genealogy",
+          "rel": "uses",
+          "dst": "concept:verification-loop",
+          "primera_mencion": "2026-11-06"
+        },
+        {
+          "src": "repo:mattprusak/autoresearch-genealogy",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skills-by-domain",
+          "primera_mencion": "2026-08-30"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "mattprusak-autoresearch-genealogy",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "reactive-resume/reactive-resume",
+      "url": "https://github.com/reactive-resume/reactive-resume",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "constructor de currículums y cartas cuya versión 6 suma un asistente de IA con proveedor a elección (OpenAI, Anthropic, Gemini, OpenRouter, Ollama), revisión de estilo opcional, ajuste del currículum a una oferta guardada, API REST y servidor MCP para gestionar documentos, importar, exportar, comprobar y seguir candidaturas, y un repositorio hermano con 32 skills de escritura de currículum y búsqueda de empleo. Licencia MIT, sin rastreo ni nivel de pago; el hospedaje propio se hace con Docker y el autor ofrece aparte un servicio gestionado.",
+        "por_que_importa": "La señal no es el asistente, es que una aplicación de consumo sin nada de agentes en el nombre publique un servidor MCP y 32 skills con los mismos verbos que usa su interfaz. Ya cubrimos el protocolo MCP el 2026-09-21 y la skill como unidad de distribución el 2026-12-05; esto es la verticalización de esa idea en software que ya tenía público antes del protocolo. Sirve para pensar cómo se reparte una capacidad nueva entre la aplicación y el canal para agentes. Detalle práctico: la versión 6 obliga a migrar desde la 5.",
+        "madurez_senales": "46.988 estrellas · 5.072 forks · TypeScript · creado 2020-03-25 · último push 2026-12-27 · MIT · 10 abiertas (incidencias y PRs) · topics: `agent-skills`, `dsh-plugin`, `mcp-server`, `react`, `resume-builder`, `self-hosted`, `typescript` · rama `main` · 2.487.073 KB · +18 hoy en Trending, posición 19 de la rebanada de TypeScript (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — la guía del servidor MCP y el catálogo de skills del repositorio hermano; probarlo es un `docker pull`.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:reactive-resume/reactive-resume",
+          "rel": "integrates",
+          "dst": "protocol:mcp",
+          "primera_mencion": "2026-09-21"
+        },
+        {
+          "src": "repo:reactive-resume/reactive-resume",
+          "rel": "relevant_to",
+          "dst": "concept:skill-as-distribution-unit",
+          "primera_mencion": "2026-12-05"
+        },
+        {
+          "src": "repo:reactive-resume/reactive-resume",
+          "rel": "implements",
+          "dst": "concept:agent-skills-in-consumer-apps",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "reactive-resume-reactive-resume",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "gptme/gptme",
+      "url": "https://github.com/gptme/gptme",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "agente de terminal con herramientas locales (shell, Python con consola interactiva, parche incremental, navegador por Playwright, control de escritorio) que funciona a la vez como cliente y como servidor MCP: descubre servidores externos como herramientas y expone su propio shell, su consola y sus archivos a otros clientes. Suma plugins en paquetes de Python, «lecciones» que se inyectan según el contexto y las palabras clave, y un generador de agentes autónomos con temporizador diario. La versión v0.39.0 del 2 de diciembre añade herramientas MCP para agentes de código, modo de voz en tiempo real y ganchos para turnos bloqueados.",
+        "por_que_importa": "Existe desde 2023 y vuelve a portada sin cambiar el discurso, con dos ideas que la camada de 2026 presenta como nuevas: lecciones que se cargan según el contexto y el propio agente expuesto como servidor MCP. Esa segunda idea la cubrimos el 2026-12-24, y el terminal para agentes de código el 2026-10-08; aquí ya funcionaba como cliente y servidor a la vez. Sirve como línea base para separar lo que de verdad se añadió este año (voz en tiempo real, ganchos para turnos bloqueados) de lo que ya estaba resuelto en un proyecto pequeño con licencia MIT.",
+        "madurez_senales": "4.594 estrellas · 554 forks · Python · creado 2023-03-24 · último push 2026-12-27 · MIT · 108 abiertas (incidencias y PRs) · topics: `agent`, `llm-agent`, `cli`, `local-first`, `openrouter`, `terminal`, entre otros · rama `master` · 211.202 KB · +18 hoy en Trending, posición 18 de la rebanada de Python · versión v0.39.0 del 2026-12-02 (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — instalar con `pip install gptme` y generar un agente con temporizador; el modo servidor MCP se lanza con un comando aparte.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:gptme/gptme",
+          "rel": "implements",
+          "dst": "concept:terminal-for-coding-agents",
+          "primera_mencion": "2026-10-08"
+        },
+        {
+          "src": "repo:gptme/gptme",
+          "rel": "implements",
+          "dst": "concept:terminal-as-mcp-server",
+          "primera_mencion": "2026-12-24"
+        },
+        {
+          "src": "repo:gptme/gptme",
+          "rel": "relevant_to",
+          "dst": "concept:coding-agent-harness",
+          "primera_mencion": "2026-12-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "gptme-gptme",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(20.054 estrellas, último push 2026-12-27, Python) — reentrada con crecimiento fuerte: tenía 17.303 estrellas el 25 de diciembre y hoy es el primer puesto de la portada con +1.276 en un día; es el radar de noticias propio que este boletín ya leyó el día 25 — señales: https://github.com/Thysrael/Horizon",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Thysrael/Horizon",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "thysrael-horizon",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "LiteLoaderCC/LiteloaderCC",
+      "url": "https://github.com/LiteLoaderCC/LiteloaderCC",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(418 estrellas, último push 2026-12-27, JavaScript) — cargador de plugins para la aplicación de escritorio de Claude, nacido de un bloqueo de cuentas, con un plugin que declara haber medido el envío de datos del cliente; licencia AGPL con un anexo que prohíbe el uso a Anthropic y aviso de que su instalador no va firmado — señales: https://github.com/LiteLoaderCC/LiteloaderCC",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/LiteLoaderCC/LiteloaderCC",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "liteloadercc-liteloadercc",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "googlecolab/colab-mcp",
+      "url": "https://github.com/googlecolab/colab-mcp",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.188 estrellas, último push 2026-06-23, Python) — servidor MCP que conecta un agente local con una sesión de Colab abierta en el navegador; interesante y parado desde hace medio año — señales: https://github.com/googlecolab/colab-mcp",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/googlecolab/colab-mcp",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "googlecolab-colab-mcp",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "dgunning/edgartools",
+      "url": "https://github.com/dgunning/edgartools",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(3.082 estrellas, último push 2026-12-26, Python) — lee los registros de la bolsa de Estados Unidos en Python sin clave de API, con estados financieros normalizados, búsqueda de texto completo, servidor MCP y skill propios; límite de diez peticiones por segundo de la propia bolsa — señales: https://github.com/dgunning/edgartools",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/dgunning/edgartools",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "dgunning-edgartools",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "ZepiGit/Usage-Limit-Viewer-Mobile",
+      "url": "https://github.com/ZepiGit/Usage-Limit-Viewer-Mobile",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(448 estrellas, último push 2026-12-27, Kotlin) — aplicación para Android y iOS que muestra los límites de uso y las recargas pendientes de varias cuentas de IA en widgets y en la barra de estado — señales: https://github.com/ZepiGit/Usage-Limit-Viewer-Mobile",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/ZepiGit/Usage-Limit-Viewer-Mobile",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zepigit-usage-limit-viewer-mobile",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "xmanrui/dsh-im",
+      "url": "https://github.com/xmanrui/dsh-im",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.226 estrellas, último push 2026-12-27, JavaScript) — conecta bots de mensajería de nueve plataformas, Telegram y WhatsApp incluidas, a DeepSeek Harness escaneando un código o con credenciales, con panel y envío de tareas — señales: https://github.com/xmanrui/dsh-im",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/xmanrui/dsh-im",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "xmanrui-dsh-im",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "89luca89/distrobox",
+      "url": "https://github.com/89luca89/distrobox",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(13.323 estrellas, último push 2026-12-26, Go) — cualquier distribución de Linux en el terminal con contenedores y el directorio personal compartido; vuelve a portada sin novedad en el README — señales: https://github.com/89luca89/distrobox",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/89luca89/distrobox",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "89luca89-distrobox",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "MyLuxy/overdrive",
+      "url": "https://github.com/MyLuxy/overdrive",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.783 estrellas, último push 2026-12-26, JavaScript) — tienda de juegos caseros para PlayStation 5, reescrita desde su propio binario, sin licencia declarada en la API — señales: https://github.com/MyLuxy/overdrive",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/MyLuxy/overdrive",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "myluxy-overdrive",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 14,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "14/14 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}

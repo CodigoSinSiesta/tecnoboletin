@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-27",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "inspect_ai convierte la evaluación en infraestructura pública",
+  "posicionamiento": "La verificación deja de ser accesorio y pasa a ser el criterio que ordena el día: un marco estatal la convierte en infraestructura reutilizable, un proyecto de genealogía la gradúa en niveles de evidencia y un compilador nuevo pide confianza sin publicar su banco de pruebas. Lo que se puede comprobar separa a unos de otros.",
+  "convergencia_stack_css": "Ninguna pieza del stack local-first se renueva hoy; lo más cercano es reactive-resume ofreciendo Ollama como proveedor del asistente y gptme como agente de terminal con herramientas locales. Ambas son señales de que el canal local ya se vende como opción por defecto, no como experimento.",
+  "cruzado_grafo": "Estrenan entrada cinco nodos: public-sector-ai-evals, evidence-graded-research, agent-skills-in-consumer-apps, combinatorial-optimization y constraint-programming. Se refuerzan self-reported-benchmark (2026-12-12), verification-loop (2026-11-06) y llm-evaluation (2026-10-24), con menciones previas reales.",
+  "tendencias_5_boletines": "La línea de ayer, que premiaba la verificación barata frente a la demo, se prolonga y se afina: el arnés estatal convierte esa evaluación en infraestructura y la genealogía la gradúa en niveles de evidencia. El eje se sostiene dos días seguidos; hoy se suma la aplicación vertical en currículums.",
+  "alertas": [
+    "ftlc no publica banco de pruebas y su API devuelve NOASSERTION como licencia: 308 incidencias abiertas no compensan esa opacidad.",
+    "inspect_ai arrastra 592 incidencias abiertas y ~512 MB de repositorio; el catálogo de 200 evaluaciones es cómodo pero el coste de clonarlo no es trivial.",
+    "La portada de Trendshift llegó contaminada: 11 de 25 fichas eran relleno, nueve con palabras clave repetidas y dos sin descripción, descartadas del análisis.",
+    "or-tools (2015) y gptme (2023) vuelven a portada sin novedad sustantiva: útiles como línea base, no como noticia del día.",
+    "reactive-resume v6 obliga a migrar desde la v5; el salto de versión no es solo el asistente de IA."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 1,
+      "razon": "El catálogo de más de 200 evaluaciones listas y la documentación en llms.txt lo hacen la puerta de entrada más barata para montar un primer bucle de evaluación."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 0,
+      "razon": "Licencia sin resolver y rendimiento declarado por el autor: esperar a un banco de pruebas independiente antes de darle peso frente a compiladores asentados."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 3,
+      "razon": "Los cuatro niveles de evidencia y el recuento de antepasados que dependen de cada paso flojo son lo más trasladable a cualquier sistema experimental."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 4,
+      "razon": "Ejemplo limpio de cómo una app de consumo reparte una capacidad nueva entre su interfaz y un canal para agentes (API REST + servidor MCP + 32 skills)."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 5,
+      "razon": "Sirve de vara para separar lo realmente nuevo del año de lo que un proyecto MIT pequeño ya resolvía en 2023."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}
