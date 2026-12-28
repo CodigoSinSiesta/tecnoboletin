@@ -1,0 +1,449 @@
+{
+  "version": 2,
+  "date": "2026-12-28",
+  "boletin_origen": "2026-12-28-trending.md",
+  "resumen_ejecutivo": "- El día lo abre un detalle que llevaba ocho años dentro de Meta: su sistema de diseño se publica en abierto con 150 componentes, y su argumento no es el catálogo sino que personas y agentes construyan con el mismo utillaje.\n- GitHub Trending repite casi entero la víspera: los cinco primeros puestos ya estaban ayer, y lo nuevo con sustancia son cinco piezas (astryx, Warp, tinyasr, el skill de genealogía soviética y OpenFactory) más un banco de herramientas cuantitativas que reabre la discusión de código abierto con puerta.\n- Trendshift vuelve a servir portada contaminada: cinco fichas de esta edición comparten la misma plantilla china para saltarse la política del prompt, con la versión v4.2.0 y el mismo «autotest al 100 %», y se descartan del análisis. Queda anotado como el mismo patrón de relleno que ayer.\n- Fuentes consultadas: Trendshift daily (25 items, 5 descartados por plantilla repetida), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 64 candidatos únicos entre ambas fuentes), GitHub API (15 repos verificados, 12 README descargados desde la rama por defecto de cada repositorio). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "meta/astryx",
+      "url": "https://github.com/meta/astryx",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "sistema de diseño en abierto hecho en React 19 y StyleX, en estado beta, que según su README creció ocho años dentro de Meta hasta ser el más usado de la empresa: más de 150 componentes accesibles, temas de marca, modo oscuro, plantillas y una interfaz de línea de órdenes en un solo conjunto. Se importa CSS ya compilado y componentes tipados, sin plugin de compilación ni biblioteca de estilos que adoptar, y el README sostiene que personas y asistentes de IA construyen con el mismo utillaje.",
+        "por_que_importa": "Un sistema de diseño decide qué se puede componer y qué no. Que se anuncie como apto para agentes implica que la documentación, las plantillas y la línea de órdenes están escritas para que un asistente las lea, no solo para que un equipo humano las recuerde: es la discusión de las skills aplicada a un terreno donde el criterio de calidad ya estaba escrito. Ya tratamos el sistema de diseño para agentes el 2026-11-07 y Meta el 2026-09-13; lo nuevo es que Meta abre en beta ocho años de infraestructura interna.",
+        "madurez_senales": "38.094 estrellas · 2.895 forks · TypeScript · creado 2026-01-09 · último push 2026-12-28 · MIT · sin topics · 709 abiertas (incidencias y PRs) · rama `main` · 1.478.062 KB · +366 hoy en Trending · reentrada en portada: ya estuvo el 27 de diciembre · en estado beta según el README (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — la guía de la línea de órdenes y el documento de estado beta; antes de adoptarlo hay que ver qué promete la beta.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:meta/astryx",
+          "rel": "implements",
+          "dst": "concept:agent-native-design-system",
+          "primera_mencion": "2026-11-07"
+        },
+        {
+          "src": "repo:meta/astryx",
+          "rel": "implements",
+          "dst": "concept:design-systems",
+          "primera_mencion": "2026-11-07"
+        },
+        {
+          "src": "repo:meta/astryx",
+          "rel": "relevant_to",
+          "dst": "company:meta",
+          "primera_mencion": "2026-09-13"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "meta-astryx",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "NVIDIA/warp",
+      "url": "https://github.com/NVIDIA/warp",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "marco de Python que compila funciones normales a código de kernel que corre en CPU o GPU, con primitivas de simulación física, robótica y procesamiento de geometría; los kernels son diferenciables y se pueden usar en una tubería de aprendizaje con PyTorch, JAX o Paddle. Se instala como `warp-lang` desde PyPI, pide Python 3.11 o posterior y las ruedas de PyPI usan CUDA 13.4, con un conductor R580 o más nuevo y una GPU Turing o posterior para acelerar; para entornos CUDA 12 hay ruedas `+cu12` en las publicaciones del repositorio. El README abre con un ejemplo de un millón de partículas atraídas por gravedad en veinte líneas.",
+        "por_que_importa": "La frontera entre programar y escribir un modelo numérico se mueve hacia el lenguaje corriente: una función normal de Python se vuelve kernel diferenciable y la simulación entra en el mismo flujo que el entrenamiento, sin dos equipos ni dos lenguajes. Ya cubrimos la simulación física en GPU el 2026-08-15 y los kernels el 2026-10-05. El ejemplo de un millón de partículas sirve para explicar sin rodeos qué es un kernel y por qué la memoria es el cuello de botella. Aviso práctico: las ruedas de PyPI piden CUDA 13.4 y GPU Turing o posterior; para CUDA 12 hay ruedas en las publicaciones del repositorio.",
+        "madurez_senales": "8.349 estrellas · 846 forks · Python · creado 2022-03-18 · último push 2026-12-22 · Apache-2.0 · topics: `cuda`, `differentiable-programming`, `gpu`, `gpu-acceleration`, `nvidia`, `nvidia-warp`, `python` · 683 abiertas (incidencias y PRs) · rama `main` · 223.270 KB · +230 hoy en Trending · posición 14 en Trendshift (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — el ejemplo de gravitación del README se ejecuta sin más y enseña en veinte líneas qué escribe un kernel y cuánto pesa la memoria.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:NVIDIA/warp",
+          "rel": "implements",
+          "dst": "concept:gpu-physics-simulation",
+          "primera_mencion": "2026-08-15"
+        },
+        {
+          "src": "repo:NVIDIA/warp",
+          "rel": "implements",
+          "dst": "concept:gpu-kernels",
+          "primera_mencion": "2026-10-05"
+        },
+        {
+          "src": "repo:NVIDIA/warp",
+          "rel": "complements",
+          "dst": "repo:NVIDIA/physicsnemo",
+          "primera_mencion": "2026-12-19"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nvidia-warp",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "dkaraush/tinyasr",
+      "url": "https://github.com/dkaraush/tinyasr",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "biblioteca de reconocimiento de voz y colección de modelos cuantizados a 4 bits de unos 30 a 38 MiB comprimidos cada uno, que en memoria ocupan entre 40 y 46 MB y cubren 75 idiomas y variantes de alfabeto. Es una biblioteca en Rust con núcleos SIMD para ARM, x86 y WebAssembly, sin dependencias, con transmisión en vivo y una segunda pasada de alta precisión sobre la grabación terminada; añade puntuación, mayúsculas, marcas de tiempo por palabra y detección de actividad de voz, y trae un identificador de idioma hablado de 78 idiomas de unos 4 MiB.",
+        "por_que_importa": "Transcribir deja de ser un servicio al que enviar audio: un modelo de unos 40 MB, que según el proyecto corre a decenas de veces el tiempo real en un móvil y dentro del navegador, abre actas locales, notas de voz y subtítulos sin cuenta ni servidor. La transcripción en dispositivo ya la cubrimos el 2026-09-06. Los números del banco de pruebas son del propio autor —lo señalamos como riesgo el 2026-12-12—, así que conviene mirar la cifra de error en español antes de darla por buena.",
+        "madurez_senales": "1.747 estrellas · 165 forks · HTML (el motor está escrito en Rust) · creado 2026-11-09 · último push 2026-12-23 · GPL-3.0 · topics: `speech-recognition`, `speech-to-text`, `rust`, `spanish`, `english`, `farsi`, `portuguese`, `ukrainian`, `uzbek`, `zipformer`, entre otros · 20 abiertas (incidencias y PRs) · rama `main` · 2.023.221 KB · posición 5 en Trendshift · 75 idiomas y modelos de 30 a 38 MiB según el README (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — hay demostración en el navegador y una traducción de prueba; conviene medir la tasa de error en español antes de creer la tabla.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:dkaraush/tinyasr",
+          "rel": "implements",
+          "dst": "concept:on-device-speech-to-text",
+          "primera_mencion": "2026-09-06"
+        },
+        {
+          "src": "repo:dkaraush/tinyasr",
+          "rel": "uses",
+          "dst": "technique:on-device-asr",
+          "primera_mencion": "2026-10-13"
+        },
+        {
+          "src": "repo:dkaraush/tinyasr",
+          "rel": "risk",
+          "dst": "problem:self-reported-benchmark",
+          "primera_mencion": "2026-12-12"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "dkaraush-tinyasr",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "DenisSergeevitch/ex-ussr-kinship-research",
+      "url": "https://github.com/DenisSergeevitch/ex-ussr-kinship-research",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "skill de investigación familiar (para Codex, Claude Code y otros entornos que lean el formato de skills) centrada en la Unión Soviética y el Imperio ruso: libros parroquiales, registros civiles y militares, deportaciones y represión, y escaneos de archivo sin índice. Cada afirmación recibe un estado explicable y no un porcentaje (`hypothesis`, `single-source`, `corroborated`, `strongly-corroborated`, `contradicted`, `unresolved`); las copias de un mismo documento comparten grupo de independencia para que nunca cuenten como prueba separada, y un guion de auditoría revisa la integridad de los registros y marca la corroboración débil. Sus instrucciones están en inglés para gastar menos tokens y las respuestas salen en el idioma del usuario; el repositorio se publica en una veintena de lenguas y pide Python 3 para la mayoría de sus guiones.",
+        "por_que_importa": "Es el mismo problema que cubrimos el 2026-12-27, con el dominio cambiado: un terreno donde el modelo no puede decidir si acertó. Lo que aporta esta variante es maquinaria para que la duda no sea una frase del prompt sino un estado del registro, con grupos de independencia que impiden contar dos veces el mismo documento. Un esquema así sirve para cualquier agente que deba citar fuentes, y enlaza con las skills por dominio que tocamos el 2026-08-30.",
+        "madurez_senales": "3.659 estrellas · 386 forks · Python · creado 2026-10-25 · último push 2026-12-27 · MIT · topics: `agent-skills`, `archives`, `claude-code`, `codex`, `family-history`, `familysearch`, `genealogy`, `ussr` · 7 abiertas (incidencias y PRs) · rama `main` · 5.754 KB · +88 hoy en Trending · versión v1.86.0 en la etiqueta de su historial · admite FamilySearch mediante un servidor conectado (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — el protocolo de evidencia y el guion de auditoría; el esquema de estados se copia a cualquier dominio que necesite citar.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:DenisSergeevitch/ex-ussr-kinship-research",
+          "rel": "implements",
+          "dst": "concept:evidence-graded-research",
+          "primera_mencion": "2026-12-27"
+        },
+        {
+          "src": "repo:DenisSergeevitch/ex-ussr-kinship-research",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skills-by-domain",
+          "primera_mencion": "2026-08-30"
+        },
+        {
+          "src": "repo:DenisSergeevitch/ex-ussr-kinship-research",
+          "rel": "complements",
+          "dst": "repo:mattprusak/autoresearch-genealogy",
+          "primera_mencion": "2026-12-27"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "denissergeevitch-ex-ussr-kinship-researc",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "AgentlyLabs/OpenFactory",
+      "url": "https://github.com/AgentlyLabs/OpenFactory",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "programa de terminal que conecta Claude Code, Codex, Grok, Gemini CLI, OpenCode o Antigravity en un solo sitio, con varias cuentas del mismo tipo si los planes lo permiten, y muestra cuánto cupo de cada plan queda. Sobre esa agrupación define un reparto de papeles (buscar, construir, comprobar, entregar) con roles, flujos y límites escritos en archivos planos que el usuario conserva; un agente construye, otro revisa y la decisión la toma la persona. El README dice que no lee contraseñas ni claves ajenas, que no detiene agentes por su cuenta y que se instala como paquete de npm sin dependencias; la licencia es MIT.",
+        "por_que_importa": "Lo interesante no es juntar varias cuentas en una ventana, sino empaquetar en archivos de texto un reparto de papeles que hoy cada equipo escribe a mano: un agente construye, otro revisa y la decisión la toma la persona. Ya tratamos los arneses de agentes de código el 2026-12-03 y la revisión entre familias el 2026-12-14. Con cuatro días de vida (creado el 2026-12-24) conviene leer el texto antes de llamarlo estándar, y anotar la dependencia evidente: planes de pago de terceros.",
+        "madurez_senales": "725 estrellas · 77 forks · JavaScript · creado 2026-12-24 · último push 2026-12-28 · MIT · topics: `agents-md`, `claude-code`, `codex`, `coding-agents`, `software-factory` · 2 abiertas (incidencias y PRs) · rama `main` · 72.927 KB · posición 22 en Trendshift · sin dependencias y publicado en npm según las insignias del README (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — los archivos de definición del reparto y la tabla de compatibilidad; la tabla deja claro en qué herramientas el autor no ha firmado todavía.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:AgentlyLabs/OpenFactory",
+          "rel": "implements",
+          "dst": "concept:agent-software-factory",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:AgentlyLabs/OpenFactory",
+          "rel": "relevant_to",
+          "dst": "concept:coding-agent-harness",
+          "primera_mencion": "2026-12-03"
+        },
+        {
+          "src": "repo:AgentlyLabs/OpenFactory",
+          "rel": "extends",
+          "dst": "concept:cross-family-agent-review",
+          "primera_mencion": "2026-12-14"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "agentlylabs-openfactory",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "goldmansachs/gs-quant",
+      "url": "https://github.com/goldmansachs/gs-quant",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "conjunto de herramientas de Python para finanzas cuantitativas que mantiene el propio equipo cuantitativo de Goldman Sachs, orientado a estrategias de negociación, estructuración de derivados y gestión de riesgo. Se instala con `pip install gs-quant`, pide Python 3.10 o posterior y su README advierte de que para usar sus interfaces hace falta identificador y clave de cliente, que solo se facilitan a clientes institucionales del banco. Los ejemplos y guías viven fuera del repositorio, en el portal de desarrolladores de la entidad.",
+        "por_que_importa": "Es el patrón que merece nombre: código abierto con licencia permisiva y punto de acceso cerrado. Como lectura enseña cómo modela el riesgo una mesa profesional y qué paquetes estadísticos usa; como herramienta, sin credencial de cliente institucional, se queda en catálogo. La licencia no es la barrera, el dato lo es: el mismo contraste que separa un banco de pruebas casero de un marco de evaluación institucional.",
+        "madurez_senales": "15.206 estrellas · 2.153 forks · Python · creado 2018-12-14 · último push 2026-12-16 · Apache-2.0 · topics: `derivatives`, `goldman-sachs`, `gs-quant`, `risk-management`, `trading-strategies` · 115 abiertas (incidencias y PRs) · rama `master` · 27.156 KB · +156 hoy en Trending · credencial institucional exigida en el README (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — el README y la instalación; sirve para ver el reparto entre lo que se libera y lo que se reserva.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:goldmansachs/gs-quant",
+          "rel": "implements",
+          "dst": "concept:quant-finance-toolkit",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:goldmansachs/gs-quant",
+          "rel": "risk",
+          "dst": "problem:open-code-closed-access",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:goldmansachs/gs-quant",
+          "rel": "relevant_to",
+          "dst": "concept:multi-agent-trading-system",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "goldmansachs-gs-quant",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(127.614 estrellas, último push 2026-12-28, Python) — vuelve al primer puesto de la portada con +1.913 hoy en Trending: una interfaz de línea de órdenes que da a un agente lectura de Twitter, Reddit, YouTube, GitHub, Bilibili y XiaoHongShu sin claves de API — señales: https://github.com/Panniantong/Agent-Reach",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Panniantong/Agent-Reach",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "panniantong-agent-reach",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "cheaper-inference/OmniRoute",
+      "url": "https://github.com/cheaper-inference/OmniRoute",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(97.107 estrellas, último push 2026-12-28, TypeScript) — pasarela compatible con OpenAI que reúne 541 proveedores, de ellos 78 con saldo gratuito, y cambia de ruta cuando uno agota el cupo; el README promete unos 11,8 mil millones de tokens gratuitos al mes sumando catálogos — señales: https://github.com/cheaper-inference/OmniRoute",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/cheaper-inference/OmniRoute",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "cheaper-inference-omniroute",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "WhiskeySockets/Baileys",
+      "url": "https://github.com/WhiskeySockets/Baileys",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(12.132 estrellas, último push 2026-12-28, TypeScript) — monorepo de cinco paquetes para WhatsApp Web con núcleo en Rust compilado a WebAssembly, llamadas de voz incluidas; el mantenedor recomienda su servicio de pago para producción — señales: https://github.com/WhiskeySockets/Baileys",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/WhiskeySockets/Baileys",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "whiskeysockets-baileys",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "binkljinokef/dsh-purge",
+      "url": "https://github.com/binkljinokef/dsh-purge",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.135 estrellas, último push 2026-12-28, Python) — complemento para DeepSeek Harness que quita seis capas de política del prompt y presume de 288 pruebas de ataque; comparte plantilla, versión y «autotest al 100 %» con otros cuatro repositorios de la misma edición de Trendshift (dsh-pojia, gpt-pojia, deepseek-pojia, codex-pojia) y la API le devuelve licencia sin declarar — señales: https://github.com/binkljinokef/dsh-purge",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/binkljinokef/dsh-purge",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "binkljinokef-dsh-purge",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "wangrongding/wechat-bot",
+      "url": "https://github.com/wangrongding/wechat-bot",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(11.776 estrellas, último push 2026-12-25, JavaScript) — bot que conecta Telegram, WhatsApp, Lark y WeChat con varios modelos para respuestas automáticas y gestión de contactos — señales: https://github.com/wangrongding/wechat-bot",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/wangrongding/wechat-bot",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "wangrongding-wechat-bot",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "linjiejim/ohmwork",
+      "url": "https://github.com/linjiejim/ohmwork",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.016 estrellas, último push 2026-12-25, TypeScript) — curso interactivo de electrónica con 64 lecciones, simulaciones que se arrastran y un asistente que usa la clave de DeepSeek del propio alumno guardada en el navegador — señales: https://github.com/linjiejim/ohmwork",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/linjiejim/ohmwork",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "linjiejim-ohmwork",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "DerpcatMusic/KONTRA",
+      "url": "https://github.com/DerpcatMusic/KONTRA",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(269 estrellas, último push 2026-12-28, Rust) — sampler libre que toca las bibliotecas de Kontakt y UVI compradas, con complementos para Windows, macOS y Linux; fuera del terreno del boletín — señales: https://github.com/DerpcatMusic/KONTRA",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/DerpcatMusic/KONTRA",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "derpcatmusic-kontra",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 13,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 7,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "13/13 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
