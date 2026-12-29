@@ -1,0 +1,516 @@
+{
+  "version": 2,
+  "date": "2026-12-29",
+  "boletin_origen": "2026-12-29-trending.md",
+  "resumen_ejecutivo": "- El día lo abre `zhinea/tinydroid`: no es un emulador de Android sino una capa de compatibilidad que traduce las llamadas de las apps ARM64 a x86-64 dentro de un solo proceso, y que ocupa 50 MB de memoria donde el emulador oficial de Android Studio gasta 2.962 MB.\n- Meta suelta `facebookresearch/stem-fission`, un modelo de separación de pistas de música que se declara estado del arte con código y pesos en MIT, y Trendshift y la portada de Rust dejan dos piezas con gancho propio: dos repositorios distintos que dicen llamarse MailCraft, y un modelo de vídeo con audio que pide ocho GPU de 240 GB para arrancar.\n- Aviso de licencias repetido en tres de las piezas del día: PolyForm Noncommercial en tinydroid, licencia comunitaria propia en MAGI-2 y Elastic 2.0 en Interceptor. La API de GitHub devuelve `NOASSERTION` en las tres, así que la letra pequeña hay que leerla en el README.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 87 candidatos únicos entre ambas fuentes), GitHub API (16 repos verificados, 15 README descargados desde la rama por defecto de cada repositorio). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "zhinea/tinydroid",
+      "url": "https://github.com/zhinea/tinydroid",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "capa de compatibilidad que ejecuta apps de Android 11 en un solo proceso, sin kernel invitado ni virtualización: el framework de AOSP 11 corre sobre una máquina virtual propia para código DEX con compilación al vuelo, las bibliotecas ARM64 se traducen a x86-64 mientras corren y los servicios del sistema, las ventanas, el texto, OpenGL ES y los descodificadores de vídeo están reescritos en Rust y Java. El README lo compara con Wine y no con un emulador; la misma app Markor, dicen, ocupa 6 MB en vez de 2.962 MB. De 368 apps libres de F-Droid probadas, 169 hacen lo que prometen, 179 arrancan pero piden cuenta, servidor o un segundo dispositivo, y 20 no funcionan. Trae `adb`, `logcat`, `am instrument` y una versión en WebAssembly para el navegador.",
+        "por_que_importa": "«Emular» es una decisión de diseño, no una obligación: si lo único que necesita una app es lo que ve (ventanas, texto, ficheros, pantalla), el kernel sobra. El límite elegido enseña tanto como la técnica: un dispositivo por máquina, `adb` solo sobre apps depurables y ningún sustituto de los servicios de Google, escrito en el código y no en una casilla de ajustes. Y el riesgo de licencia no comercial (PolyForm 1.0.0) es el mismo que ya cubrimos el 2026-10-22. Para quien haya peleado con un emulador que tarda dos minutos en arrancar, el dato de 6 MB frente a 2.962 MB es el que se queda.",
+        "madurez_senales": "1.028 estrellas · 135 forks · C · creado 2026-12-28 · último push 2026-12-29 · licencia PolyForm Noncommercial 1.0.0 según el README (la API devuelve NOASSERTION) · topics: `adb`, `android`, `android-emulator`, `arm64`, `emulator`, `jit`, `lightweight`, `low-memory`, `rust`, `webassembly` · 17 abiertas (incidencias y PRs) · rama `main` · 7.184 KB · posición 8 en Trendshift · uso comercial con licencia de pago · 368 apps de F-Droid probadas (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — la tabla de memoria y el documento de arquitectura explican, sin emulación de por medio, qué parte del sistema hace falta de verdad para correr una app.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:zhinea/tinydroid",
+          "rel": "implements",
+          "dst": "concept:android-compatibility-layer",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:zhinea/tinydroid",
+          "rel": "uses",
+          "dst": "technique:userland-abi-translation",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:zhinea/tinydroid",
+          "rel": "risk",
+          "dst": "problem:noncommercial-license",
+          "primera_mencion": "2026-10-22"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zhinea-tinydroid",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "facebookresearch/stem-fission",
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "modelo de separación de fuentes musicales que parte una canción en `vocals`, `drums`, `bass` y `other`, con tres variantes: `v1-Large` (1.034 millones de parámetros, 4,1 GB en disco, 7 GB de memoria de vídeo), `v1-Small` (444 millones, 1,8 GB, unas cuarenta veces más rápido y pensado para equipo de consumo) y `dereverb-v1-Large` para quitar la reverb de una voz aislada. El repositorio trae solo el código de inferencia y una herramienta de línea de órdenes que se instala con `uv`; los pesos se descargan de Hugging Face y el artículo está en arXiv 2612.27694. Las canciones se trocean en ventanas de 8 segundos y el ajuste de calidad cambia los solapes y el número de pasadas.",
+        "por_que_importa": "El README afirma que al publicarlo es estado del arte y que oyentes humanos puntúan las pistas tan alto como las de referencia; es una afirmación de parte, pero detrás están la arquitectura y los pesos, ambos en MIT. Meta vuelve al boletín: ya la tocamos el 2026-09-13. Lo honesto está al final: es la implementación de referencia, sin los núcleos afinados que la acelerarían, y la pista `other` es un resto y no una predicción. Sirve para leer un «estado del arte» que se puede ejecutar en hardware de consumo con la variante `v1-Small`.",
+        "madurez_senales": "226 estrellas · 14 forks · Python · creado 2026-12-23 · último push 2026-12-29 · MIT (código y pesos) · sin topics · 0 abiertas (incidencias y PRs) · rama `main` · 31 KB · posición 22 en Trendshift · artículo arXiv 2612.27694 · pide Python 3.11 o posterior (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — la instalación con `uv` y `stem-fission cancion.wav` son dos líneas, y la variante pequeña está pensada para correr sin GPU de centro de datos.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:facebookresearch/stem-fission",
+          "rel": "implements",
+          "dst": "concept:audio-source-separation",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:facebookresearch/stem-fission",
+          "rel": "uses",
+          "dst": "concept:prelearned-embeddings-separation",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:facebookresearch/stem-fission",
+          "rel": "relevant_to",
+          "dst": "company:meta",
+          "primera_mencion": "2026-09-13"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "facebookresearch-stem-fission",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "Companion-Inc/feynman",
+      "url": "https://github.com/Companion-Inc/feynman",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "agente de investigación en TypeScript que corre sobre Pi (el arnés de codificación de earendil-works) con cuatro subagentes: investigador, verificador, revisor y redactor. Consulta alphaXiv, Semantic Scholar, OpenAlex, arXiv, PubMed, Europe PMC, bioRxiv, medRxiv, Crossref, la web y Hugging Face, lee PDF locales y ofrece diez flujos con órdenes propias: `/deepresearch` con investigadores en paralelo y comprobación de citas, `/lit` con consenso y desacuerdos, `/review` con niveles de gravedad y plan de revisión, `/audit` que contrasta las afirmaciones de un artículo con su código público, `/replicate`, `/recipe`, `/compare`, `/draft`, `/autoresearch` y `/summarize`. En `/lit`, `/deepresearch` y `/recipe` deja además un archivo de procedencia con las fuentes usadas y lo que se verificó.",
+        "por_que_importa": "Lo interesante no es que busque artículos, sino que separe el papel del que escribe del que comprueba y deje por escrito qué miró de verdad: el verificador tiene oficio propio en vez de ser una línea del prompt. La idea de investigación con evidencia graduada ya la tratamos el 2026-12-27, y el arnés Pi sobre el que corre lo cubrimos el 2026-08-08. En la letra pequeña hay dos cosas que mirar siempre: la telemetría anónima a PostHog (órdenes, modelos y trazas de error; nunca prompts ni contenido), que se apaga con una variable de entorno, y la instalación por un instalador que se pide con `curl`.",
+        "madurez_senales": "10.952 estrellas · 1.158 forks · TypeScript · creado 2026-03-19 · último push 2026-12-28 · MIT · topics: `ai-agent`, `arxiv`, `cli`, `literature-review`, `pi-coding-agent`, `research` · 7 abiertas (incidencias y PRs) · rama `main` · 28.583 KB · Node 22.22 o posterior para instalar por npm · telemetría a PostHog desactivable (verificado vía GitHub API).",
+        "accion_sugerida": "**explorar** — el flujo `/audit`, que compara lo que afirma un artículo con su código público, es el que menos se ve en este tipo de agentes.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Companion-Inc/feynman",
+          "rel": "uses",
+          "dst": "repo:earendil-works/pi",
+          "primera_mencion": "2026-08-08"
+        },
+        {
+          "src": "repo:Companion-Inc/feynman",
+          "rel": "implements",
+          "dst": "concept:ai-research-agent",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:Companion-Inc/feynman",
+          "rel": "relevant_to",
+          "dst": "concept:evidence-graded-research",
+          "primera_mencion": "2026-12-27"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "companion-inc-feynman",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "therandomsecurityguy/signet",
+      "url": "https://github.com/therandomsecurityguy/signet",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "servicio de gobierno para agentes y skills que separa la identidad lógica de las instantáneas inmutables versionadas, con estados de vida explícitos (del borrador a la certificación, y también obsoletado, revocado, archivado y rechazado). Valida contra formas de grafo y políticas W3C SHACL, firma los sobres de publicación en JSON canónico (RFC 8785) y RDF (RDFC-1.0), admite firmas poscuánticas ML-DSA-65 y anota cada operación en un registro Merkle de solo anexar con pruebas de inclusión, anclado a un tronco de transparencia Tessera con testigos, quórum y detección de vistas partidas. Guarda la procedencia con PROV-O y expone servicio HTTP, servidor MCP y aplicación web; la demo local necesita Node 24 y SQLite, sin contenedores.",
+        "por_que_importa": "El catálogo de skills ya está más o menos resuelto por convención de directorios; lo que falta es saber de dónde salió cada archivo y quién responde por él. Registros de skills ya vimos el 2026-08-16 y gobierno de políticas de agentes el 2026-10-23; esto añade lo que faltaba: la confianza como objeto verificable, no un README con estrellas. La diferencia entre «lo publiqué» y «publiqué esto, con esta evidencia, en esta fecha, y cualquiera puede comprobarlo». Que haya estados como revocado y rechazado dice que piensa en el ciclo completo, no solo en la portada.",
+        "madurez_senales": "1.216 estrellas · 20 forks · TypeScript · creado 2026-11-14 · último push 2026-12-29 · BSD-3-Clause · topics: `agent-registry`, `ai-agents`, `governance`, `mcp`, `provenance`, `sigstore`, `supply-chain-security`, `transparency-log` · 0 abiertas (incidencias y PRs) · rama `main` · 34.366 KB · Node.js 24 · integración con Tessera, PROV-O y firmas ML-DSA-65 según el README (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — el camino de descubrir a usar pasando por confiar, y las pruebas de inclusión, son la parte que se puede copiar a un registro propio.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:therandomsecurityguy/signet",
+          "rel": "implements",
+          "dst": "concept:agent-skill-registry",
+          "primera_mencion": "2026-08-16"
+        },
+        {
+          "src": "repo:therandomsecurityguy/signet",
+          "rel": "extends",
+          "dst": "concept:agent-policy-governance",
+          "primera_mencion": "2026-10-23"
+        },
+        {
+          "src": "repo:therandomsecurityguy/signet",
+          "rel": "uses",
+          "dst": "technique:transparency-log",
+          "primera_mencion": null
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "therandomsecurityguy-signet",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "rahilp/second-brain-cloudflare",
+      "url": "https://github.com/rahilp/second-brain-cloudflare",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "capa de memoria personal que se despliega en la cuenta de Cloudflare del usuario con Workers, D1 y Vectorize, y que se consulta desde Claude, ChatGPT, Cursor, Codex CLI o cualquier cliente MCP; incluye aplicación de escritorio para Mac y Windows, complemento de Obsidian, atajos de iOS y búsqueda semántica. La versión 4.2 añade un explorador de recuerdos dentro de la conversación con las llamadas MCP Apps, de solo lectura, y una edición de equipo con capas privadas y una compartida dentro del mismo Worker.",
+        "por_que_importa": "La memoria decide si un asistente sirve, y el debate está entre guardarla en el servidor propio o en el del usuario. Aquí el dato no sale de la cuenta propia y el coste se apoya en el plan gratuito de Cloudflare; la contrapartida conocida es que el límite y la cuota pasan a ser los del proveedor de nube. Memoria de agentes ya cubrimos el 2026-08-10 y la memoria para agentes con Obsidian el 2026-10-27: para quien tenga bóveda y varios asistentes abiertos, las capas privadas más la compartida son la parte que merece compararse con lo que ya tenga montado.",
+        "madurez_senales": "1.087 estrellas · 158 forks · TypeScript · creado 2026-05-09 · último push 2026-12-27 · MIT · topics: `ai-memory`, `claude-code`, `cloudflare-workers`, `d1`, `vectorize`, `mcp`, `obsidian-plugin`, `semantic-search` · 12 abiertas (incidencias y PRs) · rama `main` · 81.624 KB · insignia de segundo producto del día en Product Hunt según el propio README (verificado vía GitHub API).",
+        "accion_sugerida": "**vigilar** — antes de mover nada, conviene leer su esquema de memorias y calcular el coste real del plan gratuito.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:rahilp/second-brain-cloudflare",
+          "rel": "implements",
+          "dst": "concept:agent-memory",
+          "primera_mencion": "2026-08-10"
+        },
+        {
+          "src": "repo:rahilp/second-brain-cloudflare",
+          "rel": "uses",
+          "dst": "platform:cloudflare-workers",
+          "primera_mencion": "2026-10-11"
+        },
+        {
+          "src": "repo:rahilp/second-brain-cloudflare",
+          "rel": "complements",
+          "dst": "concept:obsidian-agent-memory",
+          "primera_mencion": "2026-10-27"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "rahilp-second-brain-cloudflare",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "UCSLabs/mailcraft",
+      "url": "https://github.com/UCSLabs/mailcraft",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "reimplementación limpia de un cliente de correo como Outlook, en Rust, con cinta de opciones, panel de carpetas, lista y panel de lectura, calendario con reuniones recurrentes, contactos y tareas; app nativa con egui, también en el navegador por WebAssembly, y con un motor en el que cada acción es una orden que exponen la línea de órdenes, un canal de control y un servidor MCP. Hoy comparte la portada de Rust con otro repositorio del mismo nombre, `ZIDAN44/mailcraft` (526 estrellas, creado el 14 de octubre, dominio `mailcraft.dev`), y los dos están activos. Este declara en su README que se desarrolla ahí desde el 12 de octubre y que el repositorio y `mailcraft.work` son las únicas sedes oficiales, y añade que el equipo de ArtCraft no es responsable del proyecto; el otro está firmado por Zinadin Zidan y tira del paquete de traducciones `storytold/craft-i18n`.",
+        "por_que_importa": "Dos repositorios con el mismo nombre, dos dominios casi idénticos, dos relatos de autoría y las estrellas repartidas: caso de lectura obligada antes de recomendar nada. Conviene mirar quién lo firma, de dónde viene el código y qué dicen las fechas de creación; aquí lo único verificable son los metadatos y los README, porque no hay declaración pública que resuelva el pleito. La familia Craft ya asomó el 2026-10-10 con wordcraft: los dos citan las mismas convenciones y el mismo esquema de órdenes, así que el caso repasa un ecosistema entero sin seguir el hilo de autoría.",
+        "madurez_senales": "1.388 estrellas · 347 forks · Rust · creado 2026-10-12 · último push 2026-12-29 · MIT o Apache-2.0 según el README (la API devuelve Apache-2.0) · topics: `calendar`, `egui`, `email-client`, `imap`, `mcp`, `microsoft-graph`, `outlook`, `rust`, `smtp`, `wasm` · 658 abiertas (incidencias y PRs) · rama `main` · 1.280.339 KB · la otra copia declara la misma licencia · evaluación CASA de nivel 1 en diciembre de 2026 según el README (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — el README de este vale menos por el producto que por las fechas y los dominios, que son lo único que permite juzgar quién es quién.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:UCSLabs/mailcraft",
+          "rel": "implements",
+          "dst": "concept:local-first-email-client",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:UCSLabs/mailcraft",
+          "rel": "relevant_to",
+          "dst": "repo:ZIDAN44/mailcraft",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:UCSLabs/mailcraft",
+          "rel": "relevant_to",
+          "dst": "repo:storytold/wordcraft",
+          "primera_mencion": "2026-10-10"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ucslabs-mailcraft",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "Hacker-Valley-Media/Interceptor",
+      "url": "https://github.com/Hacker-Valley-Media/Interceptor",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "línea de órdenes y servidor MCP que conecta un agente (Claude Code, Codex, Cursor, Gemini CLI, Claude Desktop, OpenClaw, OpenCode o cualquiera capaz de lanzar una orden) con el navegador donde el usuario ya tiene la sesión abierta, con aplicaciones nativas de macOS, Windows y Linux, y con un iPhone físico; incluye extensión publicada en Chrome Web Store, lectura estructurada de la interfaz, acceso al tráfico de la página y grabación y repetición de flujos. Nació en marzo de 2026 y ha publicado versiones con regularidad. La insignia del README declara licencia Elastic 2.0, que la API no identifica.",
+        "por_que_importa": "El uso del ordenador por el agente dejó de ser demostración y se está convirtiendo en herramienta de trabajo; lo que falta en casi todas las piezas del género es la letra pequeña. Elastic 2.0 permite leer el código y usar el programa, pero no es código abierto (limita ofrecerlo como servicio), el mismo riesgo de licencia que ya señalamos el 2026-10-13, y eso cambia qué se puede construir encima. Computer use de escritorio lo cubrimos el 2026-10-31. Para quien ya tenga un conductor en producción, la tabla comparativa del README es la lectura útil.",
+        "madurez_senales": "884 estrellas · 126 forks · TypeScript · creado 2026-03-18 · último push 2026-12-23 · Elastic License 2.0 según el README (la API devuelve NOASSERTION) · topics: `browser-automation`, `computer-use`, `desktop-automation`, `ios`, `iphone`, `mcp`, `mcp-server`, `ui-automation` · 12 abiertas (incidencias y PRs) · rama `main` · 24.677 KB · extensión publicada en Chrome Web Store (verificado vía GitHub API).",
+        "accion_sugerida": "**vigilar** — la parte del iPhone físico y la grabación de flujos son lo nuevo; la licencia es la condición que hay que revisar antes de integrarlo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Hacker-Valley-Media/Interceptor",
+          "rel": "implements",
+          "dst": "concept:desktop-computer-use",
+          "primera_mencion": "2026-10-31"
+        },
+        {
+          "src": "repo:Hacker-Valley-Media/Interceptor",
+          "rel": "extends",
+          "dst": "concept:mobile-automation-mcp",
+          "primera_mencion": "2026-09-27"
+        },
+        {
+          "src": "repo:Hacker-Valley-Media/Interceptor",
+          "rel": "risk",
+          "dst": "concept:elastic-license-v2",
+          "primera_mencion": "2026-10-13"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hacker-valley-media-interceptor",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "DEEIX-AI/Winc",
+      "url": "https://github.com/DEEIX-AI/Winc",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(8.165 estrellas, último push 2026-12-29, Rust) — editor de escritorio con su propio conjunto de widgets, CPUI, que promete 95 ms de arranque en frío y abrir un archivo de 3,9 GB en 154 ms — señales: https://github.com/DEEIX-AI/Winc",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/DEEIX-AI/Winc",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "deeix-ai-winc",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "SandAI-org/MAGI-2",
+      "url": "https://github.com/SandAI-org/MAGI-2",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(490 estrellas, último push 2026-12-29, Python) — modelo de vídeo con su audio de 482 mil millones de parámetros (27 mil millones activos) cuyos pesos abiertos piden ocho GPU de 240 GB y una licencia comunitaria propia — señales: https://github.com/SandAI-org/MAGI-2",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/SandAI-org/MAGI-2",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sandai-org-magi-2",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "Vincentwei1021/mg-styles-15",
+      "url": "https://github.com/Vincentwei1021/mg-styles-15",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(5.386 estrellas, último push 2026-12-23, Python) — quince piezas de diez segundos de diseño en movimiento, cada una con su encargo y su código, hechas por Claude Opus 5.5 escribiendo SVG, Canvas, WebGL o Blender — señales: https://github.com/Vincentwei1021/mg-styles-15",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Vincentwei1021/mg-styles-15",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "vincentwei1021-mg-styles-15",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "physicsdolphin/nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(3.792 estrellas, último push 2026-12-29, Rust) — desbloquea desde un USB, antes de que cargue el controlador, los límites de cálculo en tensor de las GeForce GTX 16 y RTX 20, 30 y 40, sin tocar la VBIOS y con vuelta atrás al apagar — señales: https://github.com/physicsdolphin/nv-uefi-unlocker",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "physicsdolphin-nv-uefi-unlocker",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "huggingface/msgboard",
+      "url": "https://github.com/huggingface/msgboard",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(594 estrellas, último push 2026-12-28, Python) — tablón de mensajes para personas y agentes en un solo proceso Python, con interfaz web, API HTTP y cliente, sobre SQLite y desplegable en un Space de Hugging Face — señales: https://github.com/huggingface/msgboard",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/huggingface/msgboard",
+        "accion_sugerida": "explorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "huggingface-msgboard",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "nilres/OpenECraft",
+      "url": "https://github.com/nilres/OpenECraft",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(304 estrellas, último push 2026-12-29, Rust) — editor eléctrico de esquemas y de disposición de armario en 3D, con egui en escritorio y navegador y servidor MCP para scripts y agentes — señales: https://github.com/nilres/OpenECraft",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/nilres/OpenECraft",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nilres-openecraft",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "DaxPerera/after-effects-mcp",
+      "url": "https://github.com/DaxPerera/after-effects-mcp",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.455 estrellas, último push 2026-04-01, JavaScript) — servidor MCP que maneja After Effects por ExtendScript y que vuelve a Trending con ocho meses sin envíos — señales: https://github.com/DaxPerera/after-effects-mcp",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/DaxPerera/after-effects-mcp",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "daxperera-after-effects-mcp",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 14,
+      "titulo": "sharemarinehallway/Val-Menu",
+      "url": "https://github.com/sharemarinehallway/Val-Menu",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.615 estrellas, último push 2026-12-26, sin lenguaje) — tres kilobytes sin licencia ni descripción y con etiquetas de trampa para Valorant, en el puesto 2 de Trendshift — señales: https://github.com/sharemarinehallway/Val-Menu",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/sharemarinehallway/Val-Menu",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "sharemarinehallway-val-menu",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 15,
+    "items_hallazgo_principal": 7,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "15/15 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "7/7 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}

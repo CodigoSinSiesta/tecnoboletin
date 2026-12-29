@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "date": "2026-12-29",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "El código se abre, la licencia y la autoría siguen cerrando puertas",
+  "posicionamiento": "La técnica deja de ser el cuello de botella: tinydroid ejecuta apps de Android sin kernel y stem-fission mete un estado del arte en hardware de consumo. Lo que separa unas piezas de otras es la letra pequeña: con qué licencia se publica, quién firma el archivo y qué evidencia acompaña a lo que se puede construir encima.",
+  "convergencia_stack_css": "El stack local-first solo aparece de refilón: second-brain-cloudflare da memoria con Obsidian y MCP, pero delegando en Cloudflare, justo lo contrario del criterio propio. Lo demás toca la capa que ya usamos: feynman e Interceptor son clientes MCP y signet propone cómo versionar y firmar el catálogo de skills.",
+  "cruzado_grafo": "Se estrenan nodos: compatibilidad Android, traducción ABI, separación de fuentes, agente de investigación y registro transparente. Se refuerzan licencias restrictivas ya anotadas: no comercial (2026-10-22) en tinydroid y Elastic 2.0 (2026-10-13) en Interceptor; signet extiende gobierno de políticas (2026-10-23).",
+  "tendencias_5_boletines": "Continúa el hilo de la infraestructura que se abre con puerta cerrada (gs-quant, 2026-12-28) y lo lleva un paso más allá: hoy el límite no está en el código sino en la licencia. La verificación como criterio de 2026-12-27 reaparece encarnada: el verificador de feynman y las firmas de signet son la misma idea aplicada a agentes.",
+  "alertas": [
+    "Tres piezas con licencia restrictiva (PolyForm en tinydroid, comunitaria en MAGI-2, Elastic 2.0 en Interceptor) y GitHub devuelve NOASSERTION en las tres: hay que leer el README antes de construir encima",
+    "stem-fission se declara estado del arte sin comparación independiente publicada; la afirmación es de parte",
+    "Dos repositorios distintos llamados MailCraft con dominios casi idénticos y autoría sin resolver: los metadatos no zanjan el pleito",
+    "feynman manda telemetría anónima a PostHog por defecto (se apaga con variable de entorno) y se instala con curl"
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 3,
+      "razon": "Signet trata la confianza como objeto verificable y detalla firmas postcuánticas y estados de revocación; es el complemento que le falta a nuestro catálogo de skills."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 1,
+      "razon": "Stem-fission publica pesos en MIT y una variante para consumo; esperar si aparecen benchmarks externos antes de tomarlo como referencia."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 5,
+      "razon": "El duelo de autoría entre los dos MailCraft queda abierto; conviene no recomendar ninguno hasta que las fechas y READMEs cuadren."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 0,
+      "razon": "Los 6 MB frente a 2.962 MB del emulador oficial y la renuncia al kernel dan un ángulo editorial muy concreto sobre límites de diseño."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}
