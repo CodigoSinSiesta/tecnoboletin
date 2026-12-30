@@ -1,0 +1,553 @@
+{
+  "version": 2,
+  "date": "2026-12-30",
+  "boletin_origen": "2026-12-30-trending.md",
+  "resumen_ejecutivo": "- `google/langextract` abre el día con 40.124 estrellas: extrae datos de un texto y devuelve cada valor con el trozo exacto del que sale; si un valor no se puede señalar en el original, la extracción queda sin ancla y se descarta.\n- La familia «Android como anfitrión» crece: `WindySha/WinDroid` arranca Windows 10 Mobile dentro de una app y `NarYuki/Droidmony` hace lo mismo con HarmonyOS; junto al `zhinea/tinydroid` de ayer, los tres reemplazan solo el kernel y dejan intactos los programas del sistema invitado.\n- Tercer patrón de la jornada: la capa de skills se vuelve infraestructura. `runkids/skillshare` la sincroniza entre arneses, `poteto/noodle` la usa para orquestar y `yungSNAT/reformed-agent` reescribe el arnés entero en Rust.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 87 candidatos únicos entre ambas fuentes), GitHub API (18 repos verificados, 13 README descargados desde la rama por defecto de cada repositorio). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "google/langextract",
+      "url": "https://github.com/google/langextract",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "biblioteca de Python que extrae información estructurada de texto no estructurado a partir de una instrucción y unos pocos ejemplos, y devuelve cada valor con su intervalo exacto de caracteres en el original. Si el modelo alucina algo que no está en el texto, la extracción llega sin intervalo (`char_interval` vacío) y se puede filtrar; para documentos largos trocea, lanza las extracciones en paralelo y da varias pasadas para subir la cobertura. Genera un HTML autocontenido para revisar miles de entidades en su contexto y acepta modelos en la nube (familia Gemini, con generación controlada del esquema) o locales por Ollama.",
+        "por_que_importa": "Convierte «lo dijo el modelo» en «lo dijo el modelo y aquí está el trozo exacto del documento del que sale», que es la diferencia entre un extractor usable y un generador de datos. La decisión de diseño que se aprende: si una extracción no se puede anclar al texto, no se completa ni se corrige, se marca con `char_interval` vacío y se deja fuera. Es la misma respuesta a la alucinación de citas que ya tocamos el 2026-11-11 y encaja con la investigación con evidencia graduada que cubrimos el 2026-12-27. El HTML autocontenido para revisar miles de entidades en su contexto es lo que hace viable esa revisión.",
+        "madurez_senales": "40.124 estrellas · 2.849 forks · Python · creado 2025-07-08 · último push 2026-12-23 · Apache-2.0 · topics: `gemini`, `gemini-ai`, `gemini-api`, `gemini-flash`, `gemini-pro`, `information-extration`, `large-language-models`, `llm`, `nlp`, `python`, `structured-data` · 212 abiertas (incidencias y PRs) · rama `main` · 13.448 KB · paquete en PyPI, demo en un Space de Hugging Face y DOI en Zenodo · admite Ollama para modelos locales · las llamadas al modelo sin ancla no abortan: salen con intervalo vacío (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — el caso de una extracción inventada que vuelve con el intervalo vacío se reproduce en pocas líneas y explica el diseño mejor que la documentación.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:google/langextract",
+          "rel": "implements",
+          "dst": "concept:source-grounded-extraction",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:google/langextract",
+          "rel": "mitigates",
+          "dst": "problem:citation-hallucination",
+          "primera_mencion": "2026-11-11"
+        },
+        {
+          "src": "repo:google/langextract",
+          "rel": "relevant_to",
+          "dst": "concept:evidence-graded-research",
+          "primera_mencion": "2026-12-27"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "google-langextract",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "WindySha/WinDroid",
+      "url": "https://github.com/WindySha/WinDroid",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "arranca la edición ARM64 de Windows 10 Mobile (compilación 10.0.15254) dentro de una app de Android, con los programas de Microsoft sin tocar y corriendo directamente sobre el procesador del teléfono. Lo que sustituye es lo de debajo: un kernel de NT en espacio de usuario derivado de PocketNT responde a sus llamadas al sistema desde dentro del sandbox de la app, cada `svc` se captura con `seccomp` y cada proceso de Windows es un proceso Linux; la única traducción que queda es la de programas ARM32 con dynarmic. La imagen se descarga en el primer arranque o se importa en local.",
+        "por_que_importa": "El truco cabe en una frase: Windows 10 Mobile y Android comparten arm64, así que lo único que hay que reemplazar es el kernel; el sandbox de la app captura cada `svc` (llamada al sistema) con `seccomp` y la única traducción que queda es la de programas ARM32. Con este son tres repositorios de la misma semana, y junto a TinyDroid —que ya cubrimos el 2026-12-29— enseñan que «emular» es una decisión de diseño y no una obligación. Leerlo como lo que declara ser: trabajo en curso y para estudiar, sin telefonía, SMS, Bluetooth ni NFC y con los servicios en línea de Microsoft apagados.",
+        "madurez_senales": "741 estrellas · 39 forks · C++ · creado 2026-12-28 · último push 2026-12-30 · GPL-3.0 · sin topics · 25 abiertas (incidencias y PRs) · rama `main` · 14.572 KB · la parte de Android está en Kotlin y Rust · kernel derivado de PocketNT · estado declarado: trabajo en curso para estudio · vídeo grabado sobre una máquina virtual con Android 16 (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — el diagrama de tres capas (programas de Windows, kernel en espacio de usuario, app de Android) es el que conviene copiar para explicar cualquier capa de compatibilidad.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:WindySha/WinDroid",
+          "rel": "implements",
+          "dst": "concept:foreign-os-on-android",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:WindySha/WinDroid",
+          "rel": "relevant_to",
+          "dst": "repo:zhinea/tinydroid",
+          "primera_mencion": "2026-12-29"
+        },
+        {
+          "src": "repo:WindySha/WinDroid",
+          "rel": "relevant_to",
+          "dst": "concept:android-compatibility-layer",
+          "primera_mencion": "2026-12-29"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "windysha-windroid",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "NarYuki/Droidmony",
+      "url": "https://github.com/NarYuki/Droidmony",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "arranca el HarmonyOS 7 de Huawei en un teléfono Android: cada proceso de HarmonyOS es un proceso Linux normal dentro de la app, y lo que el kernel anfitrión no da lo cubre un runtime propio. La gráfica va a la GPU por los controladores Turnip de Mesa (Adreno) o PanVK (Mali) con una capa añadida, y controladores del proyecto conectan pantalla, táctil, sonido, vídeo, cámaras, sensores, vibración, wifi y SIM. Sirve el firmware del Pura 70 Pro+ y el de escritorio del MateBook Pro, admite varios contenedores (uno a la vez) y acepta paquetes `.hap` sin firmar firmándolos en el propio teléfono.",
+        "por_que_importa": "Es la misma jugada que WinDroid con otro sistema y otro autor: en vez de emular un móvil entero, el invitado corre como procesos Linux y solo se reemplaza lo que el kernel anfitrión no ofrece (gráfica vía Turnip/PanVK, pantalla, táctil, wifi, SIM). Lo interesante es la lista de lo que no funciona, tan honesta como larga: llamadas, SMS, Bluetooth, NFC, huella, USB y alarmas con el móvil dormido; sirve para calibrar cuánto se parece esto a un sistema de verdad. La licencia AGPL-3.0 es el riesgo a mirar antes de derivar trabajo, como ya señalamos el 2026-08-31.",
+        "madurez_senales": "1.989 estrellas · 184 forks · Kotlin · creado 2026-12-28 · último push 2026-12-30 · AGPL-3.0 · sin topics · 85 abiertas (incidencias y PRs) · rama `main` · 1.227 KB · pide Android 12 y Linux 4.19 o posterior · 13 GB libres, 22 GB para el de escritorio · firmware descargado de los servidores de Huawei: 7 GB, 12 GB el de escritorio · gráfica por Turnip o PanVK (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — la lista de «no funciona» y el requisito de firmware de 7 GB dicen más que las capturas sobre qué se puede esperar hoy.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:NarYuki/Droidmony",
+          "rel": "implements",
+          "dst": "concept:foreign-os-on-android",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:NarYuki/Droidmony",
+          "rel": "relevant_to",
+          "dst": "repo:WindySha/WinDroid",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:NarYuki/Droidmony",
+          "rel": "risk",
+          "dst": "problem:license-agpl-restriction",
+          "primera_mencion": "2026-08-31"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "naryuki-droidmony",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "yungSNAT/reformed-agent",
+      "url": "https://github.com/yungSNAT/reformed-agent",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "runtime de agente autónomo escrito en Rust, port de Hermes Agent, que se instala como binarios y no necesita Python ni Node; el instalador del proyecto original, dice el README, añade Python 3.14, Node.js, npm, pnpm, ripgrep y FFmpeg. Declara que persigue paridad funcional con el proyecto original, publica un panel de paridad contra una revisión fijada del upstream y una auditoría diaria de la deriva. Trae 21 plataformas de chat integradas, cron, MCP, ACP, skills y subagentes, y sus versiones van firmadas con cosign 3, `SHA256SUMS` y atestación de procedencia; el actualizador se niega a instalar lo que no verifica.",
+        "por_que_importa": "Es el arnés (el runtime que orquesta agente, herramientas y sesión) que corre en esta casa, reimplementado en Rust y sin Python ni Node. La comparación que su propio README publica —18,4 MB frente a 119,6 MB del archivo Linux, un fichero frente a 3.017— lo vuelve un caso de lectura para quien pregunte cuánto pesa un arnés; el upstream, Hermes Agent, lo cubrimos el 2026-08-03 y el entorno-arnés el 2026-08-23, con el port en Rust aparecido el 2026-12-16. La cadena de firma con cosign y la guarda de herramientas con formato `PreToolUse` son lo otro que merece mirarse.",
+        "madurez_senales": "2.157 estrellas · 245 forks · Rust · creado 2026-11-09 · último push 2026-12-30 · MIT · topics: `agent-harness`, `ai-agent`, `anthropic`, `cli`, `mcp`, `local-first`, `openai`, `rust`, `security`, `tui`, `zero-data-retention` · 43 abiertas (incidencias y PRs) · rama `main` · 78.848 KB · 21 plataformas de chat integradas · paridad medida contra la revisión v0.23.6 del upstream · comparativa de tamaño del README: 18.435.118 B frente a 119.641.065 B del `.tar.gz` de Linux (6,49× menor) y un fichero frente a 3.017 tras descomprimir · releases firmadas con cosign 3 y atestación de procedencia (verificado vía GitHub API).",
+        "accion_sugerida": "**explorar** — medir la paridad declarada sobre una tarea real y ver si el binario arranca en un host sin Python es la prueba que falta.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:yungSNAT/reformed-agent",
+          "rel": "extends",
+          "dst": "repo:NousResearch/hermes-agent",
+          "primera_mencion": "2026-08-03"
+        },
+        {
+          "src": "repo:yungSNAT/reformed-agent",
+          "rel": "implements",
+          "dst": "concept:agent-harness-environment",
+          "primera_mencion": "2026-08-23"
+        },
+        {
+          "src": "repo:yungSNAT/reformed-agent",
+          "rel": "relevant_to",
+          "dst": "concept:rust-port-of-agent-harness",
+          "primera_mencion": "2026-12-16"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "yungsnat-reformed-agent",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "runkids/skillshare",
+      "url": "https://github.com/runkids/skillshare",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "gestor que reúne skills, agentes, reglas, conexiones MCP y hooks en un solo sitio y los reparte a Claude Code, Codex, Pi, OpenCode y otros. El origen se versiona en Git y se lleva a otra máquina, o se deja una carpeta `.skillshare/` junto al código para que el equipo instale las skills declaradas y las reparta a cada herramienta. Incluye auditoría de skills antes de usarlas, filtros para decidir qué recibe cada herramienta y aplicación de escritorio y línea de órdenes para macOS, Linux y Windows; la versión que cita el README es la v0.38.10.",
+        "por_que_importa": "El problema ya no es escribir una skill, es que el mismo equipo usa arneses distintos: Claude Code, Codex, Pi, OpenCode. Un directorio con convención se queda corto cuando varias herramientas leen formatos parecidos, y aquí la respuesta es un origen versionado en Git y un comando que reparte a cada herramienta lo que le toca. La sincronización multi-arnés la vimos el 2026-08-26, el registro de skills el 2026-08-16 y las skills entre arneses el 2026-10-29. La auditoría previa al uso encaja además con la seguridad de la cadena de suministro de skills.",
+        "madurez_senales": "3.910 estrellas · 293 forks · Go · creado 2026-01-14 · último push 2026-12-30 · MIT · topics: `agent-plugins`, `ai-agents`, `claude-code`, `codex`, `mcp`, `skills`, `skills-audit`, `skills-manager`, `skillshare`, `team-collaboration` · 287 abiertas (incidencias y PRs) · rama `main` · 178.399 KB · README en once idiomas · versión citada: v0.38.10 (verificado vía GitHub API).",
+        "accion_sugerida": "**vigilar** — antes de mover nada conviene comprobar si sincroniza con los arneses que usamos aquí y qué cubre su auditoría frente a lo que ya revisa el perfil de seguridad.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:runkids/skillshare",
+          "rel": "implements",
+          "dst": "concept:multi-agent-skills-sync",
+          "primera_mencion": "2026-08-26"
+        },
+        {
+          "src": "repo:runkids/skillshare",
+          "rel": "relevant_to",
+          "dst": "concept:cross-harness-agent-skills",
+          "primera_mencion": "2026-10-29"
+        },
+        {
+          "src": "repo:runkids/skillshare",
+          "rel": "extends",
+          "dst": "concept:agent-skill-registry",
+          "primera_mencion": "2026-08-16"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "runkids-skillshare",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "zuhairhalawa/AdvisoryGuard",
+      "url": "https://github.com/zuhairhalawa/AdvisoryGuard",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "comparador offline de avisos de seguridad: toma el JSON del aviso antes y después de una edición y dice, siempre igual, qué desapareció, qué cambió y por qué merece una segunda mirada. Valida contra el esquema OSV oficial (copiado, fijado y con comprobación de hash), no tiene código de red ni telemetría y nunca modifica ficheros. Nace de un fallo real: corregir un nombre de paquete en el formulario web se llevó por delante el vector CVSS del aviso, algo que otros contribuyentes también denunciaron (https://github.com/github/advisory-database/issues/9628 y https://github.com/github/advisory-database/issues/11419) y que la revisión automática de los pull requests pilla unas veces sí y otras no.",
+        "por_que_importa": "Un aviso de seguridad es un dato que consumen escáneres y Dependabot, y un campo que desaparece en una edición «cosmética» deja el aviso mintiendo sin que nadie lo note: es el fallo real que originó la herramienta, cuando corregir un nombre de paquete se llevó por delante el vector CVSS. Cambiar una revisión probabilística por un diff determinista con código de salida es la decisión de diseño que se puede copiar a cualquier otra estructura compartida, y enlaza con el triaje de CVE del 2026-09-08 y el inventario de cadena de suministro del 2026-10-30. También enseña lo que no promete: no corrige, no ejecuta lo que encuentra en el aviso y no decide por ti.",
+        "madurez_senales": "3.093 estrellas · 249 forks · TypeScript · creado 2026-10-26 · último push 2026-12-28 · MIT · topics: `cli`, `cvss`, `osv`, `security-advisories`, `supply-chain-security` · 7 abiertas (incidencias y PRs) · rama `main` · 1.540 KB · pide Node 20 o posterior · dos dependencias de ejecución (`ajv` y `yaml`) · publicada en npm · insignia de buenas prácticas de OpenSSF y DOI en Zenodo (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — `advisoryguard diff antes.json despues.json` sobre un aviso propio contesta en un segundo si la edición se ha comido algo.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:zuhairhalawa/AdvisoryGuard",
+          "rel": "implements",
+          "dst": "concept:advisory-diff-validation",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:zuhairhalawa/AdvisoryGuard",
+          "rel": "relevant_to",
+          "dst": "concept:cve-triage",
+          "primera_mencion": "2026-09-08"
+        },
+        {
+          "src": "repo:zuhairhalawa/AdvisoryGuard",
+          "rel": "relevant_to",
+          "dst": "problem:software-supply-chain-inventory",
+          "primera_mencion": "2026-10-30"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zuhairhalawa-advisoryguard",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "dkaraush/tinyasr",
+      "url": "https://github.com/dkaraush/tinyasr",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "biblioteca de reconocimiento de voz en Rust y colección de modelos Zipformer cuantizados a INT4: ~30–38 MiB por modelo, unos 120 MiB en memoria, 75 idiomas. Hace transcripción en streaming y segunda pasada en trozos con contexto completo, con puntuación, mayúsculas, marcas de tiempo por palabra, separación de párrafos con `tinypar` (700 KB), detección de actividad de voz con Silero y detección del idioma hablado con `tinylid` (78 idiomas, ~4 MiB). Compila para ARM, x86-64 y WebAssembly con núcleos SIMD por arquitectura y no tiene dependencias.",
+        "por_que_importa": "El asunto son las cifras de despliegue: tablas de error frente a MLKit, Apple Speech y el dictado de Apple, y 48× tiempo real en un Galaxy Z Fold7, 155× en Apple Silicon y 65× en WebAssembly de un hilo. Un modelo de ~30–38 MiB que cabe en un fichero pequeño cambia dónde puede vivir la transcripción; el ASR en dispositivo ya lo tocamos el 2026-10-13 y el speech-to-text local el 2026-09-06. Aviso de dato: el nodo anotado el 28 de diciembre guardaba 1.747 estrellas y GPL-3.0, y la API de hoy devuelve 8.310 y Apache-2.0, como dice el README; hoy manda la API.",
+        "madurez_senales": "8.310 estrellas · 732 forks · HTML · creado 2026-11-09 · último push 2026-12-29 · Apache-2.0 · topics: `speech-recognition`, `speech-to-text`, `rust`, `spanish`, `zipformer`, `speech`, `model` · 51 abiertas (incidencias y PRs) · rama `main` · 2.023.610 KB · ~30–38 MiB por modelo y ~120 MiB en memoria · ~48× tiempo real en un Galaxy Z Fold7, ~155× en Apple Silicon (M5 Pro, 4 hilos), ~65× en WebAssembly de un hilo · 5,7 WER / 2,0 CER en español (FLEURS) · pesos en Hugging Face, `TelegramMessenger/TinyASR` · puesto 1 en Trendshift · el nodo del 28 de diciembre guardaba 1.747 estrellas y GPL-3.0 (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — la demo web corre en el navegador y el modelo de español se descarga y se prueba sin GPU.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:dkaraush/tinyasr",
+          "rel": "implements",
+          "dst": "technique:on-device-asr",
+          "primera_mencion": "2026-10-13"
+        },
+        {
+          "src": "repo:dkaraush/tinyasr",
+          "rel": "relevant_to",
+          "dst": "concept:on-device-speech-to-text",
+          "primera_mencion": "2026-09-06"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "dkaraush-tinyasr",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "t8y2/motty",
+      "url": "https://github.com/t8y2/motty",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "cliente SSH de escritorio que mete en una sola ventana la terminal, el panel de SFTP, los reenvíos de puertos, los escritorios remotos (VNC y RDP) y un asistente de IA que lee esa misma terminal. Hay versión web que corre desde una imagen de Docker para un NAS o un servidor sin interfaz, y un servidor MCP opcional que expone las mismas herramientas a agentes externos, también sin ventana con `motty mcp-serve`. La app está escrita en Go sobre Viva, un kit de interfaz propio, sin visor web.",
+        "por_que_importa": "La idea de fondo es que el asistente ve lo mismo que el operador —terminal, registro que corre, panel de ficheros— en vez de recibir la salida copiada a mano; es lo que se lleva quien administra servidores con un agente al lado. El servidor MCP (`motty mcp-serve`) expone esas herramientas a agentes externos; conecta con la terminal-como-servidor-MCP del 2026-12-24, la terminal para agentes del 2026-10-08 y el escritorio remoto del 2026-11-04. La madurez pide prudencia: 702 incidencias abiertas sobre 6.112 estrellas es una proporción que se nota.",
+        "madurez_senales": "6.112 estrellas · 576 forks · Go · creado 2026-10-22 · último push 2026-12-30 · Apache-2.0 · topics: `ssh-client`, `sftp`, `vnc`, `rdp`, `port-forwarding`, `ai-assistant`, `mcp`, `self-hosted`, `viva` · 702 abiertas (incidencias y PRs) · rama `main` · 65.965 KB · versión web en Docker Hub, `t8y2/motty-web` · documentación en motty.page (verificado vía GitHub API).",
+        "accion_sugerida": "**vigilar** — el servidor MCP con `mcp-serve` y la versión Docker son las dos puertas que conviene probar antes de meterlo en un flujo de administración.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:t8y2/motty",
+          "rel": "implements",
+          "dst": "concept:terminal-as-mcp-server",
+          "primera_mencion": "2026-12-24"
+        },
+        {
+          "src": "repo:t8y2/motty",
+          "rel": "relevant_to",
+          "dst": "concept:terminal-for-coding-agents",
+          "primera_mencion": "2026-10-08"
+        },
+        {
+          "src": "repo:t8y2/motty",
+          "rel": "relevant_to",
+          "dst": "concept:remote-desktop-streaming",
+          "primera_mencion": "2026-11-04"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "t8y2-motty",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "BitterSecurity/Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(30.985 estrellas, último push 2026-12-30, Python) — agente de hacking autónomo para equipos rojos, con 111 incidencias abiertas y 356 MB de repositorio — señales: https://github.com/BitterSecurity/Decepticon",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/BitterSecurity/Decepticon",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "bittersecurity-decepticon",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "herdrdev/herdr-app",
+      "url": "https://github.com/herdrdev/herdr-app",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.470 estrellas, último push 2026-12-28, Rust) — la app de escritorio de herdr: espacios, pestañas y paneles para terminales y agentes, con barra lateral que avisa cuál está bloqueado; 1.321 incidencias abiertas — señales: https://github.com/herdrdev/herdr-app",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/herdrdev/herdr-app",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "herdrdev-herdr-app",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "constantterm/gln",
+      "url": "https://github.com/constantterm/gln",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.836 estrellas, último push 2026-12-29, Lean) — reto de formalización en Lean con su `Challenge.lean` sobre reciprocidad de Langlands, Ramanujan, Selberg y formas de Maass; la API no trae descripción — señales: https://github.com/constantterm/gln",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/constantterm/gln",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "constantterm-gln",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "poteto/noodle",
+      "url": "https://github.com/poteto/noodle",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.008 estrellas, último push 2026-03-19, Go) — orquestador de agentes por skills, con documentación propia, pero sin envíos desde marzo pese al puesto 6 de Trendshift — señales: https://github.com/poteto/noodle",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/poteto/noodle",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "poteto-noodle",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "codeforreal1/compressO",
+      "url": "https://github.com/codeforreal1/compressO",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(5.241 estrellas, último push 2026-12-26, TypeScript) — compresor de vídeo, imagen y audio para Mac, Windows y Linux, con ffmpeg dentro y licencia AGPL-3.0 — señales: https://github.com/codeforreal1/compressO",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/codeforreal1/compressO",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "codeforreal1-compresso",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "schollz/croc",
+      "url": "https://github.com/schollz/croc",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(41.301 estrellas, último push 2026-12-28, Go) — el veterano de la transferencia cifrada de archivos entre dos máquinas, de vuelta en la portada sin novedad — señales: https://github.com/schollz/croc",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/schollz/croc",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "schollz-croc",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 14,
+      "titulo": "jgraph/drawio",
+      "url": "https://github.com/jgraph/drawio",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(10.119 estrellas, último push 2026-12-29, JavaScript) — editor de diagramas del lado del cliente; también vuelve sin novedad, y su rama por defecto es `dev` — señales: https://github.com/jgraph/drawio",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/jgraph/drawio",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "jgraph-drawio",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 15,
+      "titulo": "stlin256/paper-broadside",
+      "url": "https://github.com/stlin256/paper-broadside",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(343 estrellas, último push 2026-12-30, Python) — registro abierto de evidencias sobre artículos de IA, donde agentes revisan papers y publican lo encontrado; README solo en chino y licencia que la API no identifica — señales: https://github.com/stlin256/paper-broadside",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/stlin256/paper-broadside",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "stlin256-paper-broadside",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 16,
+    "items_hallazgo_principal": 8,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "16/16 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "8/8 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}

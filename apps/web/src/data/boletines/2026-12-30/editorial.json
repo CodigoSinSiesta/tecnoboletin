@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-30",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "langextract ancla cada dato extraído al párrafo del que sale",
+  "posicionamiento": "La evidencia verificable sustituye a la confianza en el modelo. langextract descarta lo que no puede señalar en el original; AdvisoryGuard compara avisos con un diff determinista; WinDroid y Droidmony publican también lo que no funciona. reformed-agent publica panel de paridad; skillshare versiona las skills en Git.",
+  "convergencia_stack_css": "El stack local-first gana piezas: tinyasr baja la transcripción a 30–38 MiB por modelo y 120 MiB en memoria, AdvisoryGuard corre sin red ni telemetría y reformed-agent porta Hermes Agent a Rust sin Python ni Node. motty expone su terminal por MCP a agentes externos.",
+  "cruzado_grafo": "Estrenan nodo sin fecha previa source-grounded-extraction, foreign-os-on-android y advisory-diff-validation. Se refuerzan los ya vistos: citation-hallucination (2026-11-11), evidence-graded-research (2026-12-27), cve-triage (2026-09-08), on-device-asr (2026-10-13) y license-agpl-restriction (2026-08-31).",
+  "tendencias_5_boletines": "La línea de los dos días previos se cruza: si el 28 la infraestructura abierta era utillaje compartido y el 29 mandaba la letra pequeña, hoy la letra pequeña se vuelve mecanismo. El ancla de langextract, el diff de AdvisoryGuard y el panel de paridad de reformed-agent lo son en código.",
+  "alertas": [
+    "Droidmony se publica bajo AGPL-3.0: derivar trabajo encima exige revisar el marco antes (riesgo ya señalado el 2026-08-31).",
+    "tinyasr cambia de dato frente al nodo del 28: la API da 8.310 estrellas y Apache-2.0, no las 1.747 y GPL-3.0 anotadas.",
+    "WinDroid y Droidmony declaran sin telefonía, SMS, Bluetooth ni NFC: trabajos en curso para estudiar, no sistemas completos.",
+    "La paridad de reformed-agent la publica el propio proyecto contra una revisión fijada del upstream: es un claim propio, no auditado.",
+    "motty: 702 incidencias abiertas sobre 6.112 estrellas aconsejan prudencia antes de adoptarlo."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "El truco del char_interval vacío como filtro de alucinación es reutilizable en cualquier extractor y el HTML de revisión lo hace operable."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 3,
+      "razon": "Es un port en Rust del arnés que corre en esta casa; merece mirar el panel de paridad, cosign y la guarda PreToolUse."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 5,
+      "razon": "El diff determinista sobre una estructura compartida con código de salida se copia a cualquier validación de datos."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "Misma jugada que tinydroid con otro invitado; la lista de lo que no funciona y la licencia AGPL-3.0 definen su alcance real."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 4,
+      "razon": "Las skills como paquete versionado en Git con auditoría previa encaja con el flujo multi-arnés que ya seguimos."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}
