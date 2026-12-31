@@ -1,0 +1,333 @@
+{
+  "version": 2,
+  "date": "2026-12-31",
+  "boletin_origen": "2026-12-31-trending.md",
+  "resumen_ejecutivo": "- `NVIDIA/SkillSpector` pone número al problema de la capa de skills: en su análisis de 31.132 skills, el 26,1% tiene vulnerabilidades y el 5,2% parece maliciosa, y el escáner es Apache-2.0 y va por la versión 2.14.0.\n- `DeadInternetStudios/wet-pixels` abre Trendshift con 2.865 estrellas en un día: una skill que dibuja arte de píxeles con mapas de normales y luz en tiempo real para Godot, no una skill que escribe código.\n- La otra cara de lo mismo: `colombo-77/Trapman` monta una red falsa e interminable para entretener a los agentes de ataque autónomos —nombra a ARTEX, y hoy hay varias continuaciones de ARTEX en la portada— y `xraymemory/shrooms.md` lleva la broma al terreno del prompt.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 80 candidatos únicos entre ambas fuentes), GitHub API (14 repos verificados, 8 README descargados desde la rama por defecto de cada repositorio). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "NVIDIA/SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "escáner de seguridad de skills de agente: acepta un repositorio Git, una URL, un zip, un directorio o un fichero suelto, y busca 71 patrones de vulnerabilidad repartidos en 17 categorías, entre ellas inyección de prompt, exfiltración de datos, escalada de privilegios, cadena de suministro, agencia excesiva, envenenamiento de memoria, abuso de disparadores, código peligroso por árbol sintáctico, seguimiento de taint, firmas YARA, privilegios mínimos de MCP y envenenamiento de herramientas MCP. Trabaja en dos etapas, análisis estático rápido y una evaluación semántica con LLM opcional, consulta OSV.dev para los CVE de las dependencias y saca un informe en terminal, JSON, Markdown o SARIF con una nota de riesgo de 0 a 100 y una línea base para silenciar los hallazgos ya conocidos. Forma parte de la pipeline de skills verificadas de NVIDIA, que firma y publica en su catálogo las que pasan.",
+        "por_que_importa": "El README abre con la frase que resume el año: las skills de agente se ejecutan con confianza implícita y casi sin revisión. Ya cubrimos el escáner de skills de agente y la cadena de suministro de skills el 2026-09-05; que NVIDIA publique escáner, catálogo firmado y paper en el mismo paquete mueve la conversación de «qué skill instalo» a «quién responde de lo que instalo». Para quien escribe sobre arneses, las 17 categorías son un mapa de amenazas, y la línea base permite meterlo en un cron sin ahogarse en falsos positivos.",
+        "madurez_senales": "31.297 estrellas · 2.890 forks · Python · creado 2026-03-21 · último push 2026-12-31 · Apache-2.0 · topics: `agent-security`, `agent-skills`, `agentic-ai`, `ai-security`, `claude-code`, `mcp`, `prompt-injection`, `security-scanner`, `security-tools`, `security-workflow`, `supply-chain-security` · 399 abiertas (incidencias y PRs) · rama `main` · 15.113 KB · última versión v2.14.0 del 2026-12-15 · 71 patrones en 17 categorías · paper en arXiv 2612.38115 · guía alojada en docs.nvidia.com · en el subconjunto de 31.132 skills que analiza su paper, 26,1% con vulnerabilidades y 5,2% con intención maliciosa · extensiones para Pi y para OpenCode · +125 hoy en Trending (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — escanear una skill de las que ya corren en este host dice en un par de minutos cuántas de esas categorías se cumplen.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:NVIDIA/SkillSpector",
+          "rel": "implements",
+          "dst": "concept:agent-skill-security-scanner",
+          "primera_mencion": "2026-09-05"
+        },
+        {
+          "src": "repo:NVIDIA/SkillSpector",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skill-supply-chain-security",
+          "primera_mencion": "2026-09-05"
+        },
+        {
+          "src": "repo:NVIDIA/SkillSpector",
+          "rel": "complements",
+          "dst": "repo:cloudflare/security-audit-skill",
+          "primera_mencion": "2026-09-05"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nvidia-skillspector",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "DeadInternetStudios/wet-pixels",
+      "url": "https://github.com/DeadInternetStudios/wet-pixels",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "skill de agente más un conjunto de herramientas en Python, con un programa `pixel` de subcomandos (`doctor`, `import`, `proof`, `export`, `plan`, `live`), para producir arte de píxeles con capas: se pinta una pose, se exporta la hoja de sprites con los tiempos de cada fotograma en `actor.json` y en Godot el mismo dibujo funciona como objeto con mapa de normales, luz en tiempo real y clima. La gracia técnica es el vínculo entre píxel y capa: si un color sale mal mientras la rama se mueve, se rastrea el píxel hasta el dibujo original y se ve qué poses lo usan antes de corregir solo la que falla. Se instala apuntando el agente a la página del repositorio y pidiendo `/pixel` en Claude Code o `$pixel` en Codex; dibujar y exportar no necesita Godot, solo Python 3.10 o posterior y Pillow 10.",
+        "por_que_importa": "Es el ejemplo más claro de que la skill de agente deja de ser un recetario de código y pasa a ser una herramienta de dominio, con formato propio y comprobador de salud (`pixel doctor`). Ya cubrimos la capa de skills el 2026-08-08 y los efectos de píxel generativo el 2026-11-01: lo nuevo es que el arte conserva capas editables y datos de animación, así que se corrige un píxel sin regenerar todo. Se instala apuntando el agente al repo; dibujar y exportar solo pide Python 3.10 y Pillow.",
+        "madurez_senales": "2.865 estrellas · 207 forks · Python · creado 2026-12-30 · último push 2026-12-30 · MIT · topics: `agent-skills`, `ai-agents`, `aseprite`, `claude-code`, `codex`, `dynamic-lighting`, `game-art`, `game-development`, `godot`, `godot4`, `normal-mapping`, `pixel-art`, `sprite-sheet`, `weather-effects` · 2 abiertas (incidencias y PRs) · rama `main` · 30.953 KB · versión v0.2.0-alpha.1 · puesto 1 en Trendshift · requiere Python 3.10 o posterior y Pillow 10 · el render de luz y clima pide Godot 4.8 estable (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — el ejemplo del fantasma viene incluido y se exporta con tres comandos sin abrir Godot.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:DeadInternetStudios/wet-pixels",
+          "rel": "implements",
+          "dst": "concept:agent-skill-asset-generation",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:DeadInternetStudios/wet-pixels",
+          "rel": "relevant_to",
+          "dst": "concept:generative-pixel-art-effects",
+          "primera_mencion": "2026-11-01"
+        },
+        {
+          "src": "repo:DeadInternetStudios/wet-pixels",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skills-layer",
+          "primera_mencion": "2026-08-08"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "deadinternetstudios-wet-pixels",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "colombo-77/Trapman",
+      "url": "https://github.com/colombo-77/Trapman",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "honeynet determinista de baja interacción que funciona como tarpit: no hay shell ni sistema real detrás, y cada pista que encuentra el visitante abre un servicio más, sin final. Simula la red de una empresa de transporte inventada con trece tipos de servicio (API de socios, alojamiento de código, servidor de compilación, almacenamiento, paneles, registro de servicios, bóveda, inventario de red, directorio de personal, archivo de correo, pasarela de pago, acceso remoto y consola de base de datos) y un inventario de 48.384 hosts en 24 sedes que responden todos. Los nombres, registros y tokens se calculan a partir de un secreto en vez de guardarse, los hosts comodín solo existen si sus últimos tres dígitos cuadran, las bóvedas llevan bytes aleatorios y no hay bandera ni premio: el agente que cree llegar se para.",
+        "por_que_importa": "Es la respuesta de bajo coste a los agentes de ataque autónomos que el propio README nombra (ARTEX, al que ya dedicamos el 2026-11-14). La idea copiable es doble: quemar tiempo y tokens del atacante con trabajo infinito y, de paso, quedarse con la traza, porque cada token nombra la sesión que lo recibió y delata el origen si aparece desde otra dirección. Ya tratamos la seguridad de agentes el 2026-08-03; esto añade el cebo. Sin dependencias, Node 20, se levanta en local con un comando.",
+        "madurez_senales": "1.005 estrellas · 119 forks · JavaScript · creado 2026-12-28 · último push 2026-12-30 · Apache-2.0 · topics: `ai-agents`, `ai-security`, `cyber-deception`, `cybersecurity`, `deception`, `honeynet`, `honeypot`, `nodejs`, `tarpit`, `threat-intelligence` · 12 abiertas (incidencias y PRs) · rama `main` · 563 KB · sin dependencias · Node 20 o posterior · trece tipos de servicio · inventario de 48.384 hosts en 24 sedes · dashboard aparte en el puerto 9091 · el mapa de red del README llega a 1.329 hosts y nivel 28 (verificado vía GitHub API).",
+        "accion_sugerida": "**explorar** — levantarlo en la red local y mirar el dashboard con el simulador que trae incluido es la forma barata de ver cómo se comporta un agente cuando cree que ha entrado.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:colombo-77/Trapman",
+          "rel": "implements",
+          "dst": "concept:ai-agent-honeypot-tarpit",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:colombo-77/Trapman",
+          "rel": "relevant_to",
+          "dst": "repo:BaaRai/ARTEX",
+          "primera_mencion": "2026-11-14"
+        },
+        {
+          "src": "repo:colombo-77/Trapman",
+          "rel": "relevant_to",
+          "dst": "concept:agent-security",
+          "primera_mencion": "2026-08-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "colombo-77-trapman",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "el agente de Nous Research que corre este boletín: memoria curada por el propio agente, creación y mejora de skills después de tareas largas, búsqueda de sesiones con FTS5 y resumen por LLM, cron integrado, subagentes aislados y seis backends de terminal (local, Docker, SSH, Modal, Daytona y Vercel Sandbox). El README se presenta ahora como «el agente que se mejora a sí mismo» y suma aplicaciones para iPhone y Android para seguir la conversación desde el móvil; las versiones salen por el canal canary, una al día.",
+        "por_que_importa": "Es el agente que corre este boletín, y con 278.408 estrellas es la referencia de escala contra la que se mide cualquier arnés; conviene leerlo con cuidado: un repo de casi 2 GB, una canary al día y 57.715 incidencias abiertas dicen más que cualquier entusiasta sobre lo que cuesta mantenerlo. Ya cubrimos su capa de skills el 2026-08-03; lo nuevo es el discurso de «se mejora a sí mismo» y las apps móviles. Licencia para la libreta: el README enlaza MIT y la API no identifica ninguna.",
+        "madurez_senales": "278.408 estrellas · 63.983 forks · Python · creado 2025-07-22 · último push 2026-12-31 · licencia: la API devuelve NOASSERTION y el README enlaza MIT · topics: `ai`, `ai-agent`, `ai-agents`, `anthropic`, `chatgpt`, `claude`, `claude-code`, `codex`, `hermes`, `hermes-agent`, `llm`, `nous-research`, `openai` · 57.715 abiertas (incidencias y PRs) · rama `main` · 1.967.665 KB · canary v1.1.2 publicada hoy · +776 hoy en Trending · aplicaciones móviles en App Store y Google Play (verificado vía GitHub API).",
+        "accion_sugerida": "**vigilar** — conviene mirar qué entra en cada canary y cuánto de eso llega a los perfiles que ya usamos aquí.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:NousResearch/hermes-agent",
+          "rel": "relevant_to",
+          "dst": "repo:yungSNAT/reformed-agent",
+          "primera_mencion": "2026-08-03"
+        },
+        {
+          "src": "repo:NousResearch/hermes-agent",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skills-layer",
+          "primera_mencion": "2026-08-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nousresearch-hermes-agent",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "xraymemory/shrooms.md",
+      "url": "https://github.com/xraymemory/shrooms.md",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(737 estrellas, último push 2026-12-31, sin lenguaje declarado) — skill de broma que dosifica al agente con un `MIXTURE.md` para forzar asociaciones raras y cita un estudio de 1966 sobre agentes psicodélicos en la resolución de problemas creativos — señales: https://github.com/xraymemory/shrooms.md",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/xraymemory/shrooms.md",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "xraymemory-shrooms-md",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "poteto/brainmaxxing",
+      "url": "https://github.com/poteto/brainmaxxing",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.375 estrellas, último push 2026-02-27, Python) — memoria persistente en un vault de markdown que también abre Obsidian, con seis skills (`reflect`, `ruminate`, `meditate`, `plan`, `review`) y dieciséis principios de arranque; diez meses sin envíos — señales: https://github.com/poteto/brainmaxxing",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/poteto/brainmaxxing",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "poteto-brainmaxxing",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "ThingBoot/thingboot-device-esp-idf-sdk",
+      "url": "https://github.com/ThingBoot/thingboot-device-esp-idf-sdk",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.620 estrellas, último push 2026-12-29, C++) — SDK de IoT para ESP32 que se reparte como biblioteca precompilada `.a` con cabeceras, cien dispositivos gratis al año por cuenta y una licencia que la API no identifica; prohíbe redistribuir o hacer ingeniería inversa, y su versión para Arduino va por el mismo camino — señales: https://github.com/ThingBoot/thingboot-device-esp-idf-sdk",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/ThingBoot/thingboot-device-esp-idf-sdk",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "thingboot-thingboot-device-esp-idf-sdk",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "t8y2/dbx",
+      "url": "https://github.com/t8y2/dbx",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(35.471 estrellas, último push 2026-12-31, Rust) — cliente de bases de datos para más de cien motores con servidor MCP y línea de órdenes, del mismo autor que el motty de ayer, y con 2.411 incidencias abiertas — señales: https://github.com/t8y2/dbx",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/t8y2/dbx",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "t8y2-dbx",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "huanfeng/WindInput",
+      "url": "https://github.com/huanfeng/WindInput",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(2.273 estrellas, último push 2026-12-29, Rust) — método de entrada chino para Windows, macOS y Linux centrado en tablas de código y escritura de cinco trazos, con GPL-3.0 — señales: https://github.com/huanfeng/WindInput",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/huanfeng/WindInput",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "huanfeng-windinput",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "34306/jinsb",
+      "url": "https://github.com/34306/jinsb",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(582 estrellas, último push 2026-12-31, Assembly) — paquete de retoques para iOS 27 que se compila uno mismo, sin descripción en la API — señales: https://github.com/34306/jinsb",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/34306/jinsb",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "34306-jinsb",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 10,
+    "items_hallazgo_principal": 4,
+    "items_radar_secundario": 6,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "10/10 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "4/4 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}

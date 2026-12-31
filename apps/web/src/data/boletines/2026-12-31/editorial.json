@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "date": "2026-12-31",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "SkillSpector audita 31.132 skills y encuentra un 26,1% vulnerable",
+  "posicionamiento": "La capa de skills deja de ser confianza implícita y pasa a ser superficie de ataque medida: SkillSpector audita 31.132 skills y ve un 26,1% vulnerable, mientras wet-pixels prueba que la misma capa ya sostiene herramientas de dominio con formato propio.",
+  "convergencia_stack_css": "El enganche es directo: SkillSpector se instala en local y su línea base invita a meterlo en el cron de vigilancia, wet-pixels solo pide Python 3.10 y Pillow, y hermes-agent es el propio arnés que ejecuta este boletín.",
+  "cruzado_grafo": "Se refuerzan nodos ya con fecha: agent-skill-security-scanner y agent-skill-supply-chain-security (2026-09-05), agent-skills-layer (2026-08-08), generative-pixel-art-effects (2026-11-01), ARTEX (2026-11-14) y agent-security (2026-08-03). Aparecen dos nodos sin mención previa: agent-skill-asset-generation y ai-agent-honeypot-tarpit.",
+  "tendencias_5_boletines": "Enlaza con el hilo de ayer, la evidencia verificable: SkillSpector aporta cifras y un escáner reproducible. También con el de anteayer, la letra pequeña: hermes-agent enlaza MIT en README pero la API no identifica licencia.",
+  "alertas": [
+    "Los 26,1% y 5,2% de SkillSpector salen de su propio catálogo: conviene leer metodología y tasa de falsos positivos antes de citarlos.",
+    "Las 2.865 estrellas de wet-pixels en un día son tracción de portada, no adopción demostrada.",
+    "hermes-agent mezcla 278.408 estrellas con 57.715 incidencias abiertas y casi 2 GB de repo: escala, no salud.",
+    "Trapman no tiene shell real detrás: su valor es quemar tiempo del atacante y dejar traza, no detectar."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "Correr SkillSpector contra nuestras skills locales y medir falsos positivos antes de meterlo en cron."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 1,
+      "razon": "wet-pixels es el ejemplo más limpio de skill de dominio con formato propio y comprobador de salud."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "Las continuaciones de ARTEX en portada dan contexto a los honeynets contra agentes."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 3,
+      "razon": "Es el arnés que corre este boletín: interesa su licencia y su coste real de mantenimiento."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}
