@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "date": "2027-01-01",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "Hindsight pasa de librería de memoria a sistema operativo de agentes",
+  "posicionamiento": "Dos puestos de cabeza en Trendshift son un solo movimiento: Flywheel usa Hindsight como sustrato y convierte la memoria en quien decide, no en quien almacena. El resto del día alarga dos líneas ya abiertas: arte jugable desde skills y uso de ordenador con camino rápido y plan lento.",
+  "convergencia_stack_css": "Lo más cercano al stack local-first es SkyCUA, que ataca el mismo cuello de botella que cua-driver, y MiniCPM-o 5.5, que empuja inferencia multimodal local pero no se sirve en este host sin GPU. Hindsight y Flywheel tocan hermes-agent, no piezas propias del stack.",
+  "cruzado_grafo": "Tres nodos aparecen por primera vez: memoria que orquesta agentes, lienzo de diseño compartido con el agente y agente omni-modal que ve y oye a la vez. Se refuerzan memoria de agentes (2026-08-10), skills que fabrican recursos (2026-12-31), uso de ordenador (2026-10-31) y agente como diseñador (2026-08-15).",
+  "tendencias_5_boletines": "La continuidad manda: agent-sprite-forge es wet-pixels del 2026-12-31 llevado al juego entero y Flywheel ya asomó el 2026-12-10. La exigencia de evidencia del 2026-12-30 se sostiene en SkyCUA, que publica pesos, datos y código. Día de profundizar líneas abiertas, no de abrir una nueva.",
+  "alertas": [
+    "Las cifras de SkyCUA (65,62% en OSWorld-50) son de un repo nacido el 2026-12-30 y caen a 54,55% en WebGames-22: por replicar.",
+    "Bleed es el primer escaparate de Blood y su versión de escritorio sigue en alfa; un lenguaje con un solo producto.",
+    "El estado del arte en LongMemEval de Hindsight es un claim de su propio paper (arXiv 2512.12818).",
+    "MiniCPM-o 5.5 se vende como local, pero en este host sin GPU dedicada no se sirve."
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 3,
+      "razon": "El contrato con el agente (mismo archivo, permisos por capa, deshacer por turno) es la receta concreta para editor compartido humano-agente."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 5,
+      "razon": "Pesos, datos y código están publicados, pero las cifras son de un repo de dos días; conviene ver réplica independiente."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 1,
+      "razon": "Hindsight y Flywheel son el mismo movimiento contado dos veces: memoria en el mando de la decisión."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 2,
+      "razon": "Falta saber si el arte sale editable o es solo un PNG; el README no lo aclara."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

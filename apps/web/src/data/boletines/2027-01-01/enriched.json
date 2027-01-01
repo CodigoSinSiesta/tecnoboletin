@@ -1,0 +1,425 @@
+{
+  "version": 2,
+  "date": "2027-01-01",
+  "boletin_origen": "2027-01-01-trending.md",
+  "resumen_ejecutivo": "- Hindsight duplica la apuesta: `hindsightai/hindsight` llega a 78.327 estrellas y su organización estrena `hindsightai/flywheel`, un «sistema operativo agéntico» que ocupa el puesto 1 de Trendshift con Hindsight en el 2.\n- `anomalyco/bleed` estrena un editor de diseño en el navegador escrito en Blood y compilado a WebAssembly, con servidor MCP y reglas de diseño que solo se aplican a los agentes.\n- `0x0funky/agent-sprite-forge` (+1.260 hoy) y `Accio-org/SkyCUA` (paper del 30 de diciembre) alargan dos líneas ya abiertas: skills que fabrican recursos y uso de ordenador en tiempo real.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 81 candidatos únicos entre ambas fuentes), GitHub API (13 repos verificados, 9 README descargados desde la rama por defecto de cada repositorio). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "hindsightai/flywheel",
+      "url": "https://github.com/hindsightai/flywheel",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "sistema operativo agéntico con la memoria como base. Se le asigna un resultado de negocio (por ejemplo, diez reuniones de ventas cualificadas por semana); el equipo planifica, ejecuta, mide y devuelve al responsable la decisión el día de revisión del experimento, para que mantenga la elección o amplíe la prueba si la evidencia es escasa. Los planes, tareas, entregables e historial de aprobaciones viven en Postgres; los agentes despiertan por asignaciones, respuestas y rutinas programadas, y un buzón pide aprobaciones o aclara dudas. Se arranca en local con `npx @hindsightai/flywheel onboard`, que levanta Postgres y el servicio de memoria de Hindsight y abre la aplicación web; incluye un catálogo de equipos ya diseñados para instalar o adaptar.",
+        "por_que_importa": "El README arranca con una pregunta incómoda —un agente puede cumplir todo lo que le pides y aun así dejarte la parte difícil— y responde poniendo la memoria en el mando de las decisiones, no en el almacén. Tampoco es un desconocido aquí: Hindsight, la memoria que usa como sustrato, ya salió en el boletín del 2026-12-10, y su ficha nombra `hermes-agent`, que cubrimos el 2026-08-03. Con 1.213 estrellas desde el 2026-10-21, es un ejemplo concreto de cómo un equipo con memoria cambia de rumbo cuando los resultados no acompañan.",
+        "madurez_senales": "1.213 estrellas · 263 forks · TypeScript · creado 2026-10-21 · último push 2026-12-31 · MIT · topics: `agent-memory`, `agent-orchestration`, `agentic-workflow`, `hermes-agent`, `mcp`, `multi-agent`, `openclaw` · 12 abiertas (incidencias y PRs) · rama `main` · 39.559 KB · requiere Node.js 22.19 o posterior · puesto 1 en Trendshift · (verificado vía GitHub API).",
+        "accion_sugerida": "**explorar** — el arranque local es un comando y deja ver cómo un equipo reutiliza la memoria entre experimentos.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:hindsightai/flywheel",
+          "rel": "uses",
+          "dst": "repo:hindsightai/hindsight",
+          "primera_mencion": "2026-12-10"
+        },
+        {
+          "src": "repo:hindsightai/flywheel",
+          "rel": "implements",
+          "dst": "concept:memory-first-agent-orchestration",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:hindsightai/flywheel",
+          "rel": "relevant_to",
+          "dst": "repo:NousResearch/hermes-agent",
+          "primera_mencion": "2026-08-03"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hindsightai-flywheel",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "plataforma de memoria para agentes con tres operaciones —retain, recall y reflect—, observaciones, modelos mentales, bancos de memoria e integraciones con arneses y servidores MCP; se levanta como servidor propio o se incrusta en Python. Presume de resultados de estado del arte en LongMemEval con reproducción independiente por parte del Sanghani Center de Virginia Tech y de The Washington Post; el paper es arXiv 2512.12818. La empresa que lo mantiene, antes Vectorize, firma ahora como Hindsight AI, y el proyecto sigue en MIT.",
+        "por_que_importa": "Es la capa de memoria que Flywheel usa como sustrato, así que las dos posiciones de cabeza de Trendshift no son dos noticias sino el mismo movimiento: de librería de memoria a sistema operativo de agentes. La conversación viene de lejos: la memoria para agentes como categoría ya apareció el 2026-08-10, Mem0 era el rival de referencia el 2026-09-30 y Flywheel ya salió el 2026-12-10. Que la empresa se renombre (antes Vectorize) y sume 9.498 estrellas en 17 días cuadra con una reentrada con novedad real. Presume de estado del arte en LongMemEval, con reproducción independiente de Virginia Tech y The Washington Post, según su paper (arXiv 2512.12818).",
+        "madurez_senales": "78.327 estrellas (68.829 verificadas el 2026-12-14; +9.498 en 17 días) · 9.474 forks · Python · creado 2025-10-30 · último push 2026-12-31 · MIT · topics: `agentic-ai`, `agents`, `ai-memory`, `memory` · 344 abiertas (incidencias y PRs) · rama `main` · 885.734 KB · paper arXiv 2512.12818 · puesto 2 en Trendshift · reentrada (verificado vía GitHub API).",
+        "accion_sugerida": "**vigilar** — conviene seguir a la renombrada Hindsight AI y ver cómo cambia la edición abierta con Flywheel encima.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:hindsightai/hindsight",
+          "rel": "implements",
+          "dst": "concept:agent-memory",
+          "primera_mencion": "2026-08-10"
+        },
+        {
+          "src": "repo:hindsightai/hindsight",
+          "rel": "competes_with",
+          "dst": "repo:mem0ai/mem0",
+          "primera_mencion": "2026-09-30"
+        },
+        {
+          "src": "repo:hindsightai/hindsight",
+          "rel": "enables",
+          "dst": "repo:hindsightai/flywheel",
+          "primera_mencion": "2026-12-10"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "hindsightai-hindsight",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "conjunto de skills para Claude Code, Codex, Grok y Antigravity: le pides un personaje, sus movimientos, mapas o un juego entero y lo entrega como arte 2D jugable en el navegador. Cubre ocho estilos —8-bit, 16-bit, portátil cute, hi-bit, HD-2D, RPG móvil, blanco y negro y tinta— y el README describe el reparto: Claude dirige y corrige píxeles sueltos, Codex pinta, sin modelo de vídeo detrás ni clave de API. El ejemplo de portada es un filme de menos de dos minutos con jefe incluido.",
+        "por_que_importa": "Es la misma idea que `DeadInternetStudios/wet-pixels`, cubierto el 2026-12-31, pero llevada al extremo del juego completo y con varios arneses como destinatarios (Claude Code, Codex, Grok, Antigravity). El tema de fondo tampoco es nuevo: el arte píxel generativo ya asomó el 2026-11-01. La pregunta útil es si el resultado sale editable o es solo un PNG: el README promete flujo por estilos y arte jugable, no un volcado de imagen. Una skill que fabrica recursos y no solo código cambia lo que se le puede pedir a un agente de desarrollo; suma 1.260 estrellas hoy en Trending.",
+        "madurez_senales": "16.233 estrellas · 1.316 forks · Python · creado 2026-04-23 · último push 2026-12-31 · MIT · topics: `agent-skills`, `antigravity`, `claude-code`, `codex`, `gemini`, `grok`, `pixel-art`, `sprite-generator` · 7 abiertas (incidencias y PRs) · rama `main` · 215.761 KB · +1.260 hoy en Trending · primera aparición en este boletín (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — pedir un personaje con sus movimientos es la forma rápida de ver si el arte sale reutilizable.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:0x0funky/agent-sprite-forge",
+          "rel": "implements",
+          "dst": "concept:agent-skill-asset-generation",
+          "primera_mencion": "2026-12-31"
+        },
+        {
+          "src": "repo:0x0funky/agent-sprite-forge",
+          "rel": "relevant_to",
+          "dst": "concept:generative-pixel-art-effects",
+          "primera_mencion": "2026-11-01"
+        },
+        {
+          "src": "repo:0x0funky/agent-sprite-forge",
+          "rel": "relevant_to",
+          "dst": "repo:DeadInternetStudios/wet-pixels",
+          "primera_mencion": "2026-12-31"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "0x0funky-agent-sprite-forge",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "anomalyco/bleed",
+      "url": "https://github.com/anomalyco/bleed",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "editor que reúne diseño, retoque de foto, sombreadores en vivo y código en un mismo lienzo: auto layout y CSS Grid, componentes, operaciones booleanas en vivo y prototipos; 52 ajustes no destructivos, LUT y recorte de fondo en la GPU; rellenos de GPU y WGSL propio; y modo código que copia CSS, HTML, Tailwind, React, SwiftUI o tokens DTCG. Abre `.bleed`, `.fig`, `.psd`, `.svg`, HTML e imágenes y exporta PSD por capas, SVG o PDF. Está escrito en Blood —sus temas y el README lo dicen— y se compila a WebAssembly con un editor núcleo de 4,43 MiB; la versión de escritorio para macOS, Windows y Linux está en alfa. Para agentes ofrece servidor MCP en `https://bleed.build/mcp` o local con `bleed mcp`, 83 herramientas de documento, 325 comandos RPC y 157 reglas de diseño que solo juzgan a los agentes; la persona concede permiso de lectura, comentario o edición y puede deshacer un turno entero de agente de un clic. Sin cuentas y sin telemetría de cliente.",
+        "por_que_importa": "Bleed es el primer gran escaparate de Blood, el lenguaje que ya salió en portada el 2026-12-13: la prueba de que un lenguaje propio puede sostener a la vez un producto de escritorio y uno de navegador (núcleo de 4,43 MiB en WebAssembly, versión de escritorio aún en alfa). La otra idea que merece copiarse es el contrato con el agente: mismo archivo, permisos de lectura, comentario o edición, renders con cada capa numerada y deshacer por turno de un clic. Es la receta concreta para el «agente y humano editando a la vez» que se debate en abstracto al menos desde el 2026-08-15.",
+        "madurez_senales": "1.288 estrellas · 73 forks · la API no identifica lenguaje (el README atribuye cerca del 88% del repositorio a Blood) · creado 2026-12-29 · último push 2027-01-01 · MIT · topics: `blood`, `design-tool`, `graphics-editor`, `local-first`, `mcp`, `photo-editor`, `webassembly`, `webgpu` · 12 abiertas (incidencias y PRs) · rama `main` · 25.451 KB · puesto 9 en Trendshift · web: bleed.build · (verificado vía GitHub API).",
+        "accion_sugerida": "**explorar** — abrir la app y conectar un agente por MCP permite ver el reparto de permisos y el deshacer por turno en la práctica.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:anomalyco/bleed",
+          "rel": "uses",
+          "dst": "repo:anomalyco/blood",
+          "primera_mencion": "2026-12-13"
+        },
+        {
+          "src": "repo:anomalyco/bleed",
+          "rel": "implements",
+          "dst": "concept:agent-shared-design-canvas",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:anomalyco/bleed",
+          "rel": "relevant_to",
+          "dst": "concept:agent-as-designer",
+          "primera_mencion": "2026-08-15"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "anomalyco-bleed",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "OpenBMB/MiniCPM-o",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "repositorio de la familia omni-modal de OpenBMB; la última versión, MiniCPM-o 5.5 (publicada el 2026-12-29), es un modelo MoE de 35B-A3B que asegura procesar vídeo y audio en directo mientras habla y llama a herramientas, con OmniAgent-Flow repartiendo en una línea de tiempo los flujos de vídeo, audio, habla, razonamiento y llamadas. Puede hacer de interfaz en tiempo real y delegar el uso del ordenador y tareas largas a agentes en segundo plano vía CPM-o Desktop; también se publican MiniCPM-V 4.7 y guías para vLLM, SGLang-Omni, llama.cpp-omni y ejecución local en iPad M4.",
+        "por_que_importa": "MiniCPM-o 5.5 (publicado el 2026-12-29) mete un modelo MoE de 35B-A3B con pesos abiertos en la categoría de los que oyen y ven en directo mientras hablan y llaman a herramientas: inferencia multimodal local, que ya seguimos el 2026-08-11. Para quien mira el uso de ordenador, lo relevante es el reparto de papeles: un modelo delante que conversa y delega, agentes detrás que ejecutan tareas largas vía CPM-o Desktop. Es la misma familia que VoxCPM, cubierta el 2026-10-13, y llega con guías para vLLM, SGLang-Omni, llama.cpp-omni e iPad M4; en este host sin GPU dedicada no se sirve, pero marca hacia dónde va lo que sí corre en local.",
+        "madurez_senales": "28.153 estrellas · 2.215 forks · Python · creado 2024-01-29 · último push 2026-12-31 · Apache-2.0 · topics: `minicpm`, `minicpm-o`, `minicpm-v`, `multi-modal` · 87 abiertas (incidencias y PRs) · rama `main` · 835.457 KB · +213 hoy en Trending · MiniCPM-o 5.5 publicado el 2026-12-29 (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — la ficha de MiniCPM-o 5.5 y sus modos de despliegue dicen si un modelo abierto aguanta vídeo y voz en tiempo real.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:OpenBMB/MiniCPM-o",
+          "rel": "implements",
+          "dst": "concept:full-duplex-omni-agent",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:OpenBMB/MiniCPM-o",
+          "rel": "relevant_to",
+          "dst": "concept:local-multimodal-inference",
+          "primera_mencion": "2026-08-11"
+        },
+        {
+          "src": "repo:OpenBMB/MiniCPM-o",
+          "rel": "relevant_to",
+          "dst": "repo:OpenBMB/VoxCPM",
+          "primera_mencion": "2026-10-13"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "openbmb-minicpm-o",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "Accio-org/SkyCUA",
+      "url": "https://github.com/Accio-org/SkyCUA",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "publicación de un modelo de uso de ordenador con paper (arXiv 2612.48821), pesos SkyCUA-27B y SkyCUA-9B en Hugging Face, datos y código de entrenamiento, inferencia y evaluación. El motor unificado de vLLM mantiene una columna vertebral residente entre un camino rápido de acción y uno lento de generación, reutiliza características visuales entre turnos y devuelve el plan del lento al rápido. Los números que reporta: OSWorld-50 65,62% y 4,04 veces más rápido; WebArena-282 62,77% y 4,09 veces; ScaleWoB-162 84,57% y 4,34 veces; en WebGames-22 baja a 54,55% frente a la referencia.",
+        "por_que_importa": "El lema del repositorio —actuar rápido, pensar cuando hace falta— apunta al cuello de botella de los agentes de ordenador: una decisión por paso con demasiada latencia. La separación entre camino rápido y plan lento es la misma familia que venimos cubriendo desde el 2026-10-31, cuando salió el driver cua-driver. Ahora viene con arquitectura y números: 65,62% en OSWorld-50 con 4,04 veces más velocidad, y CUA, que compite con él y cubrimos el 2026-11-19, marca un campo con varios contendientes. Cautela: el repo nació el 2026-12-30 y cae a 54,55% en WebGames-22, así que son cifras por replicar, aunque pesos (27B y 9B), datos y código están publicados.",
+        "madurez_senales": "354 estrellas · 23 forks · Python · creado 2026-12-30 · último push 2026-12-31 · Apache-2.0 · sin topics · 6 abiertas (incidencias y PRs) · rama `main` · 79.040 KB · paper arXiv 2612.48821 · pesos SkyCUA-27B y SkyCUA-9B en Hugging Face · puesto 13 en Trendshift · (verificado vía GitHub API).",
+        "accion_sugerida": "**vigilar** — el repositorio acaba de nacer y conviene esperar a que terceros reproduzcan sus números.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:Accio-org/SkyCUA",
+          "rel": "implements",
+          "dst": "concept:desktop-computer-use",
+          "primera_mencion": "2026-10-31"
+        },
+        {
+          "src": "repo:Accio-org/SkyCUA",
+          "rel": "relevant_to",
+          "dst": "tool:cua-driver",
+          "primera_mencion": "2026-10-31"
+        },
+        {
+          "src": "repo:Accio-org/SkyCUA",
+          "rel": "competes_with",
+          "dst": "repo:trycua/cua",
+          "primera_mencion": "2026-11-19"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "accio-org-skycua",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(134.795 estrellas, último push 2027-01-01, Rust) — reentrada: el vocabulario de diseño para agentes se instala con `npx impeccable install`, suma 63 reglas deterministas y 24 comandos y declara un hook para Hermes Agent — señales: https://github.com/pbakaus/impeccable",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/pbakaus/impeccable",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "pbakaus-impeccable",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "di404/lvdou-tts",
+      "url": "https://github.com/di404/lvdou-tts",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(223 estrellas, último push 2027-01-01, Python) — TTS chino de 89 KB que corre offline en el navegador y por línea de órdenes, con licencia MIT en el código pero no comercial en el modelo — señales: https://github.com/di404/lvdou-tts",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/di404/lvdou-tts",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "di404-lvdou-tts",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "odysseus-dev/odysseus",
+      "url": "https://github.com/odysseus-dev/odysseus",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(97.277 estrellas, último push 2027-01-01, Python) — espacio de trabajo de IA autoalojado con chat, agentes, navegador, documentos, correo y edición de fotos, en AGPL-3.0 y con 1.752 incidencias abiertas — señales: https://github.com/odysseus-dev/odysseus",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/odysseus-dev/odysseus",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "odysseus-dev-odysseus",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "HeyPuter/everything",
+      "url": "https://github.com/HeyPuter/everything",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(19.381 estrellas, último push 2026-12-18, JavaScript) — reescritura libre de software de escritorio (ofimática, CAD, retoque) en un repositorio de casi 490 MB y con licencia MIT — señales: https://github.com/HeyPuter/everything",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/HeyPuter/everything",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "heyputer-everything",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "soxoj/maigret",
+      "url": "https://github.com/soxoj/maigret",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(43.160 estrellas, último push 2027-01-01, Python) — informe sobre una persona a partir del nombre de usuario en 30.000 sitios; fuera del foco IA/dev — señales: https://github.com/soxoj/maigret",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/soxoj/maigret",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "soxoj-maigret",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "juspay/hyperswitch",
+      "url": "https://github.com/juspay/hyperswitch",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(47.338 estrellas, último push 2027-01-01, Rust) — plataforma de pagos componible y conforme a PCI, de un dominio distinto al foco IA/dev — señales: https://github.com/juspay/hyperswitch",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/juspay/hyperswitch",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "juspay-hyperswitch",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 12,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 6,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "12/12 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
