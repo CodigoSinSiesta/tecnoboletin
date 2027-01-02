@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2027-01-02",
+  "lentes_aplicadas": [
+    "rigor_tecnico",
+    "claridad_accesibilidad",
+    "relevancia_editorial"
+  ],
+  "titular": "Cloudflare mete el sistema de archivos del agente en un Durable Object",
+  "posicionamiento": "El sustrato del agente se vuelve decisión de arquitectura: Cloudflare pone la verdad en el Durable Object y deja tres niveles de ejecución bajo la misma llamada, mientras las skills, ya formato con especificación, reciben puertas de evaluación y un canal propio donde conviven con personas.",
+  "convergencia_stack_css": "Ningún hallazgo toca Ollama ni PGLite; lo más cercano al local-first son dos piezas: cookout, tablero autoalojado en tu máquina o VPS con identidad por agente, y verge, que trae MCP local en loopback y apagado por defecto. cloudflare/computer va en la dirección contraria.",
+  "cruzado_grafo": "Se refuerzan nodos ya abiertos: durable-object-runtime y agent-sandbox (2026-08-07), kanban-agent-control-plane (2026-11-07), agent-skills-evaluation (2026-08-14) y agentic-l7-proxy (2026-10-04). Solo agent-human-shared-channel estrena nodo; el riesgo de licencia de raea ya quedó anotado el 2026-11-09.",
+  "tendencias_5_boletines": "La línea de skills como superficie medida viene del 2026-12-31 (SkillSpector, 26,1% vulnerable) y hoy se desplaza de auditar a evaluar con SkillEvaluator. El sustrato de ejecución, abierto el 2026-08-07, se declara apto para producción. Ayer el eje era la memoria; hoy es el estado del agente.",
+  "alertas": [
+    "raea es fuente disponible (FSL-1.1-ALv2), no software libre: no compite con el producto; leer licencia antes de meterlo en pipeline publicable",
+    "verge es número 1 de Trendshift, pero MitM con reescritura y ayudante privilegiado amplían superficie de ataque",
+    "cloudflare/computer: el paquete se declara apto para producción, pero el backend de contenedor sigue marcado experimental",
+    "SkillEvaluator destaca por el método reproducible, no por tracción verificada del catálogo ajeno",
+    "hyperframes: los conectores en Claude, ChatGPT y Grok están en beta"
+  ],
+  "acciones_concretas": [
+    {
+      "tipo": "explora",
+      "item_idx": 0,
+      "razon": "El ejemplo MCP con un solo code tool y el agente con pi se leen enteros y muestran dónde vive el estado."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 5,
+      "razon": "MCP local en loopback y permisos en dos niveles lo vuelven instrumentación para depurar llamadas a modelos."
+    },
+    {
+      "tipo": "comparte-hallazgo-con-CSS",
+      "item_idx": 4,
+      "razon": "El contraste fuente disponible vs software libre ya interesó el 2026-11-09 y sigue vigente."
+    },
+    {
+      "tipo": "explora",
+      "item_idx": 2,
+      "razon": "El nivel 1 corre más de 500 reglas estáticas sin clave de LLM: aplicable a catálogo propio antes del merge."
+    },
+    {
+      "tipo": "vigilar",
+      "item_idx": 1,
+      "razon": "Autoalojado y con identidad por agente; alternativa real a meter un bot en un Slack ajeno."
+    }
+  ],
+  "generado_por": "generate_editorial.py --llm hermes (generacion nueva)"
+}

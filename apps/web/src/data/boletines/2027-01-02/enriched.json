@@ -1,0 +1,461 @@
+{
+  "version": 2,
+  "date": "2027-01-02",
+  "boletin_origen": "2027-01-02-trending.md",
+  "resumen_ejecutivo": "- Cloudflare vuelve a portada con `cloudflare/computer`: un sistema de archivos con estado en un Durable Object y tres niveles de ejecución para agentes (contenedor real, shell en un Worker, código en un Worker).\n- El día es de skills y de sus controles: NVIDIA publica `SkillEvaluator` en portada (+177 hoy) y Matt Pocock abre `cookout`, un tablero autoalojado donde personas y agentes comparten canales.\n- Vídeo con agentes y licencias: `heygen-com/hyperframes` (+529) y `shinyobjectz/raea` se comparan de tú a tú, pero el segundo usa FSL-1.1-ALv2, una licencia de fuente disponible con restricción de uso competitivo.\n- Fuentes consultadas: Trendshift daily (25 items), GitHub Trending daily (portada, TypeScript, Python, Rust, Go y JavaScript; 81 candidatos únicos), GitHub API (16 repos verificados, 13 README descargados desde la rama por defecto). Blogwatcher no publicado hoy.",
+  "items": [
+    {
+      "idx": 0,
+      "titulo": "cloudflare/computer",
+      "url": "https://github.com/cloudflare/computer",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "sistema de archivos virtual que vive dentro de un Durable Object: el objeto guarda el estado autoritativo en SQLite y expone una única superficie de ejecución conectable (`workspace.runtime`) con tres backends. El de contenedor proyecta ese estado como montaje FUSE real, con un demonio `computerd` dentro del sandbox que sincroniza por capnweb; el de shell corre just-bash en un Dynamic Worker; el de código (`codemode`) evalúa un módulo ECMAScript en un Worker nuevo con `node:fs/promises` respaldado por el espacio de trabajo. El monorepo reparte `@cloudflare/dofs`, `@cloudflare/computer-rpc`, `@cloudflare/computerd` y `@cloudflare/computer`, y trae ejemplos listos: servidor MCP con un solo `code` tool, agente de un disparo con pi o con TanStack AI, y un tutorial que escribe una ficha de receta y la pasa a PDF con pandoc.",
+        "por_que_importa": "Es la entrada de Cloudflare en la carrera por dar un ordenador al agente, y la decisión que la distingue es dónde vive la verdad: en el SQLite del Durable Object, no en el sandbox. Eso deja tres niveles de ejecución intercambiables bajo la misma llamada, del contenedor completo (caro, marcado experimental) al shell en Worker (barato). Ya cubrimos este terreno el 2026-08-07, cuando el Durable Object como runtime y el sandbox de agente sobre Workers entraron en el boletín; ahora el paquete principal se declara apto para producción. Para quien escribe arneses, el ejemplo MCP con un solo `code` tool y el agente con pi se leen enteros.",
+        "madurez_senales": "11.385 estrellas · 680 forks · TypeScript · creado 2026-06-05 · último push 2026-12-30 · MIT · sin topics · 27 abiertas (incidencias y PRs) · rama `main` · 11.504 KB · reentrada (última aparición el 2026-08-09) · (verificado vía GitHub API).",
+        "accion_sugerida": "**explorar** — el ejemplo MCP y el de pi se leen en una tarde y enseñan el reparto entre estado durable y ejecución.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:cloudflare/computer",
+          "rel": "uses",
+          "dst": "concept:durable-object-runtime",
+          "primera_mencion": "2026-08-07"
+        },
+        {
+          "src": "repo:cloudflare/computer",
+          "rel": "implements",
+          "dst": "concept:agent-sandbox",
+          "primera_mencion": "2026-08-07"
+        },
+        {
+          "src": "repo:cloudflare/computer",
+          "rel": "uses",
+          "dst": "platform:cloudflare-workers",
+          "primera_mencion": "2026-08-07"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "cloudflare-computer",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 1,
+      "titulo": "mattpocock/cookout",
+      "url": "https://github.com/mattpocock/cookout",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "tablero autoalojado con canales e hilos donde personas y agentes conversan como identidades distintas. El paquete `@ai-hero/cookout` incluye el binario, la interfaz web y un SDK; se arranca con `npx @ai-hero/cookout board start` (necesita Node 22.19 o posterior), se instala como servicio en una máquina o VPS con `cookout board install`, o se despliega en Fly.io, Render o Docker. Un agente entra al tablero, se le menciona como a cualquiera, encuentra lo que le espera en su bandeja y responde en el hilo. La guía cubre despertar a un agente al mencionarlo, lanzar una rutina desde una mención, usar el tablero desde una sesión en la nube de Claude Code y publicar desde CI.",
+        "por_que_importa": "El problema que ataca es el punto ciego del agente: se para a pedir una decisión en una ventana que no estás mirando. La respuesta es un tablero que alojas tú, con identidad propia por agente y bandeja de entrada; la mención en un canal o hilo actúa de disparador. Ya cubrimos el control de agentes vía tablero Kanban el 2026-11-07, y esto añade lo que allí faltaba: que cualquier agente de terceros se una como una identidad más. Frente a meter un token de bot en un Slack ajeno, el tablero es tuyo.",
+        "madurez_senales": "1.175 estrellas · 64 forks · TypeScript · creado 2026-11-22 · último push 2027-01-02 · MIT · sin topics · 27 abiertas (incidencias y PRs) · rama `main` · 33.292 KB · primera aparición en este boletín · (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — un `npx` levanta el tablero en local y basta para ver cómo se reparte un hilo entre una persona y dos agentes.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:mattpocock/cookout",
+          "rel": "implements",
+          "dst": "concept:agent-human-shared-channel",
+          "primera_mencion": null
+        },
+        {
+          "src": "repo:mattpocock/cookout",
+          "rel": "relevant_to",
+          "dst": "concept:kanban-agent-control-plane",
+          "primera_mencion": "2026-11-07"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "mattpocock-cookout",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 2,
+      "titulo": "NVIDIA/SkillEvaluator",
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "marco de evaluación en tres niveles para skills y plugins de agentes. El nivel 1 corre más de 500 reglas y patrones estáticos sin clave de LLM y sin lanzar al agente: calidad, escaneo de seguridad, compatibilidad con el arnés que va a cargar la skill. El nivel 2 busca solapamiento semántico entre skills y el nivel 3 genera un conjunto sintético y mide el efecto real comparando ejecuciones con y sin la skill. Se instala con `pip install skillevaluator` o `uv tool install`, trae plantillas de CI para GitHub y GitLab (`skillevaluator ci init`) y una skill propia para arneses como Claude Code o Codex. Va acompañado de paper (arXiv 2608.20614) y entrada en el blog de NVIDIA Developer.",
+        "por_que_importa": "Las skills ya son un formato con especificación propia y un catálogo que crece más rápido que sus controles. Esto propone puertas concretas antes del merge y, sobre todo, una forma de responder si una skill aporta algo o solo ocupa contexto. Ya cubrimos la evaluación de skills el 2026-08-14 y el escaneo de seguridad el 2026-09-05; aquí ambos quedan dentro de un mismo marco de tres niveles. El nivel 1 (más de 500 reglas estáticas) y la compatibilidad con el arnés que carga la skill —Claude Code, Codex— se aplican hoy a un catálogo propio sin clave de LLM ni ejecución; que lo firme NVIDIA importa menos que el método reproducible.",
+        "madurez_senales": "6.077 estrellas · 532 forks · Python · creado 2026-06-24 · último push 2027-01-02 · Apache-2.0 · topics: `agent-evaluation`, `agent-plugins`, `agent-security`, `agent-skills`, `agentic-ai`, `ai-agents`, `benchmark`, `ci-templates`, `claude-code`, `codex`, `evaluation`, `github-actions`, `harbor-framework`, `harness`, `plugin-evaluation`, `security-scanner`, `skill-evaluation`, `skill-evaluator`, `skills` · 42 abiertas (incidencias y PRs) · rama `main` · 40.134 KB · +177 hoy en Trending · reentrada (última aparición el 2026-11-19) · (verificado vía GitHub API).",
+        "accion_sugerida": "**probar** — `skillevaluator validate ./mi-skill --tiers 1` no pide clave y da una nota honesta del catálogo propio.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:NVIDIA/SkillEvaluator",
+          "rel": "implements",
+          "dst": "concept:agent-skills-evaluation",
+          "primera_mencion": "2026-08-14"
+        },
+        {
+          "src": "repo:NVIDIA/SkillEvaluator",
+          "rel": "relevant_to",
+          "dst": "concept:agent-skill-security-scanner",
+          "primera_mencion": "2026-09-05"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "nvidia-skillevaluator",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 3,
+      "titulo": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "editor de vídeo con IA de HeyGen y, por debajo, un marco abierto que convierte HTML, CSS, JavaScript, medios y animaciones reproducibles en MP4 deterministas. Se usa de cuatro maneras: Studio en el navegador, app de escritorio, CLI o agente de código (`npx skills add heygen-com/hyperframes` para Claude Code, Codex, Cursor o Gemini CLI), y conectores en Claude, ChatGPT o Grok en fase beta. Trae catálogo de bloques (gráficos, mapas, tablas), estilos de serie, la skill `/reverse-any-video` para reconstruir un vídeo como proyecto editable, y render en la nube o en AWS Lambda; la app admite agentes propios.",
+        "por_que_importa": "El vídeo se está volviendo otra salida de las skills, y el detalle que lo sostiene es que el resultado sea un proyecto editable por piezas —cambias un título o un corte y solo eso se mueve— y no un vídeo regenerado entero. Ya asomó el 2026-08-29 como editor de vídeo para agentes y el 2026-09-09 como herramienta frente a rivales como raea; lo nuevo es que HeyGen abra el marco: HTML, CSS y JS reproducibles a MP4 deterministas, con `/reverse-any-video` para reconstruir un vídeo como proyecto editable. Para Código Sin Siesta abre una pregunta útil: qué parte de una pieza audiovisual es código y qué parte es modelo.",
+        "madurez_senales": "118.420 estrellas · 11.671 forks · TypeScript · creado 2026-03-10 · último push 2027-01-02 · Apache-2.0 · topics: `agent-skills`, `ai`, `ai-agents`, `ai-video`, `ai-video-editor`, `animation`, `claude-code`, `ffmpeg`, `gsap`, `html`, `html-to-video`, `mcp`, `motion-graphics`, `puppeteer`, `remotion-alternative`, `rendering`, `typescript`, `video-editing`, `video-editor`, `video-generation` · 220 abiertas (incidencias y PRs) · rama `main` · 616.462 KB · +529 hoy en Trending · reentrada (última aparición el 2026-12-31) · (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — la guía de skills y el catálogo de bloques dicen si merece la pena pedir vídeo a un agente en lugar de montarlo a mano.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:heygen-com/hyperframes",
+          "rel": "implements",
+          "dst": "concept:agent-video-editor",
+          "primera_mencion": "2026-08-29"
+        },
+        {
+          "src": "repo:heygen-com/hyperframes",
+          "rel": "uses",
+          "dst": "tool:hyperframes",
+          "primera_mencion": "2026-09-09"
+        },
+        {
+          "src": "repo:heygen-com/hyperframes",
+          "rel": "competes_with",
+          "dst": "repo:shinyobjectz/raea",
+          "primera_mencion": "2026-09-09"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "heygen-com-hyperframes",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 4,
+      "titulo": "shinyobjectz/raea",
+      "url": "https://github.com/shinyobjectz/raea",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "motor de renderizado que dibuja vídeo, gráficos de movimiento, 3D y juegos en la GPU de la máquina desde archivos de código en TypeScript con Solid y Three.js. El agente edita y la persona dice qué cambiar: se corta por palabras (el agente elige frases, no marcas de tiempo), una misma versión sirve para varios formatos y tamaños, y se puede comentar sobre la imagen. Los comandos son `raea render`, `raea page` y `raea play`; se instala con un `curl` y no pide cuenta. El README publica un benchmark comparativo frente a Remotion y HyperFrames, y sus temas mezclan Rust, Bevy, wgpu y agent-skills.",
+        "por_que_importa": "Lo primero que hay que mirar no es el motor, sino la licencia: la API devuelve NOASSERTION y el archivo LICENSE es FSL-1.1-ALv2, que permite uso interno, educativo y de investigación pero no competir con el producto. Es fuente disponible —código visible con restricciones—, no software libre; el riesgo ya quedó anotado el 2026-11-09 y conviene leerlo antes de meterlo en una pipeline que se publique. Compite con HyperFrames, ya relacionados el 2026-09-09. La idea técnica que sí promete es reutilizar entre versiones de un mismo anuncio: su benchmark cifra en 2.062 de los 12.084 fotogramas de una campaña de doce piezas.",
+        "madurez_senales": "10.424 estrellas · 737 forks · TypeScript · creado 2026-10-18 · último push 2027-01-02 · licencia FSL-1.1-ALv2 leída del archivo LICENSE (la API devuelve NOASSERTION) · topics: `3d`, `agent-skills`, `ai-agents`, `ai-video`, `bevy`, `claude-code`, `game-engine`, `gpu`, `linux`, `macos`, `motion-design`, `motion-graphics`, `react`, `rust`, `typescript`, `video-editing`, `video-rendering`, `wgpu`, `windows` · 26 abiertas (incidencias y PRs) · rama `main` · 176.948 KB · (verificado vía GitHub API).",
+        "accion_sugerida": "**leer** — el LICENSE decide si sirve para tu caso y el benchmark dice dónde gana y dónde no.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:shinyobjectz/raea",
+          "rel": "competes_with",
+          "dst": "repo:heygen-com/hyperframes",
+          "primera_mencion": "2026-09-09"
+        },
+        {
+          "src": "repo:shinyobjectz/raea",
+          "rel": "implements",
+          "dst": "concept:video-rendering-for-agents",
+          "primera_mencion": "2026-10-03"
+        },
+        {
+          "src": "repo:shinyobjectz/raea",
+          "rel": "risk",
+          "dst": "risk:source-available-license",
+          "primera_mencion": "2026-11-09"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "shinyobjectz-raea",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 5,
+      "titulo": "zzzgydi/verge",
+      "url": "https://github.com/zzzgydi/verge",
+      "url_inferida": false,
+      "seccion": "hallazgo_principal",
+      "contenido": {
+        "que_es": "cliente nativo de proxy y control de red hecho con Rust, GPUI y Mihomo, con ventana y demonio separados. Gestiona perfiles y un pool de nodos, pipelines con guiones en JavaScript aislados que sobreviven a la renovación de la suscripción, proxy de sistema y modo TUN con un ayudante privilegiado, captura MitM de HTTP, HTTPS, SSE y WebSocket con reglas de reescritura, Tailscale integrado y diagnóstico de red. Lo relevante para agentes es el servidor MCP local: apagado por defecto, escucha en loopback, admite OAuth 2.1 y tokens, y pide una aprobación aparte para escritura; el repositorio trae además una skill de operación para asistentes compatibles con MCP.",
+        "por_que_importa": "Es el número 1 de Trendshift y un caso poco común de aplicación de escritorio que expone su tráfico a un agente con permisos en dos niveles: leer siempre, escribir solo si lo apruebas, con el servidor MCP local apagado por defecto y escuchando en loopback. Para quien salta entre proveedores o depura llamadas a un modelo, deja de ser un cliente de proxy y pasa a ser instrumentación. Ya lo seguimos por partes: GPUI el 2026-08-12, MCP nativo el 2026-09-23 y proxy para agentes el 2026-10-04; aquí los tres coinciden en una sola app.",
+        "madurez_senales": "2.790 estrellas · 157 forks · Rust · creado 2023-12-05 · último push 2027-01-02 · GPL-3.0 · topics: `clash`, `gpui`, `http-proxy`, `mcp-server`, `mihomo`, `network-diagnostics`, `proxy-client`, `rust` · 36 abiertas (incidencias y PRs) · rama `main` · 15.108 KB · puesto 1 en Trendshift · (verificado vía GitHub API).",
+        "accion_sugerida": "**vigilar** — el servidor MCP con permisos separados es la idea a copiar; la app exige macOS 15 o Linux con glibc reciente para probarla.",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [
+        {
+          "src": "repo:zzzgydi/verge",
+          "rel": "uses",
+          "dst": "framework:gpui",
+          "primera_mencion": "2026-08-12"
+        },
+        {
+          "src": "repo:zzzgydi/verge",
+          "rel": "implements",
+          "dst": "concept:mcp-server-native",
+          "primera_mencion": "2026-09-23"
+        },
+        {
+          "src": "repo:zzzgydi/verge",
+          "rel": "relevant_to",
+          "dst": "concept:agentic-l7-proxy",
+          "primera_mencion": "2026-10-04"
+        }
+      ],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zzzgydi-verge",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 6,
+      "titulo": "Ajian-Motion/ajian-motion",
+      "url": "https://github.com/Ajian-Motion/ajian-motion",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.168 estrellas, último push 2027-01-01, HTML) — motor de animación humana procedural con 200 movimientos en JSON y BVH, visor 3D y skill para Codex; el motor es MIT, el personaje de ejemplo tiene términos no comerciales aparte — señales: https://github.com/Ajian-Motion/ajian-motion",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/Ajian-Motion/ajian-motion",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "ajian-motion-ajian-motion",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 7,
+      "titulo": "zhinea/tinydroid",
+      "url": "https://github.com/zhinea/tinydroid",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(5.720 estrellas, último push 2027-01-02, Rust) — capa de compatibilidad que ejecuta aplicaciones de Android 11 sin emulador, con 6 MB de RAM frente a 2.962 MB del emulador de Android Studio según su medición, y licencia PolyForm Noncommercial — señales: https://github.com/zhinea/tinydroid",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/zhinea/tinydroid",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "zhinea-tinydroid",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 8,
+      "titulo": "poteto/brainmaxxing",
+      "url": "https://github.com/poteto/brainmaxxing",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.151 estrellas, último push 2026-02-27, Python) — memoria persistente para Claude Code en un baúl Markdown que es también un baúl de Obsidian, con seis skills (reflejar, rumiar, meditar, planificar, revisar) y dos hooks; sin commits desde febrero — señales: https://github.com/poteto/brainmaxxing",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/poteto/brainmaxxing",
+        "accion_sugerida": "leer",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "poteto-brainmaxxing",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 9,
+      "titulo": "yasirnoori/unslop-dashboard",
+      "url": "https://github.com/yasirnoori/unslop-dashboard",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.479 estrellas, último push 2026-12-31, CSS) — skill que recompone un panel generado por IA capa a capa: espacio, color, iconos, tipografía y gráficos pequeños, con una hoja de estilos y tres gráficos sin dependencias — señales: https://github.com/yasirnoori/unslop-dashboard",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/yasirnoori/unslop-dashboard",
+        "accion_sugerida": "probar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "yasirnoori-unslop-dashboard",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 10,
+      "titulo": "KeygraphHQ/shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(56.589 estrellas, último push 2026-12-30, TypeScript) — pentester de IA para aplicaciones web y API que lee el código, busca vectores y ejecuta exploits reales; AGPL-3.0 — señales: https://github.com/KeygraphHQ/shannon",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/KeygraphHQ/shannon",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "keygraphhq-shannon",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 11,
+      "titulo": "iagoesteevezz/toysRust",
+      "url": "https://github.com/iagoesteevezz/toysRust",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(1.348 estrellas, último push 2027-01-02, Rust) — 42 utilidades de Windows en un solo proceso como reemplazo de PowerToys; solo Windows y fuera del foco del boletín — señales: https://github.com/iagoesteevezz/toysRust",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/iagoesteevezz/toysRust",
+        "accion_sugerida": "ignorar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "iagoesteevezz-toysrust",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 12,
+      "titulo": "paper-design/shaders",
+      "url": "https://github.com/paper-design/shaders",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(4.386 estrellas, último push 2026-12-18, TypeScript) — sombreadores de lienzo sin dependencias, instalables desde npm o diseñables en Paper — señales: https://github.com/paper-design/shaders",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/paper-design/shaders",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "paper-design-shaders",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    },
+    {
+      "idx": 13,
+      "titulo": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "url_inferida": true,
+      "seccion": "radar_secundario",
+      "contenido": {
+        "que_es": "(228.670 estrellas, último push 2027-01-02, TypeScript) — infraestructura de conocimiento para agentes que conecta el modelo a la web y a su biblioteca Alexandria; +909 hoy en Trending — señales: https://github.com/firecrawl/firecrawl",
+        "por_que_importa": "",
+        "madurez_senales": "https://github.com/firecrawl/firecrawl",
+        "accion_sugerida": "vigilar",
+        "descripcion_raw": ""
+      },
+      "relacion_grafo": [],
+      "clasificacion": {
+        "tipo": "repo",
+        "idioma": "en",
+        "autor": null,
+        "medio": null,
+        "tema_principal": "firecrawl-firecrawl",
+        "temas_secundarios": [],
+        "confianza": 0.4
+      }
+    }
+  ],
+  "stats": {
+    "items_total": 14,
+    "items_hallazgo_principal": 6,
+    "items_radar_secundario": 8,
+    "llm_backend": "hermes",
+    "llm_polish_notes": "14/14 items pulidos",
+    "metadata_carried_forward": false,
+    "critica_lentes_aplicada": true,
+    "critica_notes": "6/6 items reescritos",
+    "lentes": [
+      "rigor_tecnico",
+      "claridad_accesibilidad",
+      "relevancia_editorial"
+    ]
+  }
+}
